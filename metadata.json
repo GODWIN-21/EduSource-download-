@@ -1,0 +1,6 @@
+{
+  "name": "EduSource",
+  "description": "Empowering Teachers. Inspiring Classrooms. Modern educational platform with Scheme of Work, Lesson Plans, Workbooks, Assessments, AI Tools, and Teacher Dashboards.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
