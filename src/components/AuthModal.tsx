@@ -16,7 +16,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   initialMode = "login",
   onSuccessLogin,
 }) => {
-  const { loginWithCredentials, registerTeacher, setupAdmin } = useAuth();
+  const { loginWithCredentials, loginWithGoogle, registerTeacher, setupAdmin } = useAuth();
   const [mode, setMode] = useState<"login" | "register" | "admin-setup">(initialMode);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -24,6 +24,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   const [school, setSchool] = useState("");
 
   const [adminNeedsSetup, setAdminNeedsSetup] = useState(false);
+  const [supabaseSetupRequired, setSupabaseSetupRequired] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
@@ -43,10 +44,12 @@ export const AuthModal: React.FC<AuthModalProps> = ({
       .then((data) => {
         if (!active) return;
         setAdminNeedsSetup(Boolean(data.needsSetup));
+        setSupabaseSetupRequired(Boolean(data.supabaseSetupRequired));
       })
       .catch(() => {
         if (!active) return;
         setAdminNeedsSetup(false);
+        setSupabaseSetupRequired(false);
       });
 
     return () => {
@@ -96,6 +99,23 @@ export const AuthModal: React.FC<AuthModalProps> = ({
     }
   };
 
+  const handleGoogleSignIn = async () => {
+    setErrorMessage(null);
+    setIsSubmitting(true);
+    const result = await loginWithGoogle();
+    setIsSubmitting(false);
+
+    if (!result.success || !result.role) {
+      setErrorMessage(result.error || "Google sign-in failed.");
+      return;
+    }
+
+    onClose();
+    if (onSuccessLogin) {
+      onSuccessLogin(result.role);
+    }
+  };
+
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
       <div className="relative w-full max-w-md bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-6 sm:p-8 space-y-5">
@@ -132,6 +152,12 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               : "Enter your login credentials to open your Admin or Teacher workspace."}
           </p>
         </div>
+
+        {supabaseSetupRequired && (
+          <div className="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-900 text-amber-800 dark:text-amber-300 text-xs font-medium leading-relaxed">
+            Connected to Supabase. Run <code className="font-mono font-semibold">supabase/schema.sql</code> in your Supabase SQL Editor to create the database tables before signing in.
+          </div>
+        )}
 
         {errorMessage && (
           <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-900 text-rose-700 dark:text-rose-300 text-xs font-medium flex items-center gap-2">
@@ -233,6 +259,28 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               : "Sign In"}
           </button>
         </form>
+
+        {mode === "login" && (
+          <div className="space-y-2.5">
+            <div className="relative flex items-center justify-center">
+              <span className="border-t border-slate-200 dark:border-slate-800 w-full" />
+              <span className="px-2.5 bg-white dark:bg-slate-900 text-[11px] text-slate-400">
+                or
+              </span>
+              <span className="border-t border-slate-200 dark:border-slate-800 w-full" />
+            </div>
+
+            <button
+              type="button"
+              disabled={isSubmitting}
+              onClick={handleGoogleSignIn}
+              id="auth-google-btn"
+              className="w-full py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-xs transition-colors disabled:opacity-60"
+            >
+              Continue with Google
+            </button>
+          </div>
+        )}
 
         <div className="text-center text-xs text-slate-500 dark:text-slate-400 pt-3 border-t border-slate-100 dark:border-slate-800 space-y-2">
           {mode === "login" ? (

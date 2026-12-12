@@ -60,6 +60,7 @@ export interface ResourceItem {
   fileSize: string;
   fileName?: string;
   fileDataUrl?: string;
+  storagePath?: string;
   frontPageImageUrl?: string;
   frontPageSubtitle?: string;
   frontPageSchool?: string;

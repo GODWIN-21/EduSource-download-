@@ -29,76 +29,109 @@ import { isAdminPublishedResource } from "./utils/resourceFile";
 import { Lock, ShieldAlert, User, GraduationCap } from "lucide-react";
 
 function MainAppContent() {
-  const { user, isAdminVerified, isAuthModalOpen, openAuthModal, closeAuthModal } = useAuth();
+  const { user, authToken, isAdminVerified, isAuthModalOpen, openAuthModal, closeAuthModal } = useAuth();
   const [currentPage, setCurrentPage] = useState<PageView>(() => {
     if (user?.role === "teacher") return "teacher-dashboard";
     return "home";
   });
   const [authModalMode, setAuthModalMode] = useState<"login" | "register">("login");
 
-  // Manage Uploaded Resources in State + LocalStorage (Starts empty at 0)
-  const [resources, setResources] = useState<ResourceItem[]>(() => {
-    try {
-      const saved = localStorage.getItem("edusource_uploaded_resources");
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed)) return parsed;
-      }
-      return [];
-    } catch {
-      return [];
-    }
-  });
+  // Resources & Classes hydrated from PostgreSQL backend (start empty at 0 until Admin uploads)
+  const [resources, setResources] = useState<ResourceItem[]>([]);
+  const [classes, setClasses] = useState<AdminClassItem[]>([]);
+  const [syncError, setSyncError] = useState<string | null>(null);
+
+  const authHeaders = (includeJson = false): Record<string, string> => {
+    const headers: Record<string, string> = {};
+    if (includeJson) headers["Content-Type"] = "application/json";
+    if (authToken) headers["Authorization"] = `Bearer ${authToken}`;
+    return headers;
+  };
 
   useEffect(() => {
-    try {
-      localStorage.setItem("edusource_uploaded_resources", JSON.stringify(resources));
-    } catch (e) {
-      console.error("Failed to persist uploaded resources", e);
-    }
-  }, [resources]);
+    let active = true;
+    const loadBackendData = async () => {
+      try {
+        const headers: Record<string, string> = {};
+        if (authToken) headers["Authorization"] = `Bearer ${authToken}`;
 
-  // Manage Admin Classes (Starts empty at 0)
-  const [classes, setClasses] = useState<AdminClassItem[]>(() => {
-    try {
-      const saved = localStorage.getItem("edusource_admin_classes");
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed)) return parsed;
+        const [resResp, clsResp] = await Promise.all([
+          fetch("/api/resources", { headers }),
+          fetch("/api/classes", { headers }),
+        ]);
+
+        if (!active) return;
+
+        if (resResp.ok) {
+          const resJson = await resResp.json();
+          if (Array.isArray(resJson.resources)) setResources(resJson.resources);
+        }
+        if (clsResp.ok) {
+          const clsJson = await clsResp.json();
+          if (Array.isArray(clsJson.classes)) setClasses(clsJson.classes);
+        }
+        setSyncError(null);
+      } catch {
+        if (active) {
+          setSyncError("Unable to load curriculum records right now. Please refresh to try again.");
+        }
       }
-      return [];
-    } catch {
-      return [];
-    }
-  });
+    };
+    void loadBackendData();
+    return () => {
+      active = false;
+    };
+  }, [authToken]);
 
-  useEffect(() => {
-    try {
-      localStorage.setItem("edusource_admin_classes", JSON.stringify(classes));
-    } catch (e) {
-      console.error("Failed to persist admin classes", e);
-    }
-  }, [classes]);
-
-  const handleAddClass = (name: string, term: AcademicTerm, initialSubjects: string[] = []): AdminClassItem => {
+  const handleAddClass = (
+    name: string,
+    term: AcademicTerm,
+    initialSubjects: string[] = []
+  ): AdminClassItem => {
     const cleanedSubjects = Array.from(
       new Set(initialSubjects.map((s) => s.trim()).filter(Boolean))
     );
-    const created: AdminClassItem = {
-      id: `class-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+    const tempId = `class-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+    const optimistic: AdminClassItem = {
+      id: tempId,
       name: name.trim(),
       term,
       subjects: cleanedSubjects,
       createdAt: new Date().toISOString().split("T")[0],
     };
-    setClasses((prev) => [...prev, created]);
-    return created;
+
+    setClasses((prev) => [...prev, optimistic]);
+
+    fetch("/api/classes", {
+      method: "POST",
+      headers: authHeaders(true),
+      body: JSON.stringify({ name: optimistic.name, term, subjects: cleanedSubjects }),
+    })
+      .then(async (res) => {
+        const data = await res.json().catch(() => null);
+        if (!res.ok) throw new Error(data?.error || "Could not save class to server.");
+        return data;
+      })
+      .then((data) => {
+        if (data?.classItem) {
+          setClasses((prev) => prev.map((c) => (c.id === tempId ? data.classItem : c)));
+        }
+      })
+      .catch((err: any) => {
+        setClasses((prev) => prev.filter((c) => c.id !== tempId));
+        setSyncError(err?.message || "Could not save class to server.");
+      });
+
+    return optimistic;
   };
 
   const handleUpdateClassTerm = (classId: string, term: AcademicTerm) => {
-    setClasses((prev) =>
-      prev.map((cls) => (cls.id === classId ? { ...cls, term } : cls))
-    );
+    setClasses((prev) => prev.map((cls) => (cls.id === classId ? { ...cls, term } : cls)));
+    fetch(`/api/classes/${encodeURIComponent(classId)}/term`, {
+      method: "PATCH",
+      headers: authHeaders(true),
+      body: JSON.stringify({ term }),
+    }).catch(() => setSyncError("Could not update class term."));
   };
 
   const handleAddSubjectToClass = (classId: string, subjectName: string) => {
@@ -111,6 +144,11 @@ function MainAppContent() {
           : cls
       )
     );
+    fetch(`/api/classes/${encodeURIComponent(classId)}/subjects`, {
+      method: "POST",
+      headers: authHeaders(true),
+      body: JSON.stringify({ subjectName: trimmed }),
+    }).catch(() => setSyncError("Could not add subject to class."));
   };
 
   const handleRemoveSubjectFromClass = (classId: string, subjectName: string) => {
@@ -121,21 +159,62 @@ function MainAppContent() {
           : cls
       )
     );
+    fetch(
+      `/api/classes/${encodeURIComponent(classId)}/subjects/${encodeURIComponent(subjectName)}`,
+      {
+        method: "DELETE",
+        headers: authHeaders(),
+      }
+    ).catch(() => setSyncError("Could not remove subject from class."));
   };
 
   const handleDeleteClass = (classId: string) => {
     setClasses((prev) => prev.filter((cls) => cls.id !== classId));
+    fetch(`/api/classes/${encodeURIComponent(classId)}`, {
+      method: "DELETE",
+      headers: authHeaders(),
+    }).catch(() => setSyncError("Could not delete class."));
   };
 
   // Only Admin-published resources count toward public & teacher library totals
   const publishedResources = resources.filter(isAdminPublishedResource);
 
-  const handleUploadResource = (newResource: ResourceItem) => {
+  const handleUploadResource = async (
+    newResource: ResourceItem
+  ): Promise<{ ok: boolean; error?: string }> => {
     setResources((prev) => [newResource, ...prev]);
+    try {
+      const resp = await fetch("/api/resources", {
+        method: "POST",
+        headers: authHeaders(true),
+        body: JSON.stringify(newResource),
+      });
+      const data = await resp.json().catch(() => null);
+      if (!resp.ok) {
+        const message =
+          data?.error || "Could not save resource to server. Please ensure you are signed in.";
+        setResources((prev) => prev.filter((r) => r.id !== newResource.id));
+        setSyncError(message);
+        return { ok: false, error: message };
+      }
+      if (data?.resource) {
+        setResources((prev) => prev.map((r) => (r.id === newResource.id ? data.resource : r)));
+      }
+      return { ok: true };
+    } catch (err: any) {
+      const message = err?.message || "Could not save resource to server.";
+      setResources((prev) => prev.filter((r) => r.id !== newResource.id));
+      setSyncError(message);
+      return { ok: false, error: message };
+    }
   };
 
   const handleDeleteResource = (id: string) => {
     setResources((prev) => prev.filter((r) => r.id !== id));
+    fetch(`/api/resources/${encodeURIComponent(id)}`, {
+      method: "DELETE",
+      headers: authHeaders(),
+    }).catch(() => setSyncError("Could not delete resource."));
   };
 
   const handleApproveResource = (id: string) => {
@@ -153,12 +232,20 @@ function MainAppContent() {
           : r
       )
     );
+    fetch(`/api/resources/${encodeURIComponent(id)}/approve`, {
+      method: "PATCH",
+      headers: authHeaders(),
+    }).catch(() => setSyncError("Could not approve resource."));
   };
 
   const handleRejectResource = (id: string) => {
     setResources((prev) =>
       prev.map((r) => (r.id === id ? { ...r, status: "rejected" } : r))
     );
+    fetch(`/api/resources/${encodeURIComponent(id)}/reject`, {
+      method: "PATCH",
+      headers: authHeaders(),
+    }).catch(() => setSyncError("Could not reject resource."));
   };
 
   const handleDownloadResource = (res: ResourceItem) => {
@@ -169,6 +256,10 @@ function MainAppContent() {
           : item
       )
     );
+    fetch(`/api/resources/${encodeURIComponent(res.id)}/download`, {
+      method: "POST",
+      headers: authHeaders(),
+    }).catch(() => {});
   };
 
   // Global Resource Filter State
@@ -212,6 +303,19 @@ function MainAppContent() {
 
       {/* Main Page Router */}
       <main className="flex-1">
+        {syncError && (
+          <div className="fixed bottom-5 left-5 z-50 max-w-sm bg-rose-600 text-white px-4 py-3 rounded-xl shadow-lg text-xs font-semibold flex items-center justify-between gap-3">
+            <span>{syncError}</span>
+            <button
+              type="button"
+              onClick={() => setSyncError(null)}
+              className="text-white/80 hover:text-white font-bold"
+            >
+              Dismiss
+            </button>
+          </div>
+        )}
+
         {currentPage === "home" && (
           <>
             <HeroSection

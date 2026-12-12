@@ -16,9 +16,10 @@ import {
   getInitialAvatarDataUrl,
   getResourceCoverDataUrl,
   isAdminPublishedResource,
-  readFileAsDataUrl,
   triggerResourceDownload,
+  uploadFileToSupabaseBucket,
 } from "../utils/resourceFile";
+import { useAuth } from "../context/AuthContext";
 import { FrontPageEditor, ResourceFrontPage, resourceToFrontPageProps } from "./ResourceFrontPage";
 import {
   ShieldAlert,
@@ -49,7 +50,7 @@ interface AdminPageProps {
   onAddSubjectToClass: (classId: string, subjectName: string) => void;
   onRemoveSubjectFromClass: (classId: string, subjectName: string) => void;
   onDeleteClass: (classId: string) => void;
-  onUploadResource: (newResource: ResourceItem) => void;
+  onUploadResource: (newResource: ResourceItem) => Promise<{ ok: boolean; error?: string }> | void;
   onDeleteResource: (id: string) => void;
   onApproveResource: (id: string) => void;
   onRejectResource: (id: string) => void;
@@ -72,6 +73,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
   onRejectResource,
   onDownloadResource,
 }) => {
+  const { authToken } = useAuth();
   const [activeTab, setActiveTab] = useState<"classes" | "directory" | "queue" | "models">("classes");
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
@@ -108,6 +110,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
   const [authorName, setAuthorName] = useState("System Admin");
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [uploadError, setUploadError] = useState<string | null>(null);
 
   // Front Page State
   const [frontPageSchool, setFrontPageSchool] = useState("");
@@ -152,11 +155,13 @@ export const AdminPage: React.FC<AdminPageProps> = ({
     setFrontPageSubtitle("");
     setFrontPageAccent("purple");
     setFrontPageImageUrl("");
+    setUploadError(null);
     setIsAddModalOpen(true);
   };
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0] || null;
+    setUploadError(null);
     setSelectedFile(file);
     if (file && !title.trim()) {
       setTitle(file.name.replace(/\.[^/.]+$/, ""));
@@ -207,9 +212,31 @@ export const AdminPage: React.FC<AdminPageProps> = ({
     e.preventDefault();
     if (!title.trim() || isSubmitting) return;
 
+    setUploadError(null);
     setIsSubmitting(true);
     const detectedType = detectFileType(selectedFile, category);
-    const fileDataUrl = selectedFile ? await readFileAsDataUrl(selectedFile) : undefined;
+
+    let fileDataUrl: string | undefined;
+    let storagePath: string | undefined;
+    let fileName = selectedFile?.name;
+    let fileSize = selectedFile
+      ? `${Math.max(0.1, selectedFile.size / (1024 * 1024)).toFixed(1)} MB`
+      : "1.2 MB";
+
+    if (selectedFile) {
+      try {
+        const uploaded = await uploadFileToSupabaseBucket(selectedFile, "resources", authToken);
+        fileDataUrl = uploaded.url;
+        storagePath = uploaded.path;
+        fileName = uploaded.fileName;
+        fileSize = uploaded.fileSize;
+      } catch (err: any) {
+        setUploadError(err?.message || "Failed to upload file to Supabase Storage bucket.");
+        setIsSubmitting(false);
+        return;
+      }
+    }
+
     const resolvedAuthor = authorName.trim() || "System Admin";
     const chosenClass = classes.find((c) => c.id === targetClassId);
 
@@ -227,9 +254,10 @@ export const AdminPage: React.FC<AdminPageProps> = ({
       className: chosenClass?.name,
       term: chosenClass ? targetTerm : undefined,
       fileType: detectedType,
-      fileSize: selectedFile ? `${Math.max(0.1, selectedFile.size / (1024 * 1024)).toFixed(1)} MB` : "1.2 MB",
-      fileName: selectedFile?.name,
+      fileSize,
+      fileName,
       fileDataUrl,
+      storagePath,
       frontPageImageUrl: frontPageImageUrl || undefined,
       frontPageSubtitle: frontPageSubtitle.trim() || undefined,
       frontPageSchool: frontPageSchool.trim() || undefined,
@@ -265,7 +293,13 @@ export const AdminPage: React.FC<AdminPageProps> = ({
       createdAt: new Date().toISOString().split("T")[0],
     };
 
-    onUploadResource(newResource);
+    const result = await onUploadResource(newResource);
+    if (result && !result.ok) {
+      setUploadError(result.error || "Could not publish resource.");
+      setIsSubmitting(false);
+      return;
+    }
+
     setIsSubmitting(false);
     setIsAddModalOpen(false);
     setTitle("");
@@ -279,7 +313,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
   };
 
   const handleDownload = (res: ResourceItem) => {
-    triggerResourceDownload(res);
+    void triggerResourceDownload(res, authToken);
     onDownloadResource(res);
     showToast(`Downloaded "${res.title}".`);
   };
@@ -1332,12 +1366,18 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                   setFrontPageImageUrl={setFrontPageImageUrl}
                 />
 
+                {uploadError && (
+                  <div className="p-3 bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-900 rounded-xl text-rose-700 dark:text-rose-300 text-xs font-medium">
+                    {uploadError}
+                  </div>
+                )}
+
                 <button
                   type="submit"
                   disabled={isSubmitting}
                   className="w-full py-3 bg-purple-600 hover:bg-purple-700 disabled:opacity-60 text-white font-semibold text-xs rounded-xl transition-colors"
                 >
-                  {isSubmitting ? "Publishing..." : "Publish Verified Resource"}
+                  {isSubmitting ? "Uploading & Publishing..." : "Publish Verified Resource"}
                 </button>
               </form>
             </motion.div>

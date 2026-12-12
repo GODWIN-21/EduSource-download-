@@ -1,7 +1,12 @@
 import React from "react";
 import { FrontPageAccent, ResourceItem } from "../types";
 import { FileImage, BookOpen } from "lucide-react";
-import { readSafeImageDataUrl } from "../utils/resourceFile";
+import {
+  isSafeFrontPageImageUrl,
+  readSafeImageDataUrl,
+  uploadFileToSupabaseBucket,
+} from "../utils/resourceFile";
+import { useAuth } from "../context/AuthContext";
 
 const ACCENT_STYLES: Record<
   FrontPageAccent,
@@ -63,7 +68,7 @@ export const ResourceFrontPage: React.FC<ResourceFrontPageProps> = ({
   frontPageImageUrl,
   compact = false,
 }) => {
-  if (frontPageImageUrl && frontPageImageUrl.startsWith("data:image/")) {
+  if (isSafeFrontPageImageUrl(frontPageImageUrl)) {
     return (
       <div
         className={`relative w-full overflow-hidden rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-900 ${
@@ -178,12 +183,40 @@ export const FrontPageEditor: React.FC<FrontPageEditorProps> = ({
   frontPageImageUrl,
   setFrontPageImageUrl,
 }) => {
+  const { authToken } = useAuth();
   const [imageError, setImageError] = React.useState<string | null>(null);
+  const [isUploadingImage, setIsUploadingImage] = React.useState(false);
 
   const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
+    e.target.value = "";
     setImageError(null);
     if (!file) return;
+
+    const ext = file.name.split(".").pop()?.toLowerCase() || "";
+    const allowedExts = new Set(["png", "jpg", "jpeg", "webp"]);
+    if (!allowedExts.has(ext) || !file.type.startsWith("image/")) {
+      setImageError("Please choose a PNG, JPG, or WEBP image.");
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      setImageError("Cover image must be under 5 MB.");
+      return;
+    }
+
+    if (authToken) {
+      setIsUploadingImage(true);
+      try {
+        const uploaded = await uploadFileToSupabaseBucket(file, "covers", authToken);
+        setFrontPageImageUrl(uploaded.url);
+      } catch (err: any) {
+        setImageError(err?.message || "Failed to upload cover image to bucket.");
+      } finally {
+        setIsUploadingImage(false);
+      }
+      return;
+    }
+
     const dataUrl = await readSafeImageDataUrl(file);
     if (!dataUrl) {
       setImageError("Please choose a PNG, JPG, or WEBP image under 2 MB.");
@@ -280,10 +313,17 @@ export const FrontPageEditor: React.FC<FrontPageEditorProps> = ({
 
         <label className="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer inline-flex items-center gap-1.5">
           <FileImage className="w-3.5 h-3.5 text-blue-600" />
-          <span>{frontPageImageUrl ? "Change Front Page Image" : "Upload Front Page Image"}</span>
+          <span>
+            {isUploadingImage
+              ? "Uploading cover..."
+              : frontPageImageUrl
+              ? "Change Front Page Image"
+              : "Upload Front Page Image"}
+          </span>
           <input
             type="file"
             accept="image/png,image/jpeg,image/webp"
+            disabled={isUploadingImage}
             onChange={handleImageUpload}
             className="hidden"
           />

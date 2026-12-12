@@ -1,4 +1,7 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
+import { onAuthStateChanged, signInWithPopup, signOut } from "firebase/auth";
+import { auth, googleAuthProvider } from "../lib/firebase";
+import { supabase } from "../lib/supabase";
 import { TeacherUser, UserRole } from "../types";
 import { getInitialAvatarDataUrl } from "../utils/resourceFile";
 
@@ -14,6 +17,7 @@ interface AuthContextType {
   isAdminVerified: boolean;
   authToken: string | null;
   loginWithCredentials: (email: string, password: string) => Promise<AuthActionResult>;
+  loginWithGoogle: () => Promise<AuthActionResult>;
   registerTeacher: (
     email: string,
     password: string,
@@ -42,64 +46,35 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   // Active user and Bearer token held strictly in React memory (never persisted to localStorage)
   const [user, setUser] = useState<TeacherUser | null>(null);
   const [authToken, setAuthToken] = useState<string | null>(null);
-
-  const [favorites, setFavorites] = useState<string[]>(() => {
-    try {
-      const saved = localStorage.getItem("edusource_favorites");
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed)) return parsed;
-      }
-    } catch {
-      // ignore storage errors
-    }
-    return [];
-  });
-
-  const [downloadHistory, setDownloadHistory] = useState<string[]>(() => {
-    try {
-      const saved = localStorage.getItem("edusource_downloads");
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed)) return parsed;
-      }
-    } catch {
-      // ignore storage errors
-    }
-    return [];
-  });
-
+  const [favorites, setFavorites] = useState<string[]>([]);
+  const [downloadHistory, setDownloadHistory] = useState<string[]>([]);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
 
-  // Clear any legacy localStorage auth cache from older sessions
-  useEffect(() => {
+  const loadUserActivity = async (token: string) => {
     try {
-      localStorage.removeItem("edusource_current_user");
+      const res = await fetch("/api/me/activity", {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (Array.isArray(data.favorites)) setFavorites(data.favorites);
+      if (Array.isArray(data.downloadHistory)) setDownloadHistory(data.downloadHistory);
     } catch {
-      // ignore
+      // keep UI usable if activity fetch fails
     }
-  }, []);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem("edusource_favorites", JSON.stringify(favorites));
-    } catch {
-      // ignore
-    }
-  }, [favorites]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem("edusource_downloads", JSON.stringify(downloadHistory));
-    } catch {
-      // ignore
-    }
-  }, [downloadHistory]);
+  };
 
   const applyAuthenticatedSession = async (
     token: string,
-    payloadUser: { email: string; name?: string; role: UserRole; school?: string }
+    payloadUser: { email: string; name?: string; role: UserRole; school?: string; uid?: string },
+    refreshToken?: string
   ): Promise<AuthActionResult> => {
+    if (supabase && refreshToken) {
+      await supabase.auth
+        .setSession({ access_token: token, refresh_token: refreshToken })
+        .catch(() => {});
+    }
+
     const verifyRes = await fetch("/api/auth/verify", {
       headers: { Authorization: `Bearer ${token}` },
     });
@@ -120,7 +95,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
     setAuthToken(token);
     setUser({
-      id: verifiedRole === "admin" ? "usr-admin-verified" : `usr-teacher-${Date.now()}`,
+      id: verifyData.user.uid || payloadUser.uid || `${verifiedRole}-user`,
       email: verifyData.user.email || payloadUser.email,
       role: verifiedRole,
       name: resolvedName,
@@ -138,8 +113,31 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       joinedDate: new Date().toLocaleDateString("en-US", { month: "long", year: "numeric" }),
     });
     setIsAuthModalOpen(false);
+    void loadUserActivity(token);
     return { success: true, role: verifiedRole };
   };
+
+  // Restore Firebase Google session in memory if user already signed in with Google
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
+      if (!firebaseUser) return;
+      try {
+        const idToken = await firebaseUser.getIdToken();
+        const res = await fetch("/api/auth/google", {
+          method: "POST",
+          headers: { Authorization: `Bearer ${idToken}` },
+        });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data.success && data.user) {
+          await applyAuthenticatedSession(idToken, data.user);
+        }
+      } catch {
+        // ignore silent background restore failure
+      }
+    });
+    return () => unsubscribe();
+  }, []);
 
   const loginWithCredentials = async (
     email: string,
@@ -161,11 +159,38 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         };
       }
 
-      return await applyAuthenticatedSession(data.token, data.user);
+      return await applyAuthenticatedSession(data.token, data.user, data.refreshToken);
     } catch {
       return {
         success: false,
         error: "Unable to reach authentication server. Please try again.",
+      };
+    }
+  };
+
+  const loginWithGoogle = async (): Promise<AuthActionResult> => {
+    try {
+      const credential = await signInWithPopup(auth, googleAuthProvider);
+      const idToken = await credential.user.getIdToken();
+
+      const response = await fetch("/api/auth/google", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${idToken}` },
+      });
+      const data = await response.json();
+
+      if (!response.ok || !data.success || !data.user) {
+        return {
+          success: false,
+          error: data.error || "Google sign-in could not be verified.",
+        };
+      }
+
+      return await applyAuthenticatedSession(idToken, data.user);
+    } catch (error: any) {
+      return {
+        success: false,
+        error: error?.message || "Google sign-in was cancelled or failed.",
       };
     }
   };
@@ -191,7 +216,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         };
       }
 
-      return await applyAuthenticatedSession(data.token, data.user);
+      return await applyAuthenticatedSession(data.token, data.user, data.refreshToken);
     } catch {
       return {
         success: false,
@@ -220,7 +245,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         };
       }
 
-      return await applyAuthenticatedSession(data.token, data.user);
+      return await applyAuthenticatedSession(data.token, data.user, data.refreshToken);
     } catch {
       return {
         success: false,
@@ -232,12 +257,32 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const logout = () => {
     setAuthToken(null);
     setUser(null);
+    setFavorites([]);
+    setDownloadHistory([]);
+    if (supabase) {
+      void supabase.auth.signOut().catch(() => {});
+    }
+    void signOut(auth).catch(() => {});
   };
 
   const toggleFavorite = (resourceId: string) => {
     setFavorites((prev) =>
       prev.includes(resourceId) ? prev.filter((id) => id !== resourceId) : [...prev, resourceId]
     );
+
+    if (authToken) {
+      fetch(`/api/me/favorites/${encodeURIComponent(resourceId)}`, {
+        method: "POST",
+        headers: { Authorization: `Bearer ${authToken}` },
+      })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (data && Array.isArray(data.favorites)) {
+            setFavorites(data.favorites);
+          }
+        })
+        .catch(() => {});
+    }
   };
 
   const addDownload = (resourceId: string) => {
@@ -259,6 +304,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         isAdminVerified,
         authToken,
         loginWithCredentials,
+        loginWithGoogle,
         registerTeacher,
         setupAdmin,
         logout,

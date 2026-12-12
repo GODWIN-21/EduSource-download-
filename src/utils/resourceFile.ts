@@ -14,9 +14,80 @@ export function detectFileType(file: File | null, category: ResourceCategory): F
   return "PDF";
 }
 
+export interface UploadedBucketFile {
+  url: string;
+  path: string;
+  fileName: string;
+  fileSize: string;
+  mimeType: string;
+}
+
+export function isSafeFrontPageImageUrl(url?: string): boolean {
+  if (!url || typeof url !== "string") return false;
+  const trimmed = url.trim();
+  if (!trimmed) return false;
+  if (
+    trimmed.startsWith("data:image/png;base64,") ||
+    trimmed.startsWith("data:image/jpeg;base64,") ||
+    trimmed.startsWith("data:image/jpg;base64,") ||
+    trimmed.startsWith("data:image/webp;base64,")
+  ) {
+    return true;
+  }
+  if (/^https?:\/\//i.test(trimmed) || trimmed.startsWith("/api/")) {
+    return true;
+  }
+  return false;
+}
+
+export async function uploadFileToSupabaseBucket(
+  file: File,
+  folder: "resources" | "covers",
+  authToken: string | null
+): Promise<UploadedBucketFile> {
+  if (!authToken) {
+    throw new Error("Please sign in to upload files to the storage bucket.");
+  }
+
+  const maxBytes = folder === "covers" ? 5 * 1024 * 1024 : 25 * 1024 * 1024;
+  if (file.size > maxBytes) {
+    throw new Error(
+      folder === "covers"
+        ? "Cover image must be under 5 MB."
+        : "Resource file must be under 25 MB."
+    );
+  }
+
+  const response = await fetch("/api/storage/upload", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${authToken}`,
+      "X-Upload-Folder": folder,
+      "X-File-Name": encodeURIComponent(file.name),
+      "Content-Type": file.type || "application/octet-stream",
+    },
+    body: file,
+  });
+
+  const data = await response.json().catch(() => null);
+  if (!response.ok || !data?.url || !data?.path) {
+    throw new Error(data?.error || "Failed to upload file to Supabase Storage bucket.");
+  }
+
+  return {
+    url: data.url,
+    path: data.path,
+    fileName: data.fileName || file.name,
+    fileSize:
+      data.fileSize ||
+      `${Math.max(0.1, file.size / (1024 * 1024)).toFixed(1)} MB`,
+    mimeType: data.mimeType || file.type || "application/octet-stream",
+  };
+}
+
 export function readFileAsDataUrl(file: File): Promise<string | undefined> {
   return new Promise((resolve) => {
-    // Keep localStorage within browser quota (~2MB max per inline file)
+    // Fallback inline quota (~2MB max per inline file)
     if (file.size > 2 * 1024 * 1024) {
       resolve(undefined);
       return;
@@ -55,13 +126,51 @@ export function readSafeImageDataUrl(file: File): Promise<string | undefined> {
   });
 }
 
-export function triggerResourceDownload(res: ResourceItem): void {
+export async function triggerResourceDownload(
+  res: ResourceItem,
+  authToken?: string | null
+): Promise<void> {
   const safeSlug = res.title.replace(/[^a-z0-9]/gi, "_").toLowerCase() || "edusource_resource";
+  const defaultFileName =
+    res.fileName || `${safeSlug}.${res.fileType.toLowerCase().replace(/\s+/g, "_")}`;
 
-  if (res.fileDataUrl) {
+  const usesStorageOrRemote =
+    Boolean(res.storagePath) ||
+    Boolean(res.fileDataUrl && /^https?:\/\//i.test(res.fileDataUrl));
+
+  if (usesStorageOrRemote) {
+    try {
+      const headers: Record<string, string> = {};
+      if (authToken) {
+        headers["Authorization"] = `Bearer ${authToken}`;
+      }
+      const response = await fetch(`/api/resources/${encodeURIComponent(res.id)}/file`, {
+        headers,
+      });
+      if (response.ok) {
+        const blob = await response.blob();
+        const disposition = response.headers.get("content-disposition") || "";
+        const match = disposition.match(/filename="?([^"]+)"?/i);
+        const fileName = match?.[1] || defaultFileName;
+        const objectUrl = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = objectUrl;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(objectUrl);
+        return;
+      }
+    } catch {
+      // Fall through to inline data URL or summary file
+    }
+  }
+
+  if (res.fileDataUrl && (res.fileDataUrl.startsWith("data:") || /^https?:\/\//i.test(res.fileDataUrl))) {
     const a = document.createElement("a");
     a.href = res.fileDataUrl;
-    a.download = res.fileName || `${safeSlug}.${res.fileType.toLowerCase().replace(/\s+/g, "_")}`;
+    a.download = defaultFileName;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);

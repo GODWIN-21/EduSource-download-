@@ -10,8 +10,8 @@ import {
   getInitialAvatarDataUrl,
   getResourceCoverDataUrl,
   isAdminPublishedResource,
-  readFileAsDataUrl,
   triggerResourceDownload,
+  uploadFileToSupabaseBucket,
 } from "../utils/resourceFile";
 import {
   Calendar,
@@ -39,7 +39,7 @@ import {
 
 interface ServicesPageProps {
   resources: ResourceItem[];
-  onUploadResource: (newResource: ResourceItem) => void;
+  onUploadResource: (newResource: ResourceItem) => Promise<{ ok: boolean; error?: string }> | void;
   onDeleteResource?: (id: string) => void;
   onDownloadResource?: (res: ResourceItem) => void;
 }
@@ -50,7 +50,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
   onDeleteResource,
   onDownloadResource,
 }) => {
-  const { user, isAdminVerified, addDownload } = useAuth();
+  const { user, authToken, isAdminVerified, addDownload, openAuthModal } = useAuth();
   const [activeCategory, setActiveCategory] = useState<ResourceCategory | "All">("All");
   const [searchQuery, setSearchQuery] = useState("");
   const [isUploadModalOpen, setIsUploadModalOpen] = useState(false);
@@ -69,6 +69,8 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
   const [frontPageAccent, setFrontPageAccent] = useState<FrontPageAccent>("blue");
   const [frontPageImageUrl, setFrontPageImageUrl] = useState("");
   const [uploadSuccessMsg, setUploadSuccessMsg] = useState("");
+  const [uploadError, setUploadError] = useState<string | null>(null);
+  const [isUploading, setIsUploading] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   // Preview Modal state
@@ -118,11 +120,13 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
     setFrontPageSubtitle("");
     setFrontPageAccent("blue");
     setFrontPageImageUrl("");
+    setUploadError(null);
     setAuthorName(user?.name || "Classroom Teacher");
     setIsUploadModalOpen(true);
   };
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setUploadError(null);
     if (e.target.files && e.target.files[0]) {
       setSelectedFile(e.target.files[0]);
       if (!title) {
@@ -134,6 +138,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
 
   const handleDrop = (e: React.DragEvent) => {
     e.preventDefault();
+    setUploadError(null);
     if (e.dataTransfer.files && e.dataTransfer.files[0]) {
       setSelectedFile(e.dataTransfer.files[0]);
       if (!title) {
@@ -145,13 +150,38 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
 
   const handleFormSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!title.trim()) return;
+    if (!title.trim() || isUploading) return;
 
+    if (!authToken) {
+      setUploadError("Please sign in to upload or submit curriculum resources.");
+      return;
+    }
+
+    setUploadError(null);
+    setIsUploading(true);
     const detectedType = detectFileType(selectedFile, uploadTargetCategory);
-    const fileDataUrl = selectedFile ? await readFileAsDataUrl(selectedFile) : undefined;
-    const fileSizeStr = selectedFile
+
+    let fileDataUrl: string | undefined;
+    let storagePath: string | undefined;
+    let fileName = selectedFile?.name;
+    let fileSizeStr = selectedFile
       ? `${Math.max(0.1, selectedFile.size / (1024 * 1024)).toFixed(1)} MB`
       : "1.5 MB";
+
+    if (selectedFile) {
+      try {
+        const uploaded = await uploadFileToSupabaseBucket(selectedFile, "resources", authToken);
+        fileDataUrl = uploaded.url;
+        storagePath = uploaded.path;
+        fileName = uploaded.fileName;
+        fileSizeStr = uploaded.fileSize;
+      } catch (err: any) {
+        setUploadError(err?.message || "Failed to upload file to Supabase Storage bucket.");
+        setIsUploading(false);
+        return;
+      }
+    }
+
     const resolvedAuthor = authorName.trim() || (isAdmin ? "System Admin" : "Classroom Teacher");
 
     const newResource: ResourceItem = {
@@ -166,8 +196,9 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
       category: uploadTargetCategory,
       fileType: detectedType,
       fileSize: fileSizeStr,
-      fileName: selectedFile?.name,
+      fileName,
       fileDataUrl,
+      storagePath,
       frontPageImageUrl: frontPageImageUrl || undefined,
       frontPageSubtitle: frontPageSubtitle.trim() || undefined,
       frontPageSchool: frontPageSchool.trim() || undefined,
@@ -193,7 +224,14 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
       createdAt: new Date().toISOString().split("T")[0],
     };
 
-    onUploadResource(newResource);
+    const result = await onUploadResource(newResource);
+    if (result && !result.ok) {
+      setUploadError(result.error || "Could not save resource.");
+      setIsUploading(false);
+      return;
+    }
+
+    setIsUploading(false);
     setUploadSuccessMsg(
       isAdmin
         ? `Published resource to ${uploadTargetCategory}!`
@@ -206,7 +244,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
   };
 
   const handleDownload = (res: ResourceItem) => {
-    triggerResourceDownload(res);
+    void triggerResourceDownload(res, authToken);
     addDownload(res.id);
     if (onDownloadResource) onDownloadResource(res);
     showToast(`Downloaded "${res.title}".`);
@@ -668,11 +706,34 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                     setFrontPageImageUrl={setFrontPageImageUrl}
                   />
 
+                  {uploadError && (
+                    <div className="p-3 bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-900 rounded-xl text-rose-700 dark:text-rose-300 text-xs font-medium flex items-center justify-between gap-2">
+                      <span>{uploadError}</span>
+                      {!authToken && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setIsUploadModalOpen(false);
+                            openAuthModal();
+                          }}
+                          className="px-2.5 py-1 rounded-lg bg-[#000080] text-white font-semibold shrink-0"
+                        >
+                          Sign In
+                        </button>
+                      )}
+                    </div>
+                  )}
+
                   <button
                     type="submit"
-                    className="w-full py-3 bg-[#2563EB] hover:bg-blue-700 text-white font-semibold text-xs rounded-xl transition-colors"
+                    disabled={isUploading}
+                    className="w-full py-3 bg-[#2563EB] hover:bg-blue-700 disabled:opacity-60 text-white font-semibold text-xs rounded-xl transition-colors"
                   >
-                    {isAdmin ? "Publish Resource Now" : "Submit to Admin Queue"}
+                    {isUploading
+                      ? "Uploading..."
+                      : isAdmin
+                      ? "Publish Resource Now"
+                      : "Submit to Admin Queue"}
                   </button>
                 </form>
               )}

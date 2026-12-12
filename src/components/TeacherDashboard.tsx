@@ -10,8 +10,8 @@ import {
   getInitialAvatarDataUrl,
   getResourceCoverDataUrl,
   isAdminPublishedResource,
-  readFileAsDataUrl,
   triggerResourceDownload,
+  uploadFileToSupabaseBucket,
 } from "../utils/resourceFile";
 import {
   BookOpen,
@@ -30,7 +30,7 @@ import {
 
 interface TeacherPageProps {
   resources: ResourceItem[];
-  onUploadResource: (newResource: ResourceItem) => void;
+  onUploadResource: (newResource: ResourceItem) => Promise<{ ok: boolean; error?: string }> | void;
   onDownloadResource: (res: ResourceItem) => void;
 }
 
@@ -39,7 +39,7 @@ export const TeacherDashboard: React.FC<TeacherPageProps> = ({
   onUploadResource,
   onDownloadResource,
 }) => {
-  const { user, favorites, toggleFavorite, downloadHistory, addDownload } = useAuth();
+  const { user, authToken, favorites, toggleFavorite, downloadHistory, addDownload } = useAuth();
   const [activeCategory, setActiveCategory] = useState<string>("All");
   const [searchQuery, setSearchQuery] = useState("");
   const [activeTab, setActiveTab] = useState<"library" | "upload" | "saved">("library");
@@ -61,6 +61,7 @@ export const TeacherDashboard: React.FC<TeacherPageProps> = ({
   const [frontPageImageUrl, setFrontPageImageUrl] = useState("");
   const [isUploading, setIsUploading] = useState(false);
   const [uploadSuccess, setUploadSuccess] = useState(false);
+  const [uploadError, setUploadError] = useState<string | null>(null);
 
   const showToast = (msg: string) => {
     setToastMessage(msg);
@@ -91,7 +92,7 @@ export const TeacherDashboard: React.FC<TeacherPageProps> = ({
   const savedResources = adminResources.filter((r) => favorites.includes(r.id));
 
   const handleDownload = (res: ResourceItem) => {
-    triggerResourceDownload(res);
+    void triggerResourceDownload(res, authToken);
     addDownload(res.id);
     onDownloadResource(res);
     showToast(`Downloaded "${res.title}".`);
@@ -101,9 +102,31 @@ export const TeacherDashboard: React.FC<TeacherPageProps> = ({
     e.preventDefault();
     if (!title.trim() || isUploading) return;
 
+    setUploadError(null);
     setIsUploading(true);
     const detectedType = detectFileType(selectedFile, category);
-    const fileDataUrl = selectedFile ? await readFileAsDataUrl(selectedFile) : undefined;
+
+    let fileDataUrl: string | undefined;
+    let storagePath: string | undefined;
+    let fileName = selectedFile?.name;
+    let fileSize = selectedFile
+      ? `${Math.max(0.1, selectedFile.size / (1024 * 1024)).toFixed(1)} MB`
+      : "1.4 MB";
+
+    if (selectedFile) {
+      try {
+        const uploaded = await uploadFileToSupabaseBucket(selectedFile, "resources", authToken);
+        fileDataUrl = uploaded.url;
+        storagePath = uploaded.path;
+        fileName = uploaded.fileName;
+        fileSize = uploaded.fileSize;
+      } catch (err: any) {
+        setUploadError(err?.message || "Failed to upload file to Supabase Storage bucket.");
+        setIsUploading(false);
+        return;
+      }
+    }
+
     const resolvedAuthor = teacherName.trim() || user?.name || "Verified Teacher";
 
     const newResource: ResourceItem = {
@@ -117,11 +140,10 @@ export const TeacherDashboard: React.FC<TeacherPageProps> = ({
       curriculum,
       category,
       fileType: detectedType,
-      fileSize: selectedFile
-        ? `${Math.max(0.1, selectedFile.size / (1024 * 1024)).toFixed(1)} MB`
-        : "1.4 MB",
-      fileName: selectedFile?.name,
+      fileSize,
+      fileName,
       fileDataUrl,
+      storagePath,
       frontPageImageUrl: frontPageImageUrl || undefined,
       frontPageSubtitle: frontPageSubtitle.trim() || undefined,
       frontPageSchool: frontPageSchool.trim() || undefined,
@@ -145,7 +167,13 @@ export const TeacherDashboard: React.FC<TeacherPageProps> = ({
       createdAt: new Date().toISOString().split("T")[0],
     };
 
-    onUploadResource(newResource);
+    const result = await onUploadResource(newResource);
+    if (result && !result.ok) {
+      setUploadError(result.error || "Could not submit resource.");
+      setIsUploading(false);
+      return;
+    }
+
     setIsUploading(false);
     setUploadSuccess(true);
     setTitle("");
@@ -507,6 +535,7 @@ export const TeacherDashboard: React.FC<TeacherPageProps> = ({
                     type="file"
                     onChange={(e) => {
                       const file = e.target.files?.[0] || null;
+                      setUploadError(null);
                       setSelectedFile(file);
                       if (file && !title.trim()) {
                         setTitle(file.name.replace(/\.[^/.]+$/, ""));
@@ -649,12 +678,18 @@ export const TeacherDashboard: React.FC<TeacherPageProps> = ({
                   setFrontPageImageUrl={setFrontPageImageUrl}
                 />
 
+                {uploadError && (
+                  <div className="p-3 bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-900 rounded-xl text-rose-700 dark:text-rose-300 text-xs font-medium">
+                    {uploadError}
+                  </div>
+                )}
+
                 <button
                   type="submit"
                   disabled={isUploading}
-                  className="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs rounded-xl transition-colors"
+                  className="w-full py-3 bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white font-semibold text-xs rounded-xl transition-colors"
                 >
-                  {isUploading ? "Submitting..." : "Submit for Admin Approval"}
+                  {isUploading ? "Uploading & Submitting..." : "Submit for Admin Approval"}
                 </button>
               </form>
             </div>
