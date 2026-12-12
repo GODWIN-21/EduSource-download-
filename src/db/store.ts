@@ -4,24 +4,33 @@ import {
   addSubjectToClassRecord as pgAddSubjectToClassRecord,
   approveResourceRecord as pgApproveResourceRecord,
   createClassRecord as pgCreateClassRecord,
+  createJournalPost as pgCreateJournalPost,
   createResourceRecord as pgCreateResourceRecord,
   createUserRecord as pgCreateUserRecord,
   deleteClassRecord as pgDeleteClassRecord,
+  deleteJournalPost as pgDeleteJournalPost,
   deleteResourceRecord as pgDeleteResourceRecord,
   findUserByEmail as pgFindUserByEmail,
   findUserByUid as pgFindUserByUid,
+  getJournalPostById as pgGetJournalPostById,
   getResourceById as pgGetResourceById,
   getUserDownloadHistoryList as pgGetUserDownloadHistoryList,
   getUserFavoritesList as pgGetUserFavoritesList,
   hasAnyAdminUser as pgHasAnyAdminUser,
+  incrementJournalView as pgIncrementJournalView,
   incrementResourceDownloadRecord as pgIncrementResourceDownloadRecord,
   listAllClasses as pgListAllClasses,
+  listJournalPosts as pgListJournalPosts,
+  listResourceReviews as pgListResourceReviews,
   listResources as pgListResources,
   recordUserDownloadRecord as pgRecordUserDownloadRecord,
   rejectResourceRecord as pgRejectResourceRecord,
   removeSubjectFromClassRecord as pgRemoveSubjectFromClassRecord,
+  submitResourceReview as pgSubmitResourceReview,
+  subscribeNewsletter as pgSubscribeNewsletter,
   toggleUserFavoriteRecord as pgToggleUserFavoriteRecord,
   updateClassTermRecord as pgUpdateClassTermRecord,
+  updateJournalPost as pgUpdateJournalPost,
   upsertGoogleUser as pgUpsertGoogleUser,
   type DbUser,
 } from "./repository.ts";
@@ -32,31 +41,47 @@ import {
   sbApproveResourceRecord,
   sbClaimInitialAdminWithPassword,
   sbCreateClassRecord,
+  sbCreateJournalPost,
   sbCreateResourceRecord,
   sbDeleteClassRecord,
+  sbDeleteJournalPost,
   sbDeleteResourceRecord,
   sbDownloadFromBucket,
   sbFindUserByEmail,
   sbFindUserByUid,
+  sbGetJournalPostById,
   sbGetResourceById,
   sbGetUserDownloadHistoryList,
   sbGetUserFavoritesList,
   sbHasAnyAdminUser,
+  sbIncrementJournalView,
   sbIncrementResourceDownloadRecord,
   sbListAllClasses,
+  sbListJournalPosts,
+  sbListResourceReviews,
   sbListResources,
   sbRecordUserDownloadRecord,
   sbRegisterTeacherWithPassword,
   sbRejectResourceRecord,
   sbRemoveSubjectFromClassRecord,
+  sbSubmitResourceReview,
+  sbSubscribeNewsletter,
   sbToggleUserFavoriteRecord,
   sbUpdateClassTermRecord,
+  sbUpdateJournalPost,
   sbUploadToBucket,
   sbUpsertGoogleUser,
   sbVerifyUserLogin,
   SupabaseSchemaError,
 } from "./supabaseRepository.ts";
-import type { AcademicTerm, AdminClassItem, ResourceItem, UserRole } from "../types.ts";
+import type {
+  AcademicTerm,
+  AdminClassItem,
+  JournalPost,
+  ResourceItem,
+  ResourceReview,
+  UserRole,
+} from "../types.ts";
 
 export { SupabaseSchemaError };
 export type { DbUser };
@@ -297,3 +322,63 @@ export async function recordUserDownloadRecord(
     ? sbRecordUserDownloadRecord(userUid, resourceId)
     : pgRecordUserDownloadRecord(userUid, resourceId);
 }
+
+export async function listResourceReviews(resourceId: string): Promise<ResourceReview[]> {
+  return isSupabaseActive()
+    ? sbListResourceReviews(resourceId)
+    : pgListResourceReviews(resourceId);
+}
+
+export async function submitResourceReview(input: {
+  resourceId: string;
+  userUid: string;
+  userName: string;
+  userRole: UserRole;
+  rating: number;
+  comment: string;
+}): Promise<{ review: ResourceReview; resource: ResourceItem | null }> {
+  return isSupabaseActive()
+    ? sbSubmitResourceReview(input)
+    : pgSubmitResourceReview(input);
+}
+
+export async function subscribeNewsletter(email: string): Promise<void> {
+  return isSupabaseActive() ? sbSubscribeNewsletter(email) : pgSubscribeNewsletter(email);
+}
+
+export async function listJournalPosts(includeDrafts: boolean): Promise<JournalPost[]> {
+  return isSupabaseActive()
+    ? sbListJournalPosts(includeDrafts)
+    : pgListJournalPosts(includeDrafts);
+}
+
+export async function getJournalPostById(postId: string): Promise<JournalPost | null> {
+  return isSupabaseActive() ? sbGetJournalPostById(postId) : pgGetJournalPostById(postId);
+}
+
+export async function createJournalPost(
+  post: JournalPost,
+  createdByUid?: string
+): Promise<JournalPost> {
+  return isSupabaseActive()
+    ? sbCreateJournalPost(post, createdByUid)
+    : pgCreateJournalPost(post, createdByUid);
+}
+
+export async function updateJournalPost(
+  postId: string,
+  updates: Partial<JournalPost>
+): Promise<JournalPost | null> {
+  return isSupabaseActive()
+    ? sbUpdateJournalPost(postId, updates)
+    : pgUpdateJournalPost(postId, updates);
+}
+
+export async function deleteJournalPost(postId: string): Promise<boolean> {
+  return isSupabaseActive() ? sbDeleteJournalPost(postId) : pgDeleteJournalPost(postId);
+}
+
+export async function incrementJournalView(postId: string): Promise<JournalPost | null> {
+  return isSupabaseActive() ? sbIncrementJournalView(postId) : pgIncrementJournalView(postId);
+}
+

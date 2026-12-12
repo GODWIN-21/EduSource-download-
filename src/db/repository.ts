@@ -2,12 +2,22 @@ import { and, desc, eq, sql } from "drizzle-orm";
 import { db } from "../db/index.ts";
 import {
   adminClasses,
+  journalPosts,
+  newsletterSubscribers,
+  resourceReviews,
   resources,
   teacherDownloads,
   teacherFavorites,
   users,
 } from "../db/schema.ts";
-import type { AcademicTerm, AdminClassItem, ResourceItem, UserRole } from "../types.ts";
+import type {
+  AcademicTerm,
+  AdminClassItem,
+  JournalPost,
+  ResourceItem,
+  ResourceReview,
+  UserRole,
+} from "../types.ts";
 
 export interface DbUser {
   id: number;
@@ -61,6 +71,7 @@ function mapResourceRow(row: typeof resources.$inferSelect): ResourceItem {
     fileSize: row.fileSize,
     fileName: row.fileName || undefined,
     fileDataUrl: row.fileDataUrl || undefined,
+    storagePath: row.storagePath || undefined,
     frontPageImageUrl: row.frontPageImageUrl || undefined,
     frontPageSubtitle: row.frontPageSubtitle || undefined,
     frontPageSchool: row.frontPageSchool || undefined,
@@ -372,7 +383,7 @@ export async function createResourceRecord(
         description: item.description,
         subject: item.subject,
         grade: item.grade,
-        curriculum: item.curriculum,
+        curriculum: item.curriculum || "General",
         category: item.category,
         classId: item.classId ?? null,
         className: item.className ?? null,
@@ -381,6 +392,7 @@ export async function createResourceRecord(
         fileSize: item.fileSize,
         fileName: item.fileName ?? null,
         fileDataUrl: item.fileDataUrl ?? null,
+        storagePath: item.storagePath ?? null,
         frontPageImageUrl: item.frontPageImageUrl ?? null,
         frontPageSubtitle: item.frontPageSubtitle ?? null,
         frontPageSchool: item.frontPageSchool ?? null,
@@ -547,3 +559,268 @@ export async function recordUserDownloadRecord(
     throw new Error("Unable to save download record.", { cause: error });
   }
 }
+
+export async function listResourceReviews(resourceId: string): Promise<ResourceReview[]> {
+  try {
+    const rows = await db
+      .select()
+      .from(resourceReviews)
+      .where(eq(resourceReviews.resourceId, resourceId))
+      .orderBy(desc(resourceReviews.createdAt));
+    return rows.map((row) => ({
+      id: row.id,
+      resourceId: row.resourceId,
+      userUid: row.userUid,
+      userName: row.userName,
+      userRole: row.userRole === "admin" ? "admin" : "teacher",
+      rating: row.rating,
+      comment: row.comment,
+      createdAt: row.createdAt.toISOString(),
+    }));
+  } catch (error) {
+    console.error("Database listResourceReviews failed:", error);
+    throw new Error("Unable to load resource reviews.", { cause: error });
+  }
+}
+
+export async function submitResourceReview(input: {
+  resourceId: string;
+  userUid: string;
+  userName: string;
+  userRole: UserRole;
+  rating: number;
+  comment: string;
+}): Promise<{ review: ResourceReview; resource: ResourceItem | null }> {
+  try {
+    const existing = await db
+      .select()
+      .from(resourceReviews)
+      .where(
+        and(
+          eq(resourceReviews.resourceId, input.resourceId),
+          eq(resourceReviews.userUid, input.userUid)
+        )
+      )
+      .limit(1);
+
+    const safeRating = Math.max(1, Math.min(5, Math.round(input.rating)));
+    const safeComment = input.comment.trim().slice(0, 600);
+    let savedRow: typeof resourceReviews.$inferSelect;
+
+    if (existing[0]) {
+      const updated = await db
+        .update(resourceReviews)
+        .set({
+          userName: input.userName,
+          userRole: input.userRole,
+          rating: safeRating,
+          comment: safeComment,
+          createdAt: new Date(),
+        })
+        .where(eq(resourceReviews.id, existing[0].id))
+        .returning();
+      savedRow = updated[0];
+    } else {
+      const inserted = await db
+        .insert(resourceReviews)
+        .values({
+          resourceId: input.resourceId,
+          userUid: input.userUid,
+          userName: input.userName,
+          userRole: input.userRole,
+          rating: safeRating,
+          comment: safeComment,
+        })
+        .returning();
+      savedRow = inserted[0];
+    }
+
+    const allReviews = await db
+      .select({ rating: resourceReviews.rating })
+      .from(resourceReviews)
+      .where(eq(resourceReviews.resourceId, input.resourceId));
+
+    const count = allReviews.length;
+    const avg =
+      count > 0
+        ? Math.round((allReviews.reduce((s, r) => s + r.rating, 0) / count) * 10) / 10
+        : 5.0;
+
+    await db
+      .update(resources)
+      .set({ rating: avg, ratingCount: count })
+      .where(eq(resources.id, input.resourceId));
+
+    const resource = await getResourceById(input.resourceId);
+    return {
+      review: {
+        id: savedRow.id,
+        resourceId: savedRow.resourceId,
+        userUid: savedRow.userUid,
+        userName: savedRow.userName,
+        userRole: savedRow.userRole === "admin" ? "admin" : "teacher",
+        rating: savedRow.rating,
+        comment: savedRow.comment,
+        createdAt: savedRow.createdAt.toISOString(),
+      },
+      resource,
+    };
+  } catch (error) {
+    console.error("Database submitResourceReview failed:", error);
+    throw new Error("Unable to submit review.", { cause: error });
+  }
+}
+
+export async function subscribeNewsletter(email: string): Promise<void> {
+  try {
+    await db
+      .insert(newsletterSubscribers)
+      .values({ email: email.trim().toLowerCase() })
+      .onConflictDoNothing();
+  } catch (error) {
+    console.error("Database subscribeNewsletter failed:", error);
+    throw new Error("Unable to subscribe email.", { cause: error });
+  }
+}
+
+function mapJournalPostRow(row: typeof journalPosts.$inferSelect): JournalPost {
+  return {
+    id: row.id,
+    title: row.title,
+    excerpt: row.excerpt,
+    content: row.content,
+    category: row.category,
+    coverImageUrl: row.coverImageUrl || undefined,
+    videoUrl: row.videoUrl || undefined,
+    galleryImages: Array.isArray(row.galleryImages) ? row.galleryImages : [],
+    authorName: row.authorName,
+    authorRole: row.authorRole,
+    readTime: row.readTime,
+    status: row.status === "draft" ? "draft" : "published",
+    viewCount: row.viewCount,
+    createdAt: row.createdAt,
+  };
+}
+
+export async function listJournalPosts(includeDrafts: boolean): Promise<JournalPost[]> {
+  try {
+    if (includeDrafts) {
+      const rows = await db
+        .select()
+        .from(journalPosts)
+        .orderBy(desc(journalPosts.createdAt));
+      return rows.map(mapJournalPostRow);
+    }
+    const rows = await db
+      .select()
+      .from(journalPosts)
+      .where(eq(journalPosts.status, "published"))
+      .orderBy(desc(journalPosts.createdAt));
+    return rows.map(mapJournalPostRow);
+  } catch (error) {
+    console.error("Database listJournalPosts failed:", error);
+    throw new Error("Unable to load journal articles.", { cause: error });
+  }
+}
+
+export async function getJournalPostById(postId: string): Promise<JournalPost | null> {
+  try {
+    const rows = await db
+      .select()
+      .from(journalPosts)
+      .where(eq(journalPosts.id, postId))
+      .limit(1);
+    return rows[0] ? mapJournalPostRow(rows[0]) : null;
+  } catch (error) {
+    console.error("Database getJournalPostById failed:", error);
+    throw new Error("Unable to load journal article.", { cause: error });
+  }
+}
+
+export async function createJournalPost(
+  post: JournalPost,
+  createdByUid?: string
+): Promise<JournalPost> {
+  try {
+    const inserted = await db
+      .insert(journalPosts)
+      .values({
+        id: post.id,
+        title: post.title,
+        excerpt: post.excerpt,
+        content: post.content,
+        category: post.category,
+        coverImageUrl: post.coverImageUrl ?? null,
+        videoUrl: post.videoUrl ?? null,
+        galleryImages: post.galleryImages ?? [],
+        authorName: post.authorName,
+        authorRole: post.authorRole,
+        readTime: post.readTime,
+        status: post.status,
+        viewCount: post.viewCount ?? 0,
+        createdByUid: createdByUid ?? null,
+        createdAt: post.createdAt,
+      })
+      .returning();
+    return mapJournalPostRow(inserted[0]);
+  } catch (error) {
+    console.error("Database createJournalPost failed:", error);
+    throw new Error("Unable to create journal article.", { cause: error });
+  }
+}
+
+export async function updateJournalPost(
+  postId: string,
+  updates: Partial<JournalPost>
+): Promise<JournalPost | null> {
+  try {
+    const patch: Partial<typeof journalPosts.$inferInsert> = {};
+    if (typeof updates.title === "string") patch.title = updates.title;
+    if (typeof updates.excerpt === "string") patch.excerpt = updates.excerpt;
+    if (typeof updates.content === "string") patch.content = updates.content;
+    if (typeof updates.category === "string") patch.category = updates.category;
+    if (updates.coverImageUrl !== undefined) patch.coverImageUrl = updates.coverImageUrl || null;
+    if (updates.videoUrl !== undefined) patch.videoUrl = updates.videoUrl || null;
+    if (Array.isArray(updates.galleryImages)) patch.galleryImages = updates.galleryImages;
+    if (typeof updates.readTime === "string") patch.readTime = updates.readTime;
+    if (updates.status === "published" || updates.status === "draft") patch.status = updates.status;
+
+    const updated = await db
+      .update(journalPosts)
+      .set(patch)
+      .where(eq(journalPosts.id, postId))
+      .returning();
+    return updated[0] ? mapJournalPostRow(updated[0]) : null;
+  } catch (error) {
+    console.error("Database updateJournalPost failed:", error);
+    throw new Error("Unable to update journal article.", { cause: error });
+  }
+}
+
+export async function deleteJournalPost(postId: string): Promise<boolean> {
+  try {
+    const deleted = await db
+      .delete(journalPosts)
+      .where(eq(journalPosts.id, postId))
+      .returning({ id: journalPosts.id });
+    return deleted.length > 0;
+  } catch (error) {
+    console.error("Database deleteJournalPost failed:", error);
+    throw new Error("Unable to delete journal article.", { cause: error });
+  }
+}
+
+export async function incrementJournalView(postId: string): Promise<JournalPost | null> {
+  try {
+    const updated = await db
+      .update(journalPosts)
+      .set({ viewCount: sql`${journalPosts.viewCount} + 1` })
+      .where(eq(journalPosts.id, postId))
+      .returning();
+    return updated[0] ? mapJournalPostRow(updated[0]) : null;
+  } catch (error) {
+    console.error("Database incrementJournalView failed:", error);
+    throw new Error("Unable to record article view.", { cause: error });
+  }
+}
+

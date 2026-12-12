@@ -10,20 +10,26 @@ import {
   approveResourceRecord,
   claimInitialAdminWithPassword,
   createClassRecord,
+  createJournalPost,
   createResourceRecord,
   deleteClassRecord,
+  deleteJournalPost,
   deleteResourceRecord,
   extractBucketPathFromUrl,
   findUserByEmail,
   findUserByUid,
   getDatabaseHealth,
+  getJournalPostById,
   getResourceById,
   getUserDownloadHistoryList,
   getUserFavoritesList,
   hasAnyAdminUser,
+  incrementJournalView,
   incrementResourceDownloadRecord,
   isSupabaseActive,
   listAllClasses,
+  listJournalPosts,
+  listResourceReviews,
   listResources,
   recordUserDownloadRecord,
   registerTeacherWithPassword,
@@ -31,9 +37,12 @@ import {
   removeSubjectFromClassRecord,
   sbDownloadFromBucket,
   sbUploadToBucket,
+  submitResourceReview,
+  subscribeNewsletter,
   SupabaseSchemaError,
   toggleUserFavoriteRecord,
   updateClassTermRecord,
+  updateJournalPost,
   upsertGoogleUser,
   verifyUserCredentials,
 } from "./src/db/store.ts";
@@ -47,7 +56,7 @@ import {
   signSessionToken,
   timingSafeStringMatch,
 } from "./src/middleware/auth.ts";
-import type { AcademicTerm, ResourceItem } from "./src/types.ts";
+import type { AcademicTerm, JournalPost, ResourceItem } from "./src/types.ts";
 
 dotenv.config();
 
@@ -766,7 +775,7 @@ async function startServer() {
             : `Curriculum resource for ${body.subject || "General Studies"}.`,
         subject: typeof body.subject === "string" ? body.subject : "Mathematics",
         grade: body.grade || "Grade 7-9 (Junior High)",
-        curriculum: body.curriculum || "National Curriculum (GES/WAEC)",
+        curriculum: body.curriculum || "General",
         category: body.category || "Scheme of Work",
         classId: typeof body.classId === "string" ? body.classId : undefined,
         className: typeof body.className === "string" ? body.className : undefined,
@@ -891,6 +900,7 @@ async function startServer() {
     "zip",
     "mp4",
     "mov",
+    "webm",
     "txt",
     "png",
     "jpg",
@@ -898,6 +908,7 @@ async function startServer() {
     "webp",
   ]);
   const ALLOWED_COVER_EXTS = new Set(["png", "jpg", "jpeg", "webp"]);
+  const ALLOWED_JOURNAL_EXTS = new Set(["png", "jpg", "jpeg", "webp", "mp4", "mov", "webm"]);
 
   app.post(
     "/api/storage/upload",
@@ -915,7 +926,12 @@ async function startServer() {
         }
 
         const folderHeader = req.headers["x-upload-folder"];
-        const folder = folderHeader === "covers" ? "covers" : "resources";
+        const folder: "resources" | "covers" | "journal" =
+          folderHeader === "covers"
+            ? "covers"
+            : folderHeader === "journal"
+            ? "journal"
+            : "resources";
 
         const rawNameHeader = req.headers["x-file-name"];
         const decodedName =
@@ -934,9 +950,15 @@ async function startServer() {
           if (buffer.length > 5 * 1024 * 1024) {
             return res.status(400).json({ error: "Cover image must be under 5 MB." });
           }
+        } else if (folder === "journal") {
+          if (!ALLOWED_JOURNAL_EXTS.has(ext)) {
+            return res.status(400).json({
+              error: "Journal media must be PNG, JPG, JPEG, WEBP, MP4, MOV, or WEBM.",
+            });
+          }
         } else if (!ALLOWED_RESOURCE_EXTS.has(ext)) {
           return res.status(400).json({
-            error: "Unsupported file format. Allowed: PDF, DOCX, PPTX, ZIP, MP4, TXT, PNG, JPG, WEBP.",
+            error: "Unsupported file format. Allowed: PDF, DOCX, PPTX, ZIP, MP4, WEBM, TXT, PNG, JPG, WEBP.",
           });
         }
 
@@ -987,6 +1009,9 @@ async function startServer() {
         }
       }
 
+      const isInline = req.query.inline === "1" || req.query.inline === "true";
+      const dispositionType = isInline ? "inline" : "attachment";
+
       const safeSlug =
         resource.title.replace(/[^a-z0-9]/gi, "_").toLowerCase() || "edusource_resource";
       const downloadName =
@@ -999,7 +1024,7 @@ async function startServer() {
       if (bucketPath && isSupabaseActive()) {
         const fileObj = await sbDownloadFromBucket(bucketPath);
         res.setHeader("Content-Type", fileObj.contentType);
-        res.setHeader("Content-Disposition", `attachment; filename="${downloadName}"`);
+        res.setHeader("Content-Disposition", `${dispositionType}; filename="${downloadName}"`);
         res.setHeader("X-Content-Type-Options", "nosniff");
         return res.send(fileObj.buffer);
       }
@@ -1009,7 +1034,7 @@ async function startServer() {
         if (match) {
           const buf = Buffer.from(match[2], "base64");
           res.setHeader("Content-Type", match[1]);
-          res.setHeader("Content-Disposition", `attachment; filename="${downloadName}"`);
+          res.setHeader("Content-Disposition", `${dispositionType}; filename="${downloadName}"`);
           res.setHeader("X-Content-Type-Options", "nosniff");
           return res.send(buf);
         }
@@ -1026,7 +1051,6 @@ async function startServer() {
         `Category: ${resource.category}`,
         `Subject: ${resource.subject}`,
         `Grade Level: ${resource.grade}`,
-        `Curriculum: ${resource.curriculum}`,
         `Author: ${resource.author.name} (${resource.author.role})`,
         `Created: ${resource.createdAt}`,
         "",
@@ -1037,7 +1061,7 @@ async function startServer() {
         .join("\n");
 
       res.setHeader("Content-Type", "text/plain; charset=utf-8");
-      res.setHeader("Content-Disposition", `attachment; filename="${safeSlug}.txt"`);
+      res.setHeader("Content-Disposition", `${dispositionType}; filename="${safeSlug}.txt"`);
       res.setHeader("X-Content-Type-Options", "nosniff");
       return res.send(Buffer.from(summary, "utf8"));
     } catch (error: any) {
@@ -1045,6 +1069,259 @@ async function startServer() {
         return res.status(503).json({ supabaseSetupRequired: true, error: error.message });
       }
       return res.status(500).json({ error: error.message || "Failed to download resource file." });
+    }
+  });
+
+  // --- RESOURCE REVIEWS & NEWSLETTER ---
+
+  app.get("/api/resources/:id/reviews", async (req, res) => {
+    try {
+      const resource = await getResourceById(req.params.id);
+      if (!resource) {
+        return res.status(404).json({ error: "Resource not found." });
+      }
+      if (resource.status !== "published") {
+        const caller = await resolveBearerUser(req.headers.authorization);
+        if (!caller || caller.role !== "admin") {
+          return res.status(403).json({ error: "Forbidden" });
+        }
+      }
+      const reviews = await listResourceReviews(req.params.id);
+      return res.json({ reviews });
+    } catch (error: any) {
+      if (error instanceof SupabaseSchemaError) {
+        return res.json({ reviews: [], supabaseSetupRequired: true });
+      }
+      return res.status(500).json({ error: error.message || "Failed to load reviews." });
+    }
+  });
+
+  app.post("/api/resources/:id/reviews", requireAuth, async (req: AuthRequest, res) => {
+    try {
+      const resource = await getResourceById(req.params.id);
+      if (!resource) {
+        return res.status(404).json({ error: "Resource not found." });
+      }
+      if (resource.status !== "published" && req.authUser!.role !== "admin") {
+        return res.status(403).json({ error: "Only published resources can be reviewed." });
+      }
+
+      const rawRating = Number(req.body?.rating);
+      if (!Number.isFinite(rawRating) || rawRating < 1 || rawRating > 5) {
+        return res.status(400).json({ error: "Rating must be between 1 and 5." });
+      }
+      const comment = typeof req.body?.comment === "string" ? req.body.comment.trim() : "";
+
+      const result = await submitResourceReview({
+        resourceId: req.params.id,
+        userUid: req.authUser!.uid,
+        userName: req.authUser!.name,
+        userRole: req.authUser!.role,
+        rating: Math.round(rawRating),
+        comment,
+      });
+
+      const reviews = await listResourceReviews(req.params.id);
+      return res.status(201).json({
+        review: result.review,
+        resource: result.resource,
+        reviews,
+      });
+    } catch (error: any) {
+      if (error instanceof SupabaseSchemaError) {
+        return res.status(503).json({ supabaseSetupRequired: true, error: error.message });
+      }
+      return res.status(500).json({ error: error.message || "Failed to submit review." });
+    }
+  });
+
+  app.post("/api/newsletter", async (req, res) => {
+    try {
+      const email = typeof req.body?.email === "string" ? req.body.email.trim().toLowerCase() : "";
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        return res.status(400).json({ error: "Please enter a valid email address." });
+      }
+      await subscribeNewsletter(email);
+      return res.status(201).json({ success: true });
+    } catch (error: any) {
+      if (error instanceof SupabaseSchemaError) {
+        return res.status(503).json({ supabaseSetupRequired: true, error: error.message });
+      }
+      return res.status(500).json({ error: error.message || "Failed to subscribe." });
+    }
+  });
+
+  // --- JOURNAL ARTICLES API (Images & Videos Supported) ---
+
+  const sanitizeMediaUrl = (raw: unknown): string | undefined => {
+    if (typeof raw !== "string") return undefined;
+    const trimmed = raw.trim();
+    if (!trimmed) return undefined;
+    if (
+      /^https?:\/\//i.test(trimmed) ||
+      trimmed.startsWith("/api/") ||
+      trimmed.startsWith("data:image/png;base64,") ||
+      trimmed.startsWith("data:image/jpeg;base64,") ||
+      trimmed.startsWith("data:image/jpg;base64,") ||
+      trimmed.startsWith("data:image/webp;base64,")
+    ) {
+      return trimmed.slice(0, 2000);
+    }
+    return undefined;
+  };
+
+  app.get("/api/journal", async (req, res) => {
+    try {
+      const caller = await resolveBearerUser(req.headers.authorization);
+      const isAdmin = caller?.role === "admin";
+      const posts = await listJournalPosts(isAdmin);
+      return res.json({ posts });
+    } catch (error: any) {
+      if (error instanceof SupabaseSchemaError) {
+        return res.json({ posts: [], supabaseSetupRequired: true });
+      }
+      return res.status(500).json({ error: error.message || "Failed to load journal articles." });
+    }
+  });
+
+  app.post("/api/journal", requireAuth, requireAdmin, async (req: AuthRequest, res) => {
+    try {
+      const title = typeof req.body?.title === "string" ? req.body.title.trim() : "";
+      const content = typeof req.body?.content === "string" ? req.body.content.trim() : "";
+      if (!title || !content) {
+        return res.status(400).json({ error: "Article title and body content are required." });
+      }
+
+      const rawExcerpt = typeof req.body?.excerpt === "string" ? req.body.excerpt.trim() : "";
+      const excerpt =
+        rawExcerpt || `${content.replace(/\s+/g, " ").slice(0, 175)}${content.length > 175 ? "..." : ""}`;
+      const category =
+        typeof req.body?.category === "string" && req.body.category.trim()
+          ? req.body.category.trim()
+          : "Classroom Tips";
+      const wordCount = content.split(/\s+/).filter(Boolean).length;
+      const estimatedRead = `${Math.max(1, Math.round(wordCount / 180))} min read`;
+      const readTime =
+        typeof req.body?.readTime === "string" && req.body.readTime.trim()
+          ? req.body.readTime.trim()
+          : estimatedRead;
+
+      const galleryImages = Array.isArray(req.body?.galleryImages)
+        ? req.body.galleryImages
+            .map((u: unknown) => sanitizeMediaUrl(u))
+            .filter((u: string | undefined): u is string => Boolean(u))
+            .slice(0, 12)
+        : [];
+
+      const post: JournalPost = {
+        id: `journal-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        title,
+        excerpt,
+        content,
+        category,
+        coverImageUrl: sanitizeMediaUrl(req.body?.coverImageUrl),
+        videoUrl: sanitizeMediaUrl(req.body?.videoUrl),
+        galleryImages,
+        authorName:
+          typeof req.body?.authorName === "string" && req.body.authorName.trim()
+            ? req.body.authorName.trim()
+            : req.authUser!.name,
+        authorRole: "System Admin",
+        readTime,
+        status: req.body?.status === "draft" ? "draft" : "published",
+        viewCount: 0,
+        createdAt: new Date().toISOString().split("T")[0],
+      };
+
+      const created = await createJournalPost(post, req.authUser!.uid);
+      return res.status(201).json({ post: created });
+    } catch (error: any) {
+      if (error instanceof SupabaseSchemaError) {
+        return res.status(503).json({ supabaseSetupRequired: true, error: error.message });
+      }
+      return res.status(500).json({ error: error.message || "Failed to publish journal article." });
+    }
+  });
+
+  app.patch("/api/journal/:id", requireAuth, requireAdmin, async (req: AuthRequest, res) => {
+    try {
+      const existing = await getJournalPostById(req.params.id);
+      if (!existing) {
+        return res.status(404).json({ error: "Journal article not found." });
+      }
+
+      const updates: Partial<JournalPost> = {};
+      if (typeof req.body?.title === "string" && req.body.title.trim()) {
+        updates.title = req.body.title.trim();
+      }
+      if (typeof req.body?.excerpt === "string" && req.body.excerpt.trim()) {
+        updates.excerpt = req.body.excerpt.trim();
+      }
+      if (typeof req.body?.content === "string" && req.body.content.trim()) {
+        updates.content = req.body.content.trim();
+      }
+      if (typeof req.body?.category === "string" && req.body.category.trim()) {
+        updates.category = req.body.category.trim();
+      }
+      if (req.body?.coverImageUrl !== undefined) {
+        updates.coverImageUrl = sanitizeMediaUrl(req.body.coverImageUrl) ?? "";
+      }
+      if (req.body?.videoUrl !== undefined) {
+        updates.videoUrl = sanitizeMediaUrl(req.body.videoUrl) ?? "";
+      }
+      if (Array.isArray(req.body?.galleryImages)) {
+        updates.galleryImages = req.body.galleryImages
+          .map((u: unknown) => sanitizeMediaUrl(u))
+          .filter((u: string | undefined): u is string => Boolean(u))
+          .slice(0, 12);
+      }
+      if (typeof req.body?.readTime === "string" && req.body.readTime.trim()) {
+        updates.readTime = req.body.readTime.trim();
+      }
+      if (req.body?.status === "published" || req.body?.status === "draft") {
+        updates.status = req.body.status;
+      }
+
+      const updated = await updateJournalPost(req.params.id, updates);
+      if (!updated) {
+        return res.status(404).json({ error: "Journal article not found." });
+      }
+      return res.json({ post: updated });
+    } catch (error: any) {
+      if (error instanceof SupabaseSchemaError) {
+        return res.status(503).json({ supabaseSetupRequired: true, error: error.message });
+      }
+      return res.status(500).json({ error: error.message || "Failed to update journal article." });
+    }
+  });
+
+  app.delete("/api/journal/:id", requireAuth, requireAdmin, async (req: AuthRequest, res) => {
+    try {
+      const deleted = await deleteJournalPost(req.params.id);
+      if (!deleted) {
+        return res.status(404).json({ error: "Journal article not found." });
+      }
+      return res.json({ success: true });
+    } catch (error: any) {
+      if (error instanceof SupabaseSchemaError) {
+        return res.status(503).json({ supabaseSetupRequired: true, error: error.message });
+      }
+      return res.status(500).json({ error: error.message || "Failed to delete journal article." });
+    }
+  });
+
+  app.post("/api/journal/:id/view", async (req, res) => {
+    try {
+      const updated = await incrementJournalView(req.params.id);
+      if (!updated) {
+        return res.status(404).json({ error: "Journal article not found." });
+      }
+      return res.json({ post: updated });
+    } catch (error: any) {
+      if (error instanceof SupabaseSchemaError) {
+        return res.status(503).json({ supabaseSetupRequired: true, error: error.message });
+      }
+      return res.status(500).json({ error: error.message || "Failed to update view count." });
     }
   });
 

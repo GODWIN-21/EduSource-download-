@@ -3,8 +3,9 @@ import { motion, AnimatePresence } from "motion/react";
 import { CATEGORIES } from "../data/categories";
 import { SUBJECTS } from "../data/subjects";
 import { useAuth } from "../context/AuthContext";
-import { ResourceCategory, ResourceItem, GradeLevel, CurriculumType, FrontPageAccent } from "../types";
+import { ResourceCategory, ResourceItem, GradeLevel, FrontPageAccent } from "../types";
 import { FrontPageEditor, ResourceFrontPage, resourceToFrontPageProps } from "./ResourceFrontPage";
+import { ResourcePreviewModal } from "./ResourcePreviewModal";
 import {
   detectFileType,
   getInitialAvatarDataUrl,
@@ -39,16 +40,20 @@ import {
 
 interface ServicesPageProps {
   resources: ResourceItem[];
+  isLoading?: boolean;
   onUploadResource: (newResource: ResourceItem) => Promise<{ ok: boolean; error?: string }> | void;
   onDeleteResource?: (id: string) => void;
   onDownloadResource?: (res: ResourceItem) => void;
+  onResourceUpdated?: (updated: ResourceItem) => void;
 }
 
 export const ServicesPage: React.FC<ServicesPageProps> = ({
   resources,
+  isLoading = false,
   onUploadResource,
   onDeleteResource,
   onDownloadResource,
+  onResourceUpdated,
 }) => {
   const { user, authToken, isAdminVerified, addDownload, openAuthModal } = useAuth();
   const [activeCategory, setActiveCategory] = useState<ResourceCategory | "All">("All");
@@ -60,8 +65,9 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [subject, setSubject] = useState(SUBJECTS[0].name);
+  const [isCreatingNewSubject, setIsCreatingNewSubject] = useState(false);
+  const [newSubjectName, setNewSubjectName] = useState("");
   const [grade, setGrade] = useState<GradeLevel>("Grade 7-9 (Junior High)");
-  const [curriculum, setCurriculum] = useState<CurriculumType>("National Curriculum (GES/WAEC)");
   const [authorName, setAuthorName] = useState(user?.name || "Classroom Teacher");
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [frontPageSchool, setFrontPageSchool] = useState("");
@@ -73,8 +79,9 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
   const [isUploading, setIsUploading] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
-  // Preview Modal state
+  // Preview & Delete confirmation modal state
   const [previewResource, setPreviewResource] = useState<ResourceItem | null>(null);
+  const [deleteConfirm, setDeleteConfirm] = useState<{ id: string; label: string } | null>(null);
 
   const isAdmin = isAdminVerified;
   const publishedResources = resources.filter(isAdminPublishedResource);
@@ -113,6 +120,8 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
 
   const handleOpenUpload = (cat: ResourceCategory) => {
     setUploadTargetCategory(cat);
+    setIsCreatingNewSubject(false);
+    setNewSubjectName("");
     setTitle("");
     setDescription("");
     setSelectedFile(null);
@@ -152,6 +161,12 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
     e.preventDefault();
     if (!title.trim() || isUploading) return;
 
+    const resolvedSubject = (isAdmin && isCreatingNewSubject ? newSubjectName : subject).trim();
+    if (!resolvedSubject) {
+      setUploadError("Please select or enter a subject name.");
+      return;
+    }
+
     if (!authToken) {
       setUploadError("Please sign in to upload or submit curriculum resources.");
       return;
@@ -189,10 +204,9 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
       title: title.trim(),
       description:
         description.trim() ||
-        `Uploaded ${uploadTargetCategory} resource for ${subject} (${grade}).`,
-      subject,
+        `Uploaded ${uploadTargetCategory} resource for ${resolvedSubject} (${grade}).`,
+      subject: resolvedSubject,
       grade,
-      curriculum,
       category: uploadTargetCategory,
       fileType: detectedType,
       fileSize: fileSizeStr,
@@ -217,10 +231,10 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
       },
       thumbnail:
         frontPageImageUrl ||
-        getResourceCoverDataUrl(uploadTargetCategory, subject, title.trim(), "", "", frontPageAccent),
+        getResourceCoverDataUrl(uploadTargetCategory, resolvedSubject, title.trim(), "", "", frontPageAccent),
       tags: isAdmin
-        ? [uploadTargetCategory, subject, grade, "Official Admin"]
-        : [uploadTargetCategory, subject, grade, "Pending Admin Review"],
+        ? [uploadTargetCategory, resolvedSubject, grade, "Official Admin"]
+        : [uploadTargetCategory, resolvedSubject, grade, "Pending Admin Review"],
       createdAt: new Date().toISOString().split("T")[0],
     };
 
@@ -257,6 +271,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
       q === "" ||
       res.title.toLowerCase().includes(q) ||
       res.subject.toLowerCase().includes(q) ||
+      (res.className || "").toLowerCase().includes(q) ||
       res.description.toLowerCase().includes(q);
     return matchesCategory && matchesSearch;
   });
@@ -274,7 +289,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
         {/* Services Page Header */}
         <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-2 max-w-2xl">
-            <div className="flex items-center gap-2 text-xs font-semibold text-[#2563EB] dark:text-sky-400">
+            <div className="flex items-center gap-2 text-xs font-semibold text-[#000080] dark:text-sky-400">
               <Sparkles className="w-4 h-4" />
               <span>Service Models & Resource Intake</span>
             </div>
@@ -296,12 +311,13 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
             return (
               <button
                 key={cat.id}
+                type="button"
                 onClick={() => setActiveCategory(cat.id)}
                 id={`model-tab-${cat.id.toLowerCase().replace(/\s+/g, "-")}`}
                 className={`p-4 rounded-2xl border text-left transition-colors flex flex-col justify-between gap-3 ${
                   isSelected
-                    ? "bg-blue-600 text-white border-blue-600"
-                    : "bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-800 hover:border-blue-300 dark:hover:border-slate-700"
+                    ? "bg-[#000080] text-white border-[#000080]"
+                    : "bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-800 hover:border-[#000080]/50 dark:hover:border-slate-700"
                 }`}
               >
                 <div className="flex items-center justify-between">
@@ -309,14 +325,14 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                     className={`p-2 rounded-xl ${
                       isSelected
                         ? "bg-white/15 text-white"
-                        : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300"
+                        : "bg-[#ECECFF] dark:bg-slate-800 text-[#000080] dark:text-sky-400"
                     }`}
                   >
                     {getIcon(cat.iconName)}
                   </span>
                   <span
                     className={`text-xs font-mono tabular-nums font-semibold ${
-                      isSelected ? "text-blue-100" : "text-slate-500 dark:text-slate-400"
+                      isSelected ? "text-sky-200" : "text-slate-500 dark:text-slate-400"
                     }`}
                   >
                     {countForCat} {countForCat === 1 ? "Item" : "Items"}
@@ -327,7 +343,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                   <h4 className="text-sm font-bold leading-tight">{cat.title}</h4>
                   <p
                     className={`text-xs mt-1 line-clamp-1 ${
-                      isSelected ? "text-blue-100" : "text-slate-500 dark:text-slate-400"
+                      isSelected ? "text-sky-100" : "text-slate-500 dark:text-slate-400"
                     }`}
                   >
                     {countForCat > 0 ? "Receiving uploads" : "Waiting for uploads"}
@@ -342,6 +358,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800">
           <div className="flex items-center gap-1.5 overflow-x-auto w-full sm:w-auto pb-1 sm:pb-0">
             <button
+              type="button"
               onClick={() => setActiveCategory("All")}
               className={`px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors ${
                 activeCategory === "All"
@@ -354,10 +371,11 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
             {CATEGORIES.map((cat) => (
               <button
                 key={cat.id}
+                type="button"
                 onClick={() => setActiveCategory(cat.id)}
                 className={`px-3 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors ${
                   activeCategory === cat.id
-                    ? "bg-[#2563EB] text-white"
+                    ? "bg-[#000080] text-white"
                     : "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700"
                 }`}
               >
@@ -373,7 +391,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search in models..."
-              className="w-full pl-9 pr-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full pl-9 pr-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-[#000080]"
             />
           </div>
         </div>
@@ -382,7 +400,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
         {activeCategory !== "All" && (
           <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-[#000080] text-white flex items-center justify-center shrink-0">
                 {getIcon(CATEGORIES.find((c) => c.id === activeCategory)?.iconName || "BookOpen")}
               </div>
               <div>
@@ -396,9 +414,10 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
             </div>
 
             <button
+              type="button"
               onClick={() => handleOpenUpload(activeCategory)}
               id={`upload-btn-${activeCategory.toLowerCase().replace(/\s+/g, "-")}`}
-              className="px-4 py-2.5 bg-[#2563EB] hover:bg-blue-700 text-white text-xs font-semibold rounded-xl transition-colors flex items-center gap-1.5 shrink-0 whitespace-nowrap"
+              className="px-4 py-2.5 bg-[#000080] hover:bg-[#000066] text-white text-xs font-semibold rounded-xl transition-colors flex items-center gap-1.5 shrink-0 whitespace-nowrap"
             >
               <UploadCloud className="w-4 h-4" />
               <span>{isAdmin ? `Upload to ${activeCategory}` : `Submit to ${activeCategory}`}</span>
@@ -406,8 +425,23 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
           </div>
         )}
 
-        {/* Resources Grid or Waiting State */}
-        {filteredResources.length > 0 ? (
+        {/* Resources Grid, Loading Skeletons, or Waiting State */}
+        {isLoading ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {Array.from({ length: 6 }).map((_, idx) => (
+              <div
+                key={idx}
+                className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-4 animate-pulse"
+              >
+                <div className="h-36 rounded-xl bg-slate-200 dark:bg-slate-800" />
+                <div className="space-y-2">
+                  <div className="h-3 w-28 rounded bg-slate-200 dark:bg-slate-800" />
+                  <div className="h-5 w-4/5 rounded bg-slate-200 dark:bg-slate-800" />
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : filteredResources.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {filteredResources.map((res) => (
               <div
@@ -418,7 +452,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                   <ResourceFrontPage {...resourceToFrontPageProps(res)} compact />
 
                   <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
-                    <span className="font-semibold text-[#2563EB] dark:text-sky-400">
+                    <span className="font-semibold text-[#000080] dark:text-sky-400">
                       {res.category}
                     </span>
                     <span className="font-mono">
@@ -449,23 +483,24 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
 
                   <div className="flex items-center gap-1.5">
                     <button
+                      type="button"
                       onClick={() => setPreviewResource(res)}
                       className="px-2.5 py-1.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold rounded-lg flex items-center gap-1"
                     >
                       <Eye className="w-3.5 h-3.5" /> Preview
                     </button>
                     <button
+                      type="button"
                       onClick={() => handleDownload(res)}
-                      className="px-2.5 py-1.5 bg-[#2563EB] hover:bg-blue-700 text-white text-xs font-semibold rounded-lg flex items-center gap-1"
+                      title="Download resource"
+                      className="px-2.5 py-1.5 bg-[#000080] hover:bg-[#000066] text-white text-xs font-semibold rounded-lg flex items-center gap-1"
                     >
                       <Download className="w-3.5 h-3.5" />
                     </button>
                     {isAdmin && onDeleteResource && (
                       <button
-                        onClick={() => {
-                          onDeleteResource(res.id);
-                          showToast(`Removed "${res.title}".`);
-                        }}
+                        type="button"
+                        onClick={() => setDeleteConfirm({ id: res.id, label: res.title })}
                         title="Delete uploaded resource"
                         className="p-1.5 bg-rose-50 text-rose-600 hover:bg-rose-100 dark:bg-rose-950/40 dark:text-rose-400 rounded-lg"
                       >
@@ -497,12 +532,12 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
               onDragOver={(e) => e.preventDefault()}
               onDrop={handleDrop}
               onClick={() => handleOpenUpload(activeCategory === "All" ? "Scheme of Work" : activeCategory)}
-              className="p-5 bg-slate-50 dark:bg-slate-800/50 hover:bg-blue-50/50 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl cursor-pointer transition-colors flex flex-col items-center justify-center gap-1.5"
+              className="p-5 bg-slate-50 dark:bg-slate-800/50 hover:bg-[#F2F2FF] dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl cursor-pointer transition-colors flex flex-col items-center justify-center gap-1.5"
             >
-              <FileUp className="w-6 h-6 text-blue-600" />
+              <FileUp className="w-6 h-6 text-[#000080] dark:text-sky-400" />
               <p className="text-xs font-semibold text-slate-700 dark:text-slate-200">
                 {isAdmin ? "Upload" : "Submit"} a resource to{" "}
-                <span className="text-[#2563EB] dark:text-sky-400">
+                <span className="text-[#000080] dark:text-sky-400">
                   {activeCategory === "All" ? "Scheme of Work" : activeCategory}
                 </span>
               </p>
@@ -510,9 +545,10 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
             </div>
 
             <button
+              type="button"
               onClick={() => handleOpenUpload(activeCategory === "All" ? "Scheme of Work" : activeCategory)}
               id="waiting-upload-btn"
-              className="px-5 py-2.5 bg-[#2563EB] hover:bg-blue-700 text-white font-semibold text-xs rounded-xl transition-colors inline-flex items-center gap-1.5"
+              className="px-5 py-2.5 bg-[#000080] hover:bg-[#000066] text-white font-semibold text-xs rounded-xl transition-colors inline-flex items-center gap-1.5"
             >
               <Plus className="w-4 h-4" /> {isAdmin ? "Upload Resource" : "Submit for Admin Review"}
             </button>
@@ -531,6 +567,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
               className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-xl w-full p-6 sm:p-8 shadow-2xl relative space-y-5 max-h-[90vh] overflow-y-auto"
             >
               <button
+                type="button"
                 onClick={() => setIsUploadModalOpen(false)}
                 className="absolute top-5 right-5 p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400"
               >
@@ -538,7 +575,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
               </button>
 
               <div className="space-y-1">
-                <span className="text-xs font-semibold text-[#2563EB] dark:text-sky-400">
+                <span className="text-xs font-semibold text-[#000080] dark:text-sky-400">
                   {isAdmin ? "Admin Direct Publish" : "Resource Intake Submission"}
                 </span>
                 <h3 className="text-xl font-bold text-slate-900 dark:text-white">
@@ -561,32 +598,39 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                   <div
                     onDragOver={(e) => e.preventDefault()}
                     onDrop={handleDrop}
-                    className="border border-dashed border-slate-300 dark:border-slate-700 hover:border-blue-500 rounded-xl p-5 text-center cursor-pointer bg-slate-50 dark:bg-slate-800/40 relative"
+                    className="border border-dashed border-slate-300 dark:border-slate-700 hover:border-[#000080] rounded-xl p-5 text-center cursor-pointer bg-slate-50 dark:bg-slate-800/40 relative"
                   >
                     <input
                       type="file"
                       onChange={handleFileChange}
                       className="absolute inset-0 opacity-0 cursor-pointer"
                     />
-                    <UploadCloud className="w-6 h-6 text-blue-600 mx-auto mb-1.5" />
-                    {selectedFile ? (
-                      <div>
-                        <p className="font-semibold text-slate-800 dark:text-slate-100">
+                    <UploadCloud className="w-6 h-6 text-[#000080] dark:text-sky-400 mx-auto mb-1.5" />
+                    <p className="font-semibold text-slate-700 dark:text-slate-200">
+                      Click to select a file or drag and drop
+                    </p>
+                    <p className="text-[11px] text-slate-400">PDF, DOCX, PPTX, ZIP, MP4</p>
+                  </div>
+
+                  {selectedFile && (
+                    <div className="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-[#F2F2FF] dark:bg-slate-800 border border-[#000080]/20 dark:border-slate-700">
+                      <div className="min-w-0">
+                        <p className="font-semibold text-slate-900 dark:text-white truncate">
                           {selectedFile.name}
                         </p>
-                        <p className="text-[11px] text-slate-400 font-mono">
+                        <p className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
                           {Math.max(0.1, selectedFile.size / (1024 * 1024)).toFixed(2)} MB
                         </p>
                       </div>
-                    ) : (
-                      <div>
-                        <p className="font-semibold text-slate-700 dark:text-slate-200">
-                          Click to select a file or drag and drop
-                        </p>
-                        <p className="text-[11px] text-slate-400">PDF, DOCX, PPTX, ZIP, MP4</p>
-                      </div>
-                    )}
-                  </div>
+                      <button
+                        type="button"
+                        onClick={() => setSelectedFile(null)}
+                        className="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-700 text-rose-600 dark:text-rose-400 font-semibold text-[11px] border border-slate-200 dark:border-slate-600 hover:bg-rose-50 shrink-0 flex items-center gap-1"
+                      >
+                        <X className="w-3 h-3" /> Clear
+                      </button>
+                    </div>
+                  )}
 
                   <div className="space-y-1">
                     <label className="font-semibold text-slate-700 dark:text-slate-300">
@@ -619,20 +663,60 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                     />
                   </div>
 
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div className="space-y-1">
-                      <label className="font-semibold text-slate-700 dark:text-slate-300">Subject</label>
-                      <select
-                        value={subject}
-                        onChange={(e) => setSubject(e.target.value)}
-                        className="w-full p-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-800 dark:text-slate-100"
-                      >
-                        {SUBJECTS.map((s) => (
-                          <option key={s.id} value={s.name}>
-                            {s.name}
-                          </option>
-                        ))}
-                      </select>
+                      <div className="flex items-center justify-between gap-2">
+                        <label className="font-semibold text-slate-700 dark:text-slate-300">Subject</label>
+                        {isAdmin && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setIsCreatingNewSubject((prev) => !prev);
+                              setUploadError(null);
+                            }}
+                            className="text-[11px] font-semibold text-[#000080] dark:text-sky-400 hover:underline flex items-center gap-1"
+                          >
+                            {isCreatingNewSubject ? "Choose from list" : "+ Create Subject"}
+                          </button>
+                        )}
+                      </div>
+
+                      {isAdmin && isCreatingNewSubject ? (
+                        <input
+                          type="text"
+                          required
+                          autoFocus
+                          value={newSubjectName}
+                          onChange={(e) => setNewSubjectName(e.target.value)}
+                          placeholder="e.g. Robotics, French, Coding"
+                          className="w-full p-2.5 bg-slate-50 dark:bg-slate-800 border border-[#000080] dark:border-sky-500 rounded-xl text-slate-800 dark:text-slate-100"
+                        />
+                      ) : (
+                        <select
+                          value={subject}
+                          onChange={(e) => {
+                            if (isAdmin && e.target.value === "__create_new__") {
+                              setIsCreatingNewSubject(true);
+                              setNewSubjectName("");
+                            } else {
+                              setSubject(e.target.value);
+                            }
+                          }}
+                          className="w-full p-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-800 dark:text-slate-100"
+                        >
+                          {Array.from(
+                            new Set([
+                              ...SUBJECTS.map((s) => s.name),
+                              ...publishedResources.map((r) => r.subject).filter(Boolean),
+                            ])
+                          ).map((subjName) => (
+                            <option key={subjName} value={subjName}>
+                              {subjName}
+                            </option>
+                          ))}
+                          {isAdmin && <option value="__create_new__">+ Create New Subject...</option>}
+                        </select>
+                      )}
                     </div>
 
                     <div className="space-y-1">
@@ -652,31 +736,14 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-3">
-                    <div className="space-y-1">
-                      <label className="font-semibold text-slate-700 dark:text-slate-300">Curriculum</label>
-                      <select
-                        value={curriculum}
-                        onChange={(e) => setCurriculum(e.target.value as CurriculumType)}
-                        className="w-full p-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-800 dark:text-slate-100"
-                      >
-                        <option value="National Curriculum (GES/WAEC)">National Curriculum (GES/WAEC)</option>
-                        <option value="Cambridge International">Cambridge International</option>
-                        <option value="US Common Core">US Common Core</option>
-                        <option value="IB (International Baccalaureate)">IB (International Baccalaureate)</option>
-                        <option value="Australian Curriculum">Australian Curriculum</option>
-                      </select>
-                    </div>
-
-                    <div className="space-y-1">
-                      <label className="font-semibold text-slate-700 dark:text-slate-300">Author Name</label>
-                      <input
-                        type="text"
-                        value={authorName}
-                        onChange={(e) => setAuthorName(e.target.value)}
-                        className="w-full p-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-800 dark:text-slate-100"
-                      />
-                    </div>
+                  <div className="space-y-1">
+                    <label className="font-semibold text-slate-700 dark:text-slate-300">Author Name</label>
+                    <input
+                      type="text"
+                      value={authorName}
+                      onChange={(e) => setAuthorName(e.target.value)}
+                      className="w-full p-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-800 dark:text-slate-100"
+                    />
                   </div>
 
                   <div className="space-y-1">
@@ -693,7 +760,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                   <FrontPageEditor
                     title={title}
                     category={uploadTargetCategory}
-                    subject={subject}
+                    subject={(isAdmin && isCreatingNewSubject ? newSubjectName.trim() : subject) || subject}
                     grade={grade}
                     authorName={authorName}
                     frontPageSubtitle={frontPageSubtitle}
@@ -727,7 +794,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                   <button
                     type="submit"
                     disabled={isUploading}
-                    className="w-full py-3 bg-[#2563EB] hover:bg-blue-700 disabled:opacity-60 text-white font-semibold text-xs rounded-xl transition-colors"
+                    className="w-full py-3 bg-[#000080] hover:bg-[#000066] disabled:opacity-60 text-white font-semibold text-xs rounded-xl transition-colors"
                   >
                     {isUploading
                       ? "Uploading..."
@@ -742,73 +809,62 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
         )}
       </AnimatePresence>
 
-      {/* Preview Modal */}
-      <AnimatePresence>
-        {previewResource && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
-              <motion.div
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.96 }}
-              className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative space-y-5 max-h-[90vh] overflow-y-auto"
-            >
+      {/* Delete Confirmation Modal */}
+      {deleteConfirm && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Confirm deletion"
+        >
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+            <div className="space-y-1.5">
+              <h3 className="text-base font-bold text-slate-900 dark:text-white">
+                Delete Published Resource?
+              </h3>
+              <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                Are you sure you want to delete{" "}
+                <strong className="text-slate-800 dark:text-slate-200">
+                  &ldquo;{deleteConfirm.label}&rdquo;
+                </strong>
+                ? This action cannot be undone.
+              </p>
+            </div>
+            <div className="flex items-center justify-end gap-2 pt-2">
               <button
-                onClick={() => setPreviewResource(null)}
-                className="absolute top-5 right-5 p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 z-10"
+                type="button"
+                onClick={() => setDeleteConfirm(null)}
+                className="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-semibold hover:bg-slate-200 dark:hover:bg-slate-700"
               >
-                <X className="w-5 h-5" />
+                Cancel
               </button>
-
-              <ResourceFrontPage {...resourceToFrontPageProps(previewResource)} />
-
-              <div className="space-y-2.5">
-                <span className="text-xs font-semibold text-[#2563EB] dark:text-sky-400">
-                  {previewResource.category}
-                </span>
-
-                <h3 className="text-xl font-bold text-slate-900 dark:text-white leading-tight">
-                  {previewResource.title}
-                </h3>
-
-                <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-                  {previewResource.className && (
-                    <>
-                      <span>{previewResource.className} ({previewResource.term || "Term 1"})</span>
-                      <span aria-hidden="true">·</span>
-                    </>
-                  )}
-                  <span>{previewResource.subject}</span>
-                  <span aria-hidden="true">·</span>
-                  <span>{previewResource.grade}</span>
-                  <span aria-hidden="true">·</span>
-                  <span className="font-mono">
-                    {previewResource.fileType} ({previewResource.fileSize})
-                  </span>
-                </div>
-
-                <div className="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-100 dark:border-slate-800 space-y-1.5">
-                  <h4 className="text-xs font-bold text-slate-700 dark:text-slate-300">Overview</h4>
-                  <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                    {previewResource.description}
-                  </p>
-                </div>
-
-                <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
-                  <span>Published by {previewResource.author.name}</span>
-                  <span className="font-mono">{previewResource.createdAt}</span>
-                </div>
-              </div>
-
               <button
-                onClick={() => handleDownload(previewResource)}
-                className="w-full py-3 bg-[#2563EB] hover:bg-blue-700 text-white font-semibold text-xs rounded-xl transition-colors flex items-center justify-center gap-2"
+                type="button"
+                onClick={() => {
+                  if (onDeleteResource) {
+                    onDeleteResource(deleteConfirm.id);
+                    showToast(`Removed "${deleteConfirm.label}".`);
+                  }
+                  setDeleteConfirm(null);
+                }}
+                className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold"
               >
-                <Download className="w-4 h-4" /> Download Attached File
+                Confirm Delete
               </button>
-            </motion.div>
+            </div>
           </div>
-        )}
-      </AnimatePresence>
+        </div>
+      )}
+
+      <ResourcePreviewModal
+        resource={previewResource}
+        onClose={() => setPreviewResource(null)}
+        onDownload={(res) => handleDownload(res)}
+        onResourceUpdated={(updated) => {
+          setPreviewResource(updated);
+          onResourceUpdated?.(updated);
+        }}
+      />
     </div>
   );
 };

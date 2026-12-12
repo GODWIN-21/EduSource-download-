@@ -46,6 +46,7 @@ export const resources = pgTable("resources", {
   fileSize: text("file_size").notNull(),
   fileName: text("file_name"),
   fileDataUrl: text("file_data_url"),
+  storagePath: text("storage_path"),
   frontPageImageUrl: text("front_page_image_url"),
   frontPageSubtitle: text("front_page_subtitle"),
   frontPageSchool: text("front_page_school"),
@@ -86,6 +87,43 @@ export const teacherDownloads = pgTable("teacher_downloads", {
     .references(() => resources.id, { onDelete: "cascade" })
     .notNull(),
   downloadedAt: timestamp("downloaded_at").defaultNow().notNull(),
+});
+
+export const resourceReviews = pgTable("resource_reviews", {
+  id: serial("id").primaryKey(),
+  resourceId: text("resource_id")
+    .references(() => resources.id, { onDelete: "cascade" })
+    .notNull(),
+  userUid: text("user_uid").notNull(),
+  userName: text("user_name").notNull(),
+  userRole: text("user_role").notNull().default("teacher"),
+  rating: integer("rating").notNull(),
+  comment: text("comment").notNull().default(""),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export const newsletterSubscribers = pgTable("newsletter_subscribers", {
+  id: serial("id").primaryKey(),
+  email: text("email").notNull().unique(),
+  subscribedAt: timestamp("subscribed_at").defaultNow().notNull(),
+});
+
+export const journalPosts = pgTable("journal_posts", {
+  id: text("id").primaryKey(),
+  title: text("title").notNull(),
+  excerpt: text("excerpt").notNull(),
+  content: text("content").notNull(),
+  category: text("category").notNull().default("Classroom Tips"),
+  coverImageUrl: text("cover_image_url"),
+  videoUrl: text("video_url"),
+  galleryImages: jsonb("gallery_images").$type<string[]>().notNull().default([]),
+  authorName: text("author_name").notNull(),
+  authorRole: text("author_role").notNull().default("System Admin"),
+  readTime: text("read_time").notNull().default("4 min read"),
+  status: text("status").notNull().default("published"), // "published" | "draft"
+  viewCount: integer("view_count").notNull().default(0),
+  createdByUid: text("created_by_uid").references(() => users.uid, { onDelete: "set null" }),
+  createdAt: text("created_at").notNull(),
 });
 
 export const usersRelations = relations(users, ({ many }) => ({

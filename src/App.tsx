@@ -4,6 +4,7 @@ import { AuthProvider, useAuth } from "./context/AuthContext";
 import {
   AcademicTerm,
   AdminClassItem,
+  JournalPost,
   PageView,
   FilterState,
   ResourceCategory,
@@ -25,21 +26,33 @@ import { AboutSection } from "./components/AboutSection";
 import { BlogSection } from "./components/BlogSection";
 import { ContactSection } from "./components/ContactSection";
 import { AuthModal } from "./components/AuthModal";
-import { isAdminPublishedResource } from "./utils/resourceFile";
-import { Lock, ShieldAlert, User, GraduationCap } from "lucide-react";
+import { QuickSearchModal } from "./components/QuickSearchModal";
+import { ResourcePreviewModal } from "./components/ResourcePreviewModal";
+import { JournalArticleModal } from "./components/JournalArticleModal";
+import type { JournalDraftInput } from "./components/AdminJournalPanel";
+import { isAdminPublishedResource, triggerResourceDownload } from "./utils/resourceFile";
+import { Lock, ShieldAlert, User } from "lucide-react";
 
 function MainAppContent() {
-  const { user, authToken, isAdminVerified, isAuthModalOpen, openAuthModal, closeAuthModal } = useAuth();
+  const { user, authToken, isAdminVerified, isAuthModalOpen, openAuthModal, closeAuthModal, addDownload } =
+    useAuth();
   const [currentPage, setCurrentPage] = useState<PageView>(() => {
     if (user?.role === "teacher") return "teacher-dashboard";
     return "home";
   });
   const [authModalMode, setAuthModalMode] = useState<"login" | "register">("login");
 
-  // Resources & Classes hydrated from PostgreSQL backend (start empty at 0 until Admin uploads)
+  // Resources, Classes & Journal Articles hydrated from Supabase/PostgreSQL backend
   const [resources, setResources] = useState<ResourceItem[]>([]);
   const [classes, setClasses] = useState<AdminClassItem[]>([]);
+  const [journalPosts, setJournalPosts] = useState<JournalPost[]>([]);
+  const [isLoadingData, setIsLoadingData] = useState(true);
   const [syncError, setSyncError] = useState<string | null>(null);
+
+  // Quick Search & Global Preview Modals
+  const [isQuickSearchOpen, setIsQuickSearchOpen] = useState(false);
+  const [quickPreviewResource, setQuickPreviewResource] = useState<ResourceItem | null>(null);
+  const [selectedJournalPost, setSelectedJournalPost] = useState<JournalPost | null>(null);
 
   const authHeaders = (includeJson = false): Record<string, string> => {
     const headers: Record<string, string> = {};
@@ -49,15 +62,28 @@ function MainAppContent() {
   };
 
   useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setIsQuickSearchOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
+
+  useEffect(() => {
     let active = true;
     const loadBackendData = async () => {
+      setIsLoadingData(true);
       try {
         const headers: Record<string, string> = {};
         if (authToken) headers["Authorization"] = `Bearer ${authToken}`;
 
-        const [resResp, clsResp] = await Promise.all([
+        const [resResp, clsResp, journalResp] = await Promise.all([
           fetch("/api/resources", { headers }),
           fetch("/api/classes", { headers }),
+          fetch("/api/journal", { headers }),
         ]);
 
         if (!active) return;
@@ -70,11 +96,17 @@ function MainAppContent() {
           const clsJson = await clsResp.json();
           if (Array.isArray(clsJson.classes)) setClasses(clsJson.classes);
         }
+        if (journalResp.ok) {
+          const journalJson = await journalResp.json();
+          if (Array.isArray(journalJson.posts)) setJournalPosts(journalJson.posts);
+        }
         setSyncError(null);
       } catch {
         if (active) {
           setSyncError("Unable to load curriculum records right now. Please refresh to try again.");
         }
+      } finally {
+        if (active) setIsLoadingData(false);
       }
     };
     void loadBackendData();
@@ -262,12 +294,88 @@ function MainAppContent() {
     }).catch(() => {});
   };
 
+  const handleResourceUpdated = (updated: ResourceItem) => {
+    setResources((prev) => prev.map((r) => (r.id === updated.id ? updated : r)));
+    setQuickPreviewResource((prev) => (prev && prev.id === updated.id ? updated : prev));
+  };
+
+  const handleOpenJournalPost = (post: JournalPost) => {
+    setSelectedJournalPost(post);
+    if (!post.id.startsWith("starter-")) {
+      fetch(`/api/journal/${encodeURIComponent(post.id)}/view`, {
+        method: "POST",
+      })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((data) => {
+          if (data?.post) {
+            setJournalPosts((prev) =>
+              prev.map((p) => (p.id === data.post.id ? data.post : p))
+            );
+            setSelectedJournalPost((curr) =>
+              curr && curr.id === data.post.id ? data.post : curr
+            );
+          }
+        })
+        .catch(() => {});
+    }
+  };
+
+  const handleCreateJournalPost = async (
+    input: JournalDraftInput
+  ): Promise<{ ok: boolean; error?: string }> => {
+    try {
+      const resp = await fetch("/api/journal", {
+        method: "POST",
+        headers: authHeaders(true),
+        body: JSON.stringify(input),
+      });
+      const data = await resp.json().catch(() => null);
+      if (!resp.ok || !data?.post) {
+        return { ok: false, error: data?.error || "Could not create journal article." };
+      }
+      setJournalPosts((prev) => [data.post, ...prev]);
+      return { ok: true };
+    } catch (err: any) {
+      return { ok: false, error: err?.message || "Network error while creating article." };
+    }
+  };
+
+  const handleUpdateJournalPost = async (
+    id: string,
+    updates: Partial<JournalPost>
+  ): Promise<{ ok: boolean; error?: string }> => {
+    try {
+      const resp = await fetch(`/api/journal/${encodeURIComponent(id)}`, {
+        method: "PATCH",
+        headers: authHeaders(true),
+        body: JSON.stringify(updates),
+      });
+      const data = await resp.json().catch(() => null);
+      if (!resp.ok || !data?.post) {
+        return { ok: false, error: data?.error || "Could not update journal article." };
+      }
+      setJournalPosts((prev) => prev.map((p) => (p.id === id ? data.post : p)));
+      return { ok: true };
+    } catch (err: any) {
+      return { ok: false, error: err?.message || "Network error while updating article." };
+    }
+  };
+
+  const handleDeleteJournalPost = (id: string) => {
+    setJournalPosts((prev) => prev.filter((p) => p.id !== id));
+    fetch(`/api/journal/${encodeURIComponent(id)}`, {
+      method: "DELETE",
+      headers: authHeaders(),
+    }).catch(() => setSyncError("Could not delete journal article."));
+  };
+
   // Global Resource Filter State
   const [filters, setFilters] = useState<FilterState>({
     searchQuery: "",
     subject: "All Subjects",
     grade: "All Grades",
-    curriculum: "All Curriculums",
+    className: "All Classes",
+    term: "All Terms",
     category: "All Categories",
     fileType: "All Formats",
     sortBy: "popular",
@@ -281,6 +389,15 @@ function MainAppContent() {
 
   const handleSubjectSelect = (subjectName: string) => {
     setFilters((prev) => ({ ...prev, subject: subjectName }));
+    setCurrentPage("resources");
+  };
+
+  const handleClassSelect = (classItem: AdminClassItem) => {
+    setFilters((prev) => ({
+      ...prev,
+      className: classItem.name,
+      term: classItem.term,
+    }));
     setCurrentPage("resources");
   };
 
@@ -299,6 +416,7 @@ function MainAppContent() {
           setAuthModalMode(mode);
           openAuthModal();
         }}
+        onOpenSearch={() => setIsQuickSearchOpen(true)}
       />
 
       {/* Main Page Router */}
@@ -325,64 +443,84 @@ function MainAppContent() {
             <HomeShowcaseSection
               setCurrentPage={setCurrentPage}
               resources={publishedResources}
+              journalPosts={journalPosts}
               classesCount={classes.length}
               onSelectCategory={handleCategorySelect}
               onSelectSubject={handleSubjectSelect}
+              onSelectJournalPost={handleOpenJournalPost}
             />
           </>
         )}
 
         {currentPage === "services" && (
-          <div className="pt-[68px] md:pt-[96px]">
+          <div className="pt-[68px]">
             <ServicesPage
               resources={resources}
+              isLoading={isLoadingData}
               onUploadResource={handleUploadResource}
               onDeleteResource={handleDeleteResource}
               onDownloadResource={handleDownloadResource}
+              onResourceUpdated={handleResourceUpdated}
             />
           </div>
         )}
 
         {currentPage === "resources" && (
-          <div className="pt-[68px] md:pt-[96px]">
+          <div className="pt-[68px]">
             <SearchSection
               filters={filters}
               setFilters={setFilters}
               totalResultsCount={publishedResources.length}
+              classes={classes}
+              resources={publishedResources}
             />
             <FeaturedResources
               resources={publishedResources}
               filters={filters}
               setFilters={setFilters}
+              classes={classes}
+              isLoading={isLoadingData}
               onDownloadResource={handleDownloadResource}
+              onResourceUpdated={handleResourceUpdated}
             />
           </div>
         )}
 
         {currentPage === "subjects" && (
-          <div className="pt-[68px] md:pt-[96px]">
+          <div className="pt-[68px]">
             <SubjectsSection onSelectSubject={handleSubjectSelect} resources={publishedResources} />
           </div>
         )}
 
         {currentPage === "pricing" && <PricingSection />}
-        {currentPage === "about" && <div className="pt-[68px] md:pt-[96px]"><AboutSection /></div>}
-        {currentPage === "blog" && <div className="pt-[68px] md:pt-[96px]"><BlogSection /></div>}
-        {currentPage === "contact" && <div className="pt-[68px] md:pt-[96px]"><ContactSection /></div>}
+        {currentPage === "about" && <div className="pt-[68px]"><AboutSection /></div>}
+        {currentPage === "blog" && (
+          <div className="pt-[68px]">
+            <BlogSection
+              posts={journalPosts}
+              isLoading={isLoadingData}
+              onSelectPost={handleOpenJournalPost}
+            />
+          </div>
+        )}
+        {currentPage === "contact" && <div className="pt-[68px]"><ContactSection /></div>}
 
         {/* Teacher Platform — Strictly Teacher Role Only */}
         {currentPage === "teacher-dashboard" && (
-          <div className="pt-[68px] md:pt-[96px]">
+          <div className="pt-[68px]">
             {user && user.role === "teacher" ? (
               <TeacherDashboard
                 resources={resources}
+                classes={classes}
+                isLoading={isLoadingData}
                 onUploadResource={handleUploadResource}
                 onDownloadResource={handleDownloadResource}
+                onResourceUpdated={handleResourceUpdated}
               />
             ) : (
               <div className="min-h-[70vh] flex items-center justify-center py-16 px-4 bg-slate-50 dark:bg-slate-950">
                 <div className="max-w-md w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-8 text-center space-y-5 shadow-lg">
-                  <div className="w-14 h-14 bg-blue-50 dark:bg-blue-950/60 rounded-2xl flex items-center justify-center mx-auto text-blue-600 dark:text-sky-400">
+                  <div className="w-14 h-14 bg-[#ECECFF] dark:bg-blue-950/60 rounded-2xl flex items-center justify-center mx-auto text-[#000080] dark:text-sky-400">
                     <Lock className="w-7 h-7" />
                   </div>
                   <div className="space-y-2">
@@ -418,11 +556,13 @@ function MainAppContent() {
 
         {/* Admin Platform — Strictly Verified Admin Login Only */}
         {currentPage === "admin-dashboard" && (
-          <div className="pt-[68px] md:pt-[96px]">
+          <div className="pt-[68px]">
             {isAdminVerified ? (
               <AdminPage
                 resources={resources}
                 classes={classes}
+                journalPosts={journalPosts}
+                isLoading={isLoadingData}
                 onAddClass={handleAddClass}
                 onUpdateClassTerm={handleUpdateClassTerm}
                 onAddSubjectToClass={handleAddSubjectToClass}
@@ -433,6 +573,10 @@ function MainAppContent() {
                 onApproveResource={handleApproveResource}
                 onRejectResource={handleRejectResource}
                 onDownloadResource={handleDownloadResource}
+                onResourceUpdated={handleResourceUpdated}
+                onCreateJournalPost={handleCreateJournalPost}
+                onUpdateJournalPost={handleUpdateJournalPost}
+                onDeleteJournalPost={handleDeleteJournalPost}
               />
             ) : (
               <div className="min-h-[70vh] flex items-center justify-center py-16 px-4 bg-slate-50 dark:bg-slate-950">
@@ -481,6 +625,37 @@ function MainAppContent() {
         onClose={closeAuthModal}
         initialMode={authModalMode}
         onSuccessLogin={handleSuccessLogin}
+      />
+
+      {/* Global Ctrl+K Quick Search Modal */}
+      <QuickSearchModal
+        isOpen={isQuickSearchOpen}
+        onClose={() => setIsQuickSearchOpen(false)}
+        resources={publishedResources}
+        classes={classes}
+        journalPosts={journalPosts}
+        onSelectResource={(res) => setQuickPreviewResource(res)}
+        onSelectClass={handleClassSelect}
+        onSelectSubject={handleSubjectSelect}
+        onSelectJournalPost={handleOpenJournalPost}
+      />
+
+      {/* Global Preview Modal for Quick Search Results */}
+      <ResourcePreviewModal
+        resource={quickPreviewResource}
+        onClose={() => setQuickPreviewResource(null)}
+        onDownload={(res) => {
+          void triggerResourceDownload(res, authToken);
+          addDownload(res.id);
+          handleDownloadResource(res);
+        }}
+        onResourceUpdated={handleResourceUpdated}
+      />
+
+      {/* Global Journal Article Reader Modal */}
+      <JournalArticleModal
+        post={selectedJournalPost}
+        onClose={() => setSelectedJournalPost(null)}
       />
     </div>
   );

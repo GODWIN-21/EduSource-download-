@@ -4,7 +4,14 @@ import {
   getSupabaseServerClient,
   SUPABASE_STORAGE_BUCKET,
 } from "../lib/supabaseServer.ts";
-import type { AcademicTerm, AdminClassItem, ResourceItem, UserRole } from "../types.ts";
+import type {
+  AcademicTerm,
+  AdminClassItem,
+  JournalPost,
+  ResourceItem,
+  ResourceReview,
+  UserRole,
+} from "../types.ts";
 import type { DbUser } from "./repository.ts";
 
 export class SupabaseSchemaError extends Error {
@@ -193,6 +200,9 @@ export async function checkSupabaseHealth(): Promise<{
     "edusource_resources",
     "edusource_favorites",
     "edusource_downloads",
+    "edusource_reviews",
+    "edusource_newsletter_subscribers",
+    "edusource_journal_posts",
   ] as const;
 
   for (const tbl of tables) {
@@ -516,7 +526,7 @@ export async function sbCreateResourceRecord(
       description: item.description,
       subject: item.subject,
       grade: item.grade,
-      curriculum: item.curriculum,
+      curriculum: item.curriculum || "General",
       category: item.category,
       class_id: item.classId ?? null,
       class_name: item.className ?? null,
@@ -620,7 +630,7 @@ export function extractBucketPathFromUrl(urlOrPath?: string | null): string | nu
 }
 
 export async function sbUploadToBucket(params: {
-  folder: "resources" | "covers";
+  folder: "resources" | "covers" | "journal";
   fileName: string;
   contentType: string;
   buffer: Buffer;
@@ -778,3 +788,228 @@ export async function sbRecordUserDownloadRecord(
     .insert({ user_uid: userUid, resource_id: resourceId });
   if (error) throwSupabaseError("recordUserDownloadRecord", error);
 }
+
+interface SupabaseReviewRow {
+  id: number;
+  resource_id: string;
+  user_uid: string;
+  user_name: string;
+  user_role: string;
+  rating: number;
+  comment: string;
+  created_at: string;
+}
+
+function mapReviewRow(row: SupabaseReviewRow): ResourceReview {
+  return {
+    id: Number(row.id),
+    resourceId: row.resource_id,
+    userUid: row.user_uid,
+    userName: row.user_name,
+    userRole: row.user_role === "admin" ? "admin" : "teacher",
+    rating: Number(row.rating),
+    comment: row.comment || "",
+    createdAt: row.created_at,
+  };
+}
+
+export async function sbListResourceReviews(resourceId: string): Promise<ResourceReview[]> {
+  const client = getClientOrThrow();
+  const { data, error } = await client
+    .from("edusource_reviews")
+    .select("*")
+    .eq("resource_id", resourceId)
+    .order("created_at", { ascending: false });
+  if (error) throwSupabaseError("listResourceReviews", error);
+  return ((data as SupabaseReviewRow[] | null) || []).map(mapReviewRow);
+}
+
+export async function sbSubmitResourceReview(input: {
+  resourceId: string;
+  userUid: string;
+  userName: string;
+  userRole: UserRole;
+  rating: number;
+  comment: string;
+}): Promise<{ review: ResourceReview; resource: ResourceItem | null }> {
+  const client = getClientOrThrow();
+  const { data, error } = await client.rpc("edusource_submit_resource_review", {
+    p_resource_id: input.resourceId,
+    p_user_uid: input.userUid,
+    p_user_name: input.userName,
+    p_user_role: input.userRole,
+    p_rating: input.rating,
+    p_comment: input.comment,
+  });
+  if (error) throwSupabaseError("edusource_submit_resource_review", error);
+  const rows = (data as SupabaseReviewRow[] | null) || [];
+  if (!rows[0]) throw new Error("Failed to save review.");
+  const resource = await sbGetResourceById(input.resourceId);
+  return { review: mapReviewRow(rows[0]), resource };
+}
+
+export async function sbSubscribeNewsletter(email: string): Promise<void> {
+  const client = getClientOrThrow();
+  const normalized = email.trim().toLowerCase();
+  const { error } = await client
+    .from("edusource_newsletter_subscribers")
+    .upsert({ email: normalized }, { onConflict: "email", ignoreDuplicates: true });
+  if (error) throwSupabaseError("subscribeNewsletter", error);
+}
+
+interface SupabaseJournalPostRow {
+  id: string;
+  title: string;
+  excerpt: string;
+  content: string;
+  category: string;
+  cover_image_url: string | null;
+  video_url: string | null;
+  gallery_images: unknown;
+  author_name: string;
+  author_role: string;
+  read_time: string;
+  status: string;
+  view_count: number;
+  created_by_uid: string | null;
+  created_at: string;
+}
+
+function mapJournalPostRow(row: SupabaseJournalPostRow): JournalPost {
+  return {
+    id: row.id,
+    title: row.title,
+    excerpt: row.excerpt,
+    content: row.content,
+    category: row.category || "Classroom Tips",
+    coverImageUrl: row.cover_image_url || undefined,
+    videoUrl: row.video_url || undefined,
+    galleryImages: Array.isArray(row.gallery_images)
+      ? row.gallery_images.filter((u): u is string => typeof u === "string")
+      : [],
+    authorName: row.author_name,
+    authorRole: row.author_role || "System Admin",
+    readTime: row.read_time || "4 min read",
+    status: row.status === "draft" ? "draft" : "published",
+    viewCount: Number(row.view_count) || 0,
+    createdAt: row.created_at,
+  };
+}
+
+export async function sbListJournalPosts(includeDrafts: boolean): Promise<JournalPost[]> {
+  const client = getClientOrThrow();
+  const base = client
+    .from("edusource_journal_posts")
+    .select("*")
+    .order("created_at", { ascending: false });
+  const { data, error } = includeDrafts ? await base : await base.eq("status", "published");
+  if (error) throwSupabaseError("listJournalPosts", error);
+  return ((data as SupabaseJournalPostRow[] | null) || []).map(mapJournalPostRow);
+}
+
+export async function sbGetJournalPostById(postId: string): Promise<JournalPost | null> {
+  const client = getClientOrThrow();
+  const { data, error } = await client
+    .from("edusource_journal_posts")
+    .select("*")
+    .eq("id", postId)
+    .maybeSingle();
+  if (error) throwSupabaseError("getJournalPostById", error);
+  return data ? mapJournalPostRow(data as SupabaseJournalPostRow) : null;
+}
+
+export async function sbCreateJournalPost(
+  post: JournalPost,
+  createdByUid?: string
+): Promise<JournalPost> {
+  const client = getClientOrThrow();
+  const safeCreatedByUid =
+    createdByUid && createdByUid !== "env-admin" ? createdByUid : null;
+
+  const { data, error } = await client
+    .from("edusource_journal_posts")
+    .insert({
+      id: post.id,
+      title: post.title,
+      excerpt: post.excerpt,
+      content: post.content,
+      category: post.category,
+      cover_image_url: post.coverImageUrl ?? null,
+      video_url: post.videoUrl ?? null,
+      gallery_images: post.galleryImages ?? [],
+      author_name: post.authorName,
+      author_role: post.authorRole,
+      read_time: post.readTime,
+      status: post.status,
+      view_count: post.viewCount ?? 0,
+      created_by_uid: safeCreatedByUid,
+      created_at: post.createdAt,
+    })
+    .select("*")
+    .single();
+  if (error) throwSupabaseError("createJournalPost", error);
+  return mapJournalPostRow(data as SupabaseJournalPostRow);
+}
+
+export async function sbUpdateJournalPost(
+  postId: string,
+  updates: Partial<JournalPost>
+): Promise<JournalPost | null> {
+  const client = getClientOrThrow();
+  const payload: Record<string, unknown> = {};
+  if (typeof updates.title === "string") payload.title = updates.title;
+  if (typeof updates.excerpt === "string") payload.excerpt = updates.excerpt;
+  if (typeof updates.content === "string") payload.content = updates.content;
+  if (typeof updates.category === "string") payload.category = updates.category;
+  if (updates.coverImageUrl !== undefined) payload.cover_image_url = updates.coverImageUrl || null;
+  if (updates.videoUrl !== undefined) payload.video_url = updates.videoUrl || null;
+  if (Array.isArray(updates.galleryImages)) payload.gallery_images = updates.galleryImages;
+  if (typeof updates.readTime === "string") payload.read_time = updates.readTime;
+  if (updates.status === "published" || updates.status === "draft") payload.status = updates.status;
+
+  const { data, error } = await client
+    .from("edusource_journal_posts")
+    .update(payload)
+    .eq("id", postId)
+    .select("*")
+    .maybeSingle();
+  if (error) throwSupabaseError("updateJournalPost", error);
+  return data ? mapJournalPostRow(data as SupabaseJournalPostRow) : null;
+}
+
+export async function sbDeleteJournalPost(postId: string): Promise<boolean> {
+  const client = getClientOrThrow();
+  const existing = await sbGetJournalPostById(postId);
+
+  const { data, error } = await client
+    .from("edusource_journal_posts")
+    .delete()
+    .eq("id", postId)
+    .select("id");
+  if (error) throwSupabaseError("deleteJournalPost", error);
+
+  const deleted = Array.isArray(data) && data.length > 0;
+  if (deleted && existing) {
+    const pathsToDelete = [
+      extractBucketPathFromUrl(existing.coverImageUrl),
+      extractBucketPathFromUrl(existing.videoUrl),
+      ...existing.galleryImages.map((img) => extractBucketPathFromUrl(img)),
+    ].filter((p): p is string => Boolean(p));
+
+    if (pathsToDelete.length > 0) {
+      await client.storage.from(SUPABASE_STORAGE_BUCKET).remove(pathsToDelete).catch(() => {});
+    }
+  }
+  return deleted;
+}
+
+export async function sbIncrementJournalView(postId: string): Promise<JournalPost | null> {
+  const client = getClientOrThrow();
+  const { data, error } = await client.rpc("edusource_increment_journal_view", {
+    p_post_id: postId,
+  });
+  if (error) throwSupabaseError("incrementJournalView", error);
+  const rows = (data as SupabaseJournalPostRow[] | null) || [];
+  return rows[0] ? mapJournalPostRow(rows[0]) : null;
+}
+

@@ -45,7 +45,7 @@ export const ResourceCard: React.FC<ResourceCardProps> = ({
 
         {/* Body Content */}
         <div className="space-y-1.5 mb-3">
-          <div className="flex items-center justify-between gap-2 text-[11px] font-semibold text-[#2563EB] dark:text-sky-400">
+          <div className="flex items-center justify-between gap-2 text-[11px] font-semibold text-[#000080] dark:text-sky-400">
             <span className="truncate">{resource.subject}</span>
             <div className="flex items-center gap-1.5 shrink-0">
               <span className="text-slate-500 dark:text-slate-400 font-mono text-[10px]">
@@ -72,7 +72,7 @@ export const ResourceCard: React.FC<ResourceCardProps> = ({
             </div>
           </div>
 
-          <h3 className="text-base font-bold text-slate-800 dark:text-white line-clamp-1 group-hover:text-[#2563EB] dark:group-hover:text-sky-400 transition-colors">
+          <h3 className="text-base font-bold text-slate-800 dark:text-white line-clamp-1 group-hover:text-[#000080] dark:group-hover:text-sky-400 transition-colors">
             {resource.title}
           </h3>
 
@@ -86,8 +86,12 @@ export const ResourceCard: React.FC<ResourceCardProps> = ({
       <div className="pt-3 border-t border-slate-50 dark:border-slate-800 flex items-center justify-between">
         <div className="flex items-center gap-1.5">
           <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-          <span className="text-xs font-bold text-slate-800 dark:text-slate-200">{resource.rating}</span>
-          <span className="text-[10px] text-slate-400">({resource.ratingCount > 999 ? `${(resource.ratingCount/1000).toFixed(1)}k` : resource.ratingCount})</span>
+          <span className="text-xs font-bold font-mono tabular-nums text-slate-800 dark:text-slate-200">
+            {resource.rating.toFixed(1)}
+          </span>
+          <span className="text-[10px] font-mono tabular-nums text-slate-400">
+            ({resource.ratingCount > 999 ? `${(resource.ratingCount / 1000).toFixed(1)}k` : resource.ratingCount})
+          </span>
         </div>
 
         <div className="flex items-center gap-1.5">
@@ -101,7 +105,7 @@ export const ResourceCard: React.FC<ResourceCardProps> = ({
           <button
             onClick={() => onDownload(resource)}
             id={`download-btn-${resource.id}`}
-            className="px-3 py-1.5 bg-slate-900 dark:bg-blue-600 hover:bg-slate-800 dark:hover:bg-blue-700 text-white text-[11px] font-bold rounded-lg transition-colors flex items-center gap-1"
+            className="px-3 py-1.5 bg-[#000080] hover:bg-[#000066] text-white text-[11px] font-bold rounded-lg transition-colors flex items-center gap-1"
           >
             <Download className="w-3 h-3" /> Download
           </button>

@@ -3,9 +3,9 @@ import { motion, AnimatePresence } from "motion/react";
 import {
   AcademicTerm,
   AdminClassItem,
-  CurriculumType,
   FrontPageAccent,
   GradeLevel,
+  JournalPost,
   ResourceCategory,
   ResourceItem,
 } from "../types";
@@ -21,6 +21,9 @@ import {
 } from "../utils/resourceFile";
 import { useAuth } from "../context/AuthContext";
 import { FrontPageEditor, ResourceFrontPage, resourceToFrontPageProps } from "./ResourceFrontPage";
+import { ResourcePreviewModal } from "./ResourcePreviewModal";
+import { AdminJournalPanel, JournalDraftInput } from "./AdminJournalPanel";
+import { JournalArticleModal } from "./JournalArticleModal";
 import {
   ShieldAlert,
   Trash2,
@@ -40,11 +43,14 @@ import {
   GraduationCap,
   BookOpen,
   Calendar,
+  Newspaper,
 } from "lucide-react";
 
 interface AdminPageProps {
   resources: ResourceItem[];
   classes: AdminClassItem[];
+  journalPosts: JournalPost[];
+  isLoading?: boolean;
   onAddClass: (name: string, term: AcademicTerm, initialSubjects?: string[]) => AdminClassItem;
   onUpdateClassTerm: (classId: string, term: AcademicTerm) => void;
   onAddSubjectToClass: (classId: string, subjectName: string) => void;
@@ -55,6 +61,13 @@ interface AdminPageProps {
   onApproveResource: (id: string) => void;
   onRejectResource: (id: string) => void;
   onDownloadResource: (res: ResourceItem) => void;
+  onResourceUpdated?: (updated: ResourceItem) => void;
+  onCreateJournalPost: (input: JournalDraftInput) => Promise<{ ok: boolean; error?: string }>;
+  onUpdateJournalPost: (
+    id: string,
+    updates: Partial<JournalPost>
+  ) => Promise<{ ok: boolean; error?: string }>;
+  onDeleteJournalPost: (id: string) => void;
 }
 
 const TERMS: AcademicTerm[] = ["Term 1", "Term 2", "Term 3"];
@@ -62,6 +75,8 @@ const TERMS: AcademicTerm[] = ["Term 1", "Term 2", "Term 3"];
 export const AdminPage: React.FC<AdminPageProps> = ({
   resources,
   classes,
+  journalPosts,
+  isLoading = false,
   onAddClass,
   onUpdateClassTerm,
   onAddSubjectToClass,
@@ -72,12 +87,24 @@ export const AdminPage: React.FC<AdminPageProps> = ({
   onApproveResource,
   onRejectResource,
   onDownloadResource,
+  onResourceUpdated,
+  onCreateJournalPost,
+  onUpdateJournalPost,
+  onDeleteJournalPost,
 }) => {
   const { authToken } = useAuth();
-  const [activeTab, setActiveTab] = useState<"classes" | "directory" | "queue" | "models">("classes");
+  const [activeTab, setActiveTab] = useState<
+    "classes" | "directory" | "queue" | "models" | "journal"
+  >("classes");
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const [previewResource, setPreviewResource] = useState<ResourceItem | null>(null);
+  const [previewJournalPost, setPreviewJournalPost] = useState<JournalPost | null>(null);
+  const [deleteConfirm, setDeleteConfirm] = useState<{
+    type: "class" | "resource" | "journal";
+    id: string;
+    label: string;
+  } | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   // Class Management State
@@ -104,8 +131,9 @@ export const AdminPage: React.FC<AdminPageProps> = ({
   const [targetClassId, setTargetClassId] = useState<string>("");
   const [targetTerm, setTargetTerm] = useState<AcademicTerm>("Term 1");
   const [subject, setSubject] = useState(SUBJECTS[0].name);
+  const [isCreatingNewSubject, setIsCreatingNewSubject] = useState(false);
+  const [newSubjectName, setNewSubjectName] = useState("");
   const [grade, setGrade] = useState<GradeLevel>("Grade 7-9 (Junior High)");
-  const [curriculum, setCurriculum] = useState<CurriculumType>("National Curriculum (GES/WAEC)");
   const [description, setDescription] = useState("");
   const [authorName, setAuthorName] = useState("System Admin");
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
@@ -148,6 +176,8 @@ export const AdminPage: React.FC<AdminPageProps> = ({
     setTargetClassId(opts?.classItem?.id || "");
     setTargetTerm(opts?.classItem?.term || "Term 1");
     setSubject(opts?.subjectName || opts?.classItem?.subjects[0] || SUBJECTS[0].name);
+    setIsCreatingNewSubject(false);
+    setNewSubjectName("");
     setTitle("");
     setDescription("");
     setSelectedFile(null);
@@ -159,13 +189,16 @@ export const AdminPage: React.FC<AdminPageProps> = ({
     setIsAddModalOpen(true);
   };
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0] || null;
+  const handleSelectedFile = (file: File | null) => {
     setUploadError(null);
     setSelectedFile(file);
     if (file && !title.trim()) {
       setTitle(file.name.replace(/\.[^/.]+$/, ""));
     }
+  };
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    handleSelectedFile(e.target.files?.[0] || null);
   };
 
   const handleCreateClass = (e: React.FormEvent) => {
@@ -212,6 +245,12 @@ export const AdminPage: React.FC<AdminPageProps> = ({
     e.preventDefault();
     if (!title.trim() || isSubmitting) return;
 
+    const resolvedSubject = (isCreatingNewSubject ? newSubjectName : subject).trim();
+    if (!resolvedSubject) {
+      setUploadError("Please select or enter a subject name.");
+      return;
+    }
+
     setUploadError(null);
     setIsSubmitting(true);
     const detectedType = detectFileType(selectedFile, category);
@@ -245,10 +284,9 @@ export const AdminPage: React.FC<AdminPageProps> = ({
       title: title.trim(),
       description:
         description.trim() ||
-        `Admin verified ${category} resource for ${subject}${chosenClass ? ` · ${chosenClass.name} (${targetTerm})` : ` (${grade})`}.`,
-      subject,
+        `Admin verified ${category} resource for ${resolvedSubject}${chosenClass ? ` · ${chosenClass.name} (${targetTerm})` : ` (${grade})`}.`,
+      subject: resolvedSubject,
       grade,
-      curriculum,
       category,
       classId: chosenClass?.id,
       className: chosenClass?.name,
@@ -278,7 +316,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
         frontPageImageUrl ||
         getResourceCoverDataUrl(
           category,
-          subject,
+          resolvedSubject,
           title.trim(),
           chosenClass?.name || "",
           chosenClass ? targetTerm : "",
@@ -286,7 +324,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
         ),
       tags: [
         category,
-        subject,
+        resolvedSubject,
         ...(chosenClass ? [chosenClass.name, targetTerm] : [grade]),
         "Official Admin",
       ],
@@ -300,15 +338,24 @@ export const AdminPage: React.FC<AdminPageProps> = ({
       return;
     }
 
+    if (
+      chosenClass &&
+      !chosenClass.subjects.some((s) => s.toLowerCase() === resolvedSubject.toLowerCase())
+    ) {
+      onAddSubjectToClass(chosenClass.id, resolvedSubject);
+    }
+
     setIsSubmitting(false);
     setIsAddModalOpen(false);
     setTitle("");
     setDescription("");
     setSelectedFile(null);
+    setIsCreatingNewSubject(false);
+    setNewSubjectName("");
     showToast(
       chosenClass
-        ? `Published "${newResource.title}" to ${chosenClass.name} (${targetTerm}).`
-        : `Published "${newResource.title}" to ${newResource.category}.`
+        ? `Published "${newResource.title}" under ${resolvedSubject} (${chosenClass.name} · ${targetTerm}).`
+        : `Published "${newResource.title}" under ${resolvedSubject}.`
     );
   };
 
@@ -327,15 +374,18 @@ export const AdminPage: React.FC<AdminPageProps> = ({
       )
     : [];
 
-  // Available subjects inside upload modal (selected class subjects + standard subjects)
+  // Available subjects inside upload modal (selected class subjects + existing resource subjects + standard subjects)
   const modalClass = classes.find((c) => c.id === targetClassId) || null;
   const modalSubjectOptions = Array.from(
     new Set([
       ...(modalClass?.subjects || []),
+      ...classes.flatMap((c) => c.subjects),
+      ...resources.map((r) => r.subject).filter(Boolean),
       ...SUBJECTS.map((s) => s.name),
       ...(subject ? [subject] : []),
     ])
   );
+  const activeModalSubject = (isCreatingNewSubject ? newSubjectName.trim() : subject) || subject;
 
   return (
     <div className="py-10 bg-slate-50 dark:bg-slate-950 min-h-screen">
@@ -485,6 +535,19 @@ export const AdminPage: React.FC<AdminPageProps> = ({
             <Layers className="w-3.5 h-3.5" />
             Service Models ({CATEGORIES.length})
           </button>
+
+          <button
+            onClick={() => setActiveTab("journal")}
+            id="admin-tab-journal"
+            className={`px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors flex items-center gap-2 ${
+              activeTab === "journal"
+                ? "bg-purple-600 text-white"
+                : "bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800"
+            }`}
+          >
+            <Newspaper className="w-3.5 h-3.5" />
+            Journal Articles ({journalPosts.length})
+          </button>
         </div>
 
         {/* TAB 1: MANAGE CLASSES, TERMS, SUBJECTS & CLASS UPLOADS */}
@@ -587,10 +650,13 @@ export const AdminPage: React.FC<AdminPageProps> = ({
 
                           <button
                             type="button"
-                            onClick={() => {
-                              onDeleteClass(cls.id);
-                              showToast(`Removed class "${cls.name}".`);
-                            }}
+                            onClick={() =>
+                              setDeleteConfirm({
+                                type: "class",
+                                id: cls.id,
+                                label: cls.name,
+                              })
+                            }
                             title="Delete class"
                             className="p-1.5 text-rose-600 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-950/50 rounded-lg shrink-0"
                           >
@@ -826,10 +892,14 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                                     <Download className="w-3.5 h-3.5" />
                                   </button>
                                   <button
-                                    onClick={() => {
-                                      onDeleteResource(res.id);
-                                      showToast(`Removed "${res.title}".`);
-                                    }}
+                                    type="button"
+                                    onClick={() =>
+                                      setDeleteConfirm({
+                                        type: "resource",
+                                        id: res.id,
+                                        label: res.title,
+                                      })
+                                    }
                                     className="p-1.5 bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 rounded-lg"
                                     title="Delete"
                                   >
@@ -863,6 +933,11 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                     </div>
                   </div>
                 )}
+              </div>
+            ) : isLoading ? (
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 animate-pulse">
+                <div className="lg:col-span-4 h-64 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800" />
+                <div className="lg:col-span-8 h-64 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800" />
               </div>
             ) : (
               <div className="bg-white dark:bg-slate-900 p-12 rounded-2xl border border-dashed border-slate-200 dark:border-slate-800 text-center space-y-3">
@@ -991,10 +1066,14 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                               <Download className="w-3.5 h-3.5" />
                             </button>
                             <button
-                              onClick={() => {
-                                onDeleteResource(res.id);
-                                showToast(`Removed "${res.title}".`);
-                              }}
+                              type="button"
+                              onClick={() =>
+                                setDeleteConfirm({
+                                  type: "resource",
+                                  id: res.id,
+                                  label: res.title,
+                                })
+                              }
                               className="p-2 bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 rounded-lg transition-colors"
                               title="Delete resource"
                             >
@@ -1006,6 +1085,12 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                     ))}
                   </tbody>
                 </table>
+              </div>
+            ) : isLoading ? (
+              <div className="space-y-3 animate-pulse">
+                {Array.from({ length: 4 }).map((_, idx) => (
+                  <div key={idx} className="h-14 rounded-xl bg-slate-100 dark:bg-slate-800" />
+                ))}
               </div>
             ) : (
               <div className="p-10 text-center border border-dashed border-slate-200 dark:border-slate-800 rounded-2xl space-y-3">
@@ -1161,6 +1246,25 @@ export const AdminPage: React.FC<AdminPageProps> = ({
             </div>
           </div>
         )}
+
+        {/* TAB 5: JOURNAL ARTICLES PUBLISHER */}
+        {activeTab === "journal" && (
+          <AdminJournalPanel
+            posts={journalPosts}
+            authToken={authToken}
+            onCreatePost={onCreateJournalPost}
+            onUpdatePost={onUpdateJournalPost}
+            onRequestDeletePost={(post) =>
+              setDeleteConfirm({
+                type: "journal",
+                id: post.id,
+                label: post.title,
+              })
+            }
+            onPreviewPost={(post) => setPreviewJournalPost(post)}
+            onNotify={showToast}
+          />
+        )}
       </div>
 
       {/* Admin Upload Verified Resource Modal */}
@@ -1245,11 +1349,19 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                   </div>
                 </div>
 
-                <div className="space-y-1">
+                <div className="space-y-2">
                   <label className="font-semibold text-slate-700 dark:text-slate-300">
                     File Attachment
                   </label>
-                  <div className="border border-dashed border-slate-300 dark:border-slate-700 rounded-xl p-4 text-center bg-slate-50 dark:bg-slate-800/40 relative cursor-pointer">
+                  <div
+                    onDragOver={(e) => e.preventDefault()}
+                    onDrop={(e) => {
+                      e.preventDefault();
+                      const file = e.dataTransfer.files?.[0] || null;
+                      if (file) handleSelectedFile(file);
+                    }}
+                    className="border border-dashed border-slate-300 dark:border-slate-700 hover:border-purple-500 rounded-xl p-4 text-center bg-slate-50 dark:bg-slate-800/40 relative cursor-pointer"
+                  >
                     <input
                       type="file"
                       onChange={handleFileChange}
@@ -1257,9 +1369,30 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                     />
                     <FileUp className="w-5 h-5 text-purple-600 mx-auto mb-1" />
                     <p className="font-semibold text-slate-700 dark:text-slate-200">
-                      {selectedFile ? selectedFile.name : "Select file (PDF, DOCX, PPTX, ZIP, MP4)"}
+                      Click to select a file or drag and drop
                     </p>
+                    <p className="text-[11px] text-slate-400">PDF, DOCX, PPTX, ZIP, MP4</p>
                   </div>
+
+                  {selectedFile && (
+                    <div className="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-purple-50 dark:bg-purple-950/30 border border-purple-200 dark:border-purple-800">
+                      <div className="min-w-0">
+                        <p className="font-semibold text-slate-900 dark:text-white truncate">
+                          {selectedFile.name}
+                        </p>
+                        <p className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                          {Math.max(0.1, selectedFile.size / (1024 * 1024)).toFixed(2)} MB
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setSelectedFile(null)}
+                        className="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 text-rose-600 dark:text-rose-400 font-semibold text-[11px] border border-slate-200 dark:border-slate-700 hover:bg-rose-50 shrink-0 flex items-center gap-1"
+                      >
+                        <X className="w-3 h-3" /> Clear
+                      </button>
+                    </div>
+                  )}
                 </div>
 
                 <div className="space-y-1">
@@ -1276,20 +1409,71 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                   />
                 </div>
 
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div className="space-y-1">
-                    <label className="font-semibold text-slate-700 dark:text-slate-300">Subject</label>
-                    <select
-                      value={subject}
-                      onChange={(e) => setSubject(e.target.value)}
-                      className="w-full p-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white"
-                    >
-                      {modalSubjectOptions.map((s) => (
-                        <option key={s} value={s}>
-                          {s}
-                        </option>
-                      ))}
-                    </select>
+                    <div className="flex items-center justify-between gap-2">
+                      <label className="font-semibold text-slate-700 dark:text-slate-300">
+                        Subject
+                      </label>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setIsCreatingNewSubject((prev) => !prev);
+                          setUploadError(null);
+                        }}
+                        id="admin-modal-toggle-new-subject"
+                        className="text-[11px] font-semibold text-purple-600 dark:text-purple-400 hover:underline flex items-center gap-1"
+                      >
+                        {isCreatingNewSubject ? (
+                          <span>Choose from list</span>
+                        ) : (
+                          <>
+                            <Plus className="w-3 h-3" />
+                            <span>Create Subject</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
+
+                    {isCreatingNewSubject ? (
+                      <div className="space-y-1">
+                        <input
+                          type="text"
+                          required
+                          autoFocus
+                          value={newSubjectName}
+                          onChange={(e) => setNewSubjectName(e.target.value)}
+                          placeholder="e.g. Robotics, French, Civic Ed"
+                          id="admin-modal-new-subject-input"
+                          className="w-full p-2.5 bg-slate-50 dark:bg-slate-800 border border-purple-400 dark:border-purple-600 rounded-xl text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
+                        />
+                        {modalClass && (
+                          <p className="text-[10px] text-slate-500 dark:text-slate-400">
+                            Will also be added to {modalClass.name} automatically.
+                          </p>
+                        )}
+                      </div>
+                    ) : (
+                      <select
+                        value={subject}
+                        onChange={(e) => {
+                          if (e.target.value === "__create_new__") {
+                            setIsCreatingNewSubject(true);
+                            setNewSubjectName("");
+                          } else {
+                            setSubject(e.target.value);
+                          }
+                        }}
+                        className="w-full p-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white"
+                      >
+                        {modalSubjectOptions.map((s) => (
+                          <option key={s} value={s}>
+                            {s}
+                          </option>
+                        ))}
+                        <option value="__create_new__">+ Create New Subject...</option>
+                      </select>
+                    )}
                   </div>
 
                   <div className="space-y-1">
@@ -1309,31 +1493,14 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 gap-3">
-                  <div className="space-y-1">
-                    <label className="font-semibold text-slate-700 dark:text-slate-300">Curriculum</label>
-                    <select
-                      value={curriculum}
-                      onChange={(e) => setCurriculum(e.target.value as CurriculumType)}
-                      className="w-full p-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white"
-                    >
-                      <option value="National Curriculum (GES/WAEC)">National Curriculum (GES/WAEC)</option>
-                      <option value="Cambridge International">Cambridge International</option>
-                      <option value="US Common Core">US Common Core</option>
-                      <option value="IB (International Baccalaureate)">IB (International Baccalaureate)</option>
-                      <option value="Australian Curriculum">Australian Curriculum</option>
-                    </select>
-                  </div>
-
-                  <div className="space-y-1">
-                    <label className="font-semibold text-slate-700 dark:text-slate-300">Publisher Label</label>
-                    <input
-                      type="text"
-                      value={authorName}
-                      onChange={(e) => setAuthorName(e.target.value)}
-                      className="w-full p-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white"
-                    />
-                  </div>
+                <div className="space-y-1">
+                  <label className="font-semibold text-slate-700 dark:text-slate-300">Publisher Label</label>
+                  <input
+                    type="text"
+                    value={authorName}
+                    onChange={(e) => setAuthorName(e.target.value)}
+                    className="w-full p-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white"
+                  />
                 </div>
 
                 <div className="space-y-1">
@@ -1351,7 +1518,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                 <FrontPageEditor
                   title={title}
                   category={category}
-                  subject={subject}
+                  subject={activeModalSubject}
                   grade={grade}
                   className={modalClass?.name}
                   term={modalClass ? targetTerm : undefined}
@@ -1385,66 +1552,77 @@ export const AdminPage: React.FC<AdminPageProps> = ({
         )}
       </AnimatePresence>
 
-      {/* Preview Modal */}
-      <AnimatePresence>
-        {previewResource && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.96 }}
-              className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative space-y-4 max-h-[90vh] overflow-y-auto"
-            >
-              <button
-                onClick={() => setPreviewResource(null)}
-                className="absolute top-5 right-5 p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 z-10"
-              >
-                <X className="w-5 h-5" />
-              </button>
-
-              <ResourceFrontPage {...resourceToFrontPageProps(previewResource)} />
-
-              <div className="flex items-center gap-2 text-xs text-purple-600 dark:text-purple-400 font-semibold">
-                <span>{previewResource.category}</span>
-                <span aria-hidden="true">·</span>
-                <span>{previewResource.status === "pending" ? "Pending Review" : "Published"}</span>
-              </div>
-
-              <h3 className="text-xl font-bold text-slate-900 dark:text-white">
-                {previewResource.title}
+      {/* Delete Confirmation Modal */}
+      {deleteConfirm && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Confirm deletion"
+        >
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+            <div className="space-y-1.5">
+              <h3 className="text-base font-bold text-slate-900 dark:text-white">
+                {deleteConfirm.type === "class"
+                  ? "Remove Class?"
+                  : deleteConfirm.type === "journal"
+                  ? "Delete Journal Article?"
+                  : "Delete Published Resource?"}
               </h3>
-
-              <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                {previewResource.description}
+              <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                Are you sure you want to delete{" "}
+                <strong className="text-slate-800 dark:text-slate-200">
+                  &ldquo;{deleteConfirm.label}&rdquo;
+                </strong>
+                ? This action cannot be undone.
               </p>
-
-              <div className="p-4 bg-slate-50 dark:bg-slate-800 rounded-xl text-xs space-y-1.5 text-slate-700 dark:text-slate-300">
-                {previewResource.className && (
-                  <div>
-                    Class & Term:{" "}
-                    <strong>
-                      {previewResource.className} ({previewResource.term || "Term 1"})
-                    </strong>
-                  </div>
-                )}
-                <div>Subject: <strong>{previewResource.subject}</strong></div>
-                <div>Grade: <strong>{previewResource.grade}</strong></div>
-                <div>Format: <strong>{previewResource.fileType} ({previewResource.fileSize})</strong></div>
-                <div>Author: <strong>{previewResource.author.name}</strong></div>
-              </div>
-
-              <div className="flex gap-2">
-                <button
-                  onClick={() => handleDownload(previewResource)}
-                  className="w-full py-2.5 bg-purple-600 hover:bg-purple-700 text-white font-semibold text-xs rounded-xl flex items-center justify-center gap-1.5"
-                >
-                  <Download className="w-4 h-4" /> Download File
-                </button>
-              </div>
-            </motion.div>
+            </div>
+            <div className="flex items-center justify-end gap-2 pt-2">
+              <button
+                type="button"
+                onClick={() => setDeleteConfirm(null)}
+                className="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-semibold hover:bg-slate-200 dark:hover:bg-slate-700"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  if (deleteConfirm.type === "class") {
+                    onDeleteClass(deleteConfirm.id);
+                    showToast(`Removed class "${deleteConfirm.label}".`);
+                  } else if (deleteConfirm.type === "journal") {
+                    onDeleteJournalPost(deleteConfirm.id);
+                    showToast(`Deleted journal article "${deleteConfirm.label}".`);
+                  } else {
+                    onDeleteResource(deleteConfirm.id);
+                    showToast(`Removed "${deleteConfirm.label}".`);
+                  }
+                  setDeleteConfirm(null);
+                }}
+                className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold"
+              >
+                Confirm Delete
+              </button>
+            </div>
           </div>
-        )}
-      </AnimatePresence>
+        </div>
+      )}
+
+      <ResourcePreviewModal
+        resource={previewResource}
+        onClose={() => setPreviewResource(null)}
+        onDownload={(res) => handleDownload(res)}
+        onResourceUpdated={(updated) => {
+          setPreviewResource(updated);
+          onResourceUpdated?.(updated);
+        }}
+      />
+
+      <JournalArticleModal
+        post={previewJournalPost}
+        onClose={() => setPreviewJournalPost(null)}
+      />
     </div>
   );
 };

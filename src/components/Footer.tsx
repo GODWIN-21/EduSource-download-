@@ -1,7 +1,7 @@
 import React from "react";
+import { GraduationCap } from "lucide-react";
 import { PageView } from "../types";
 import { useAuth } from "../context/AuthContext";
-import { GraduationCap } from "lucide-react";
 import heroTeacherImg from "../assets/images/hero_teacher_classroom_1796574477792.jpg";
 import workbooksDeskImg from "../assets/images/showcase_workbooks_desk_1796574478230.jpg";
 import studentsLearningImg from "../assets/images/showcase_students_learning_1796574478083.jpg";
@@ -30,12 +30,19 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentPage }) => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-10 border-b border-indigo-900/60">
           {/* Col 1: Brand */}
           <div className="lg:col-span-4 space-y-3">
-            <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-lg bg-[#000080] flex items-center justify-center border border-indigo-700/60">
-                <GraduationCap className="w-5 h-5 text-white" />
+            <button
+              type="button"
+              onClick={() => setCurrentPage("home")}
+              aria-label="EduSource Home"
+              className="inline-flex items-center gap-2.5 group focus:outline-none"
+            >
+              <div className="w-9 h-9 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center group-hover:bg-white/15 transition-colors">
+                <GraduationCap className="w-5 h-5 text-[#F5820D]" />
               </div>
-              <span className="text-xl font-extrabold tracking-tight text-white">EduSource.</span>
-            </div>
+              <span className="text-xl font-extrabold tracking-tight text-white">
+                EduSource<span className="text-[#F5820D]">.</span>
+              </span>
+            </button>
             <p className="text-xs text-slate-400 leading-relaxed max-w-xs">
               Empowering educators with verified Schemes of Work, Lesson Plans, Assessments, Workbooks, Teaching Videos, and Revision Guides arranged by class and term.
             </p>

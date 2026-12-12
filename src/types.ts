@@ -19,14 +19,6 @@ export type ResourceCategory =
   | "Revision Guides"
   | "AI Teaching Tools";
 
-export type CurriculumType =
-  | "All Curriculums"
-  | "National Curriculum (GES/WAEC)"
-  | "Cambridge International"
-  | "US Common Core"
-  | "IB (International Baccalaureate)"
-  | "Australian Curriculum";
-
 export type FileType = "PDF" | "DOCX" | "PPTX" | "ZIP" | "MP4" | "AI Prompt";
 
 export type ResourceStatus = "published" | "pending" | "rejected";
@@ -51,7 +43,7 @@ export interface ResourceItem {
   description: string;
   subject: string;
   grade: GradeLevel;
-  curriculum: CurriculumType;
+  curriculum?: string;
   category: ResourceCategory;
   classId?: string;
   className?: string;
@@ -133,12 +125,41 @@ export interface TeacherUser {
   joinedDate: string;
 }
 
+export interface ResourceReview {
+  id: number;
+  resourceId: string;
+  userUid: string;
+  userName: string;
+  userRole: UserRole;
+  rating: number;
+  comment: string;
+  createdAt: string;
+}
+
+export interface JournalPost {
+  id: string;
+  title: string;
+  excerpt: string;
+  content: string;
+  category: string;
+  coverImageUrl?: string;
+  videoUrl?: string;
+  galleryImages: string[];
+  authorName: string;
+  authorRole: string;
+  readTime: string;
+  status: "published" | "draft";
+  viewCount: number;
+  createdAt: string;
+}
+
 export interface FilterState {
   searchQuery: string;
   subject: string;
   grade: GradeLevel;
-  curriculum: CurriculumType;
   category: ResourceCategory | "All Categories";
+  className: string;
+  term: AcademicTerm | "All Terms";
   fileType: FileType | "All Formats";
   sortBy: "popular" | "newest" | "rating" | "downloads";
   isFreeOnly: boolean;

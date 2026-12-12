@@ -34,15 +34,81 @@ export function isSafeFrontPageImageUrl(url?: string): boolean {
   ) {
     return true;
   }
-  if (/^https?:\/\//i.test(trimmed) || trimmed.startsWith("/api/")) {
+  if (/^https?:\/\//i.test(trimmed) || trimmed.startsWith("/api/") || trimmed.startsWith("/assets/")) {
     return true;
   }
   return false;
 }
 
+export function sanitizeClientMediaUrl(url?: string): string | undefined {
+  if (!url || typeof url !== "string") return undefined;
+  const trimmed = url.trim();
+  if (!trimmed) return undefined;
+  if (
+    /^https?:\/\//i.test(trimmed) ||
+    trimmed.startsWith("/api/") ||
+    trimmed.startsWith("/assets/") ||
+    trimmed.startsWith("data:image/png;base64,") ||
+    trimmed.startsWith("data:image/jpeg;base64,") ||
+    trimmed.startsWith("data:image/jpg;base64,") ||
+    trimmed.startsWith("data:image/webp;base64,")
+  ) {
+    return trimmed;
+  }
+  return undefined;
+}
+
+export function parseVideoEmbedUrl(
+  rawUrl?: string
+): { kind: "iframe" | "video"; src: string } | null {
+  const safe = sanitizeClientMediaUrl(rawUrl);
+  if (!safe || safe.startsWith("data:")) return null;
+
+  if (safe.startsWith("/")) {
+    return { kind: "video", src: safe };
+  }
+
+  try {
+    const parsed = new URL(safe);
+    const host = parsed.hostname.toLowerCase();
+
+    if (host === "youtu.be") {
+      const id = parsed.pathname.split("/").filter(Boolean)[0] || "";
+      if (/^[a-zA-Z0-9_-]{6,20}$/.test(id)) {
+        return { kind: "iframe", src: `https://www.youtube-nocookie.com/embed/${id}` };
+      }
+    }
+
+    if (host.includes("youtube.com") || host.includes("youtube-nocookie.com")) {
+      let id = parsed.searchParams.get("v") || "";
+      if (!id) {
+        const parts = parsed.pathname.split("/").filter(Boolean);
+        if (parts[0] === "embed" || parts[0] === "shorts") {
+          id = parts[1] || "";
+        }
+      }
+      if (/^[a-zA-Z0-9_-]{6,20}$/.test(id)) {
+        return { kind: "iframe", src: `https://www.youtube-nocookie.com/embed/${id}` };
+      }
+    }
+
+    if (host.includes("vimeo.com")) {
+      const parts = parsed.pathname.split("/").filter(Boolean);
+      const id = parts[parts.length - 1] || "";
+      if (/^\d{5,15}$/.test(id)) {
+        return { kind: "iframe", src: `https://player.vimeo.com/video/${id}` };
+      }
+    }
+
+    return { kind: "video", src: safe };
+  } catch {
+    return null;
+  }
+}
+
 export async function uploadFileToSupabaseBucket(
   file: File,
-  folder: "resources" | "covers",
+  folder: "resources" | "covers" | "journal",
   authToken: string | null
 ): Promise<UploadedBucketFile> {
   if (!authToken) {
@@ -54,7 +120,7 @@ export async function uploadFileToSupabaseBucket(
     throw new Error(
       folder === "covers"
         ? "Cover image must be under 5 MB."
-        : "Resource file must be under 25 MB."
+        : "Media or resource file must be under 25 MB."
     );
   }
 
@@ -188,7 +254,6 @@ export async function triggerResourceDownload(
     `Category: ${res.category}`,
     `Subject: ${res.subject}`,
     `Grade Level: ${res.grade}`,
-    `Curriculum: ${res.curriculum}`,
     `Author: ${res.author.name} (${res.author.role})`,
     `Created: ${res.createdAt}`,
     ``,

@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { SUBJECTS } from "../data/subjects";
-import { GradeLevel, CurriculumType } from "../types";
+import { GradeLevel } from "../types";
 import {
   Sparkles,
   BookOpen,
@@ -24,7 +24,6 @@ export const AIToolsSection: React.FC = () => {
   const [topic, setTopic] = useState("Introduction to Fractions & Equivalent Values");
   const [subject, setSubject] = useState("Mathematics");
   const [grade, setGrade] = useState<GradeLevel>("Grade 7-9 (Junior High)");
-  const [curriculum, setCurriculum] = useState<CurriculumType>("National Curriculum (GES/WAEC)");
 
   // State
   const [isGenerating, setIsGenerating] = useState(false);
@@ -47,7 +46,6 @@ export const AIToolsSection: React.FC = () => {
           topic,
           subject,
           grade,
-          curriculum,
         }),
       });
 
@@ -227,25 +225,6 @@ export const AIToolsSection: React.FC = () => {
                   <option value="Grade 4-6 (Upper Primary)">Grade 4-6 (Upper Primary)</option>
                   <option value="Grade 7-9 (Junior High)">Grade 7-9 (Junior High)</option>
                   <option value="Grade 10-12 (Senior High)">Grade 10-12 (Senior High)</option>
-                </select>
-              </div>
-
-              {/* Curriculum Select */}
-              <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                  Curriculum Alignment
-                </label>
-                <select
-                  value={curriculum}
-                  onChange={(e) => setCurriculum(e.target.value as CurriculumType)}
-                  id="ai-curriculum-select"
-                  className="w-full p-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:outline-none"
-                >
-                  <option value="National Curriculum (GES/WAEC)">National Curriculum (GES/WAEC)</option>
-                  <option value="Cambridge International">Cambridge International</option>
-                  <option value="US Common Core">US Common Core</option>
-                  <option value="IB (International Baccalaureate)">IB (International Baccalaureate)</option>
-                  <option value="Australian Curriculum">Australian Curriculum</option>
                 </select>
               </div>
 

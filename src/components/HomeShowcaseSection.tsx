@@ -1,7 +1,9 @@
 import React, { useState } from "react";
-import { PageView, ResourceCategory, ResourceItem } from "../types";
+import { JournalPost, PageView, ResourceCategory, ResourceItem } from "../types";
 import { CATEGORIES } from "../data/categories";
 import { SUBJECTS } from "../data/subjects";
+import { STARTER_JOURNAL_POSTS } from "../data/journalStarterPosts";
+import { sanitizeClientMediaUrl } from "../utils/resourceFile";
 import { ResourceFrontPage, resourceToFrontPageProps } from "./ResourceFrontPage";
 import {
   Calendar,
@@ -23,6 +25,7 @@ import {
   Send,
   Check,
   Quote,
+  PlayCircle,
 } from "lucide-react";
 import heroTeacherImg from "../assets/images/hero_teacher_classroom_1796574477792.jpg";
 import workbooksDeskImg from "../assets/images/showcase_workbooks_desk_1796574478230.jpg";
@@ -33,21 +36,27 @@ import ctaTeacherImg from "../assets/images/cta_teacher_mentoring_1796574478920.
 interface HomeShowcaseSectionProps {
   setCurrentPage: (page: PageView) => void;
   resources: ResourceItem[];
+  journalPosts?: JournalPost[];
   classesCount: number;
   onSelectCategory: (category: ResourceCategory) => void;
   onSelectSubject: (subjectName: string) => void;
+  onSelectJournalPost?: (post: JournalPost) => void;
 }
 
 export const HomeShowcaseSection: React.FC<HomeShowcaseSectionProps> = ({
   setCurrentPage,
   resources,
+  journalPosts: incomingJournalPosts = [],
   classesCount,
   onSelectCategory,
   onSelectSubject,
+  onSelectJournalPost,
 }) => {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [newsletterEmail, setNewsletterEmail] = useState("");
+  const [isSubscribing, setIsSubscribing] = useState(false);
   const [newsletterDone, setNewsletterDone] = useState(false);
+  const [newsletterError, setNewsletterError] = useState<string | null>(null);
 
   const totalDownloads = resources.reduce((sum, r) => sum + r.downloadCount, 0);
 
@@ -142,29 +151,10 @@ export const HomeShowcaseSection: React.FC<HomeShowcaseSectionProps> = ({
     },
   ];
 
-  const journalPosts = [
-    {
-      tag: "Planning",
-      tagColor: "bg-[#000080]",
-      title: "Structuring Weekly Schemes of Work for Clear Pacing",
-      date: "May 12, 2026",
-      image: heroTeacherImg,
-    },
-    {
-      tag: "Classroom",
-      tagColor: "bg-[#F5820D]",
-      title: "Organizing Printed Workbooks for Active Student Practice",
-      date: "May 08, 2026",
-      image: workbooksDeskImg,
-    },
-    {
-      tag: "Assessments",
-      tagColor: "bg-teal-600",
-      title: "Preparing Fair Termly Tests and Clear Marking Rubrics",
-      date: "May 02, 2026",
-      image: studentsLearningImg,
-    },
-  ];
+  const publishedJournalPosts = incomingJournalPosts.filter((p) => p.status === "published");
+  const displayJournalPosts = (
+    publishedJournalPosts.length > 0 ? publishedJournalPosts : STARTER_JOURNAL_POSTS
+  ).slice(0, 3);
 
   const faqs = [
     {
@@ -185,12 +175,31 @@ export const HomeShowcaseSection: React.FC<HomeShowcaseSectionProps> = ({
     },
   ];
 
-  const handleNewsletter = (e: React.FormEvent) => {
+  const handleNewsletter = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!newsletterEmail.trim()) return;
-    setNewsletterDone(true);
-    setNewsletterEmail("");
-    setTimeout(() => setNewsletterDone(false), 3500);
+    const trimmed = newsletterEmail.trim();
+    if (!trimmed || isSubscribing) return;
+    setIsSubscribing(true);
+    setNewsletterError(null);
+    try {
+      const resp = await fetch("/api/newsletter", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: trimmed }),
+      });
+      const data = await resp.json().catch(() => null);
+      if (!resp.ok) {
+        setNewsletterError(data?.error || "Unable to subscribe right now.");
+      } else {
+        setNewsletterDone(true);
+        setNewsletterEmail("");
+        setTimeout(() => setNewsletterDone(false), 4000);
+      }
+    } catch {
+      setNewsletterError("Network error while subscribing.");
+    } finally {
+      setIsSubscribing(false);
+    }
   };
 
   return (
@@ -653,37 +662,60 @@ export const HomeShowcaseSection: React.FC<HomeShowcaseSectionProps> = ({
               </div>
 
               <div className="grid grid-cols-3 gap-3">
-                {journalPosts.map((post) => (
-                  <button
-                    key={post.title}
-                    type="button"
-                    onClick={() => setCurrentPage("blog")}
-                    className="text-left rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden hover:border-[#000080] transition-colors flex flex-col"
-                  >
-                    <div className="aspect-[4/3] w-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
-                      <img
-                        src={post.image}
-                        alt={post.title}
-                        referrerPolicy="no-referrer"
-                        className="w-full h-full object-cover"
-                        loading="lazy"
-                      />
-                    </div>
-                    <div className="p-2.5 space-y-1 flex-1 flex flex-col justify-between">
-                      <div>
-                        <span
-                          className={`inline-block px-1.5 py-0.5 rounded text-[9px] font-bold text-white ${post.tagColor}`}
-                        >
-                          {post.tag}
-                        </span>
-                        <h3 className="text-[11px] font-bold text-slate-900 dark:text-white line-clamp-2 mt-1 leading-snug">
-                          {post.title}
-                        </h3>
+                {displayJournalPosts.map((post, idx) => {
+                  const safeCover = sanitizeClientMediaUrl(post.coverImageUrl);
+                  const badgeColor =
+                    idx % 3 === 0 ? "bg-[#000080]" : idx % 3 === 1 ? "bg-[#F5820D]" : "bg-teal-600";
+
+                  return (
+                    <button
+                      key={post.id}
+                      type="button"
+                      onClick={() => {
+                        if (onSelectJournalPost) {
+                          onSelectJournalPost(post);
+                        } else {
+                          setCurrentPage("blog");
+                        }
+                      }}
+                      className="text-left rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden hover:border-[#000080] transition-colors flex flex-col"
+                    >
+                      <div className="relative aspect-[4/3] w-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                        {safeCover ? (
+                          <img
+                            src={safeCover}
+                            alt={post.title}
+                            referrerPolicy="no-referrer"
+                            className="w-full h-full object-cover"
+                            loading="lazy"
+                          />
+                        ) : (
+                          <div className="w-full h-full bg-gradient-to-br from-[#000080] to-slate-900 flex items-center justify-center text-white/80">
+                            <BookOpen className="w-6 h-6" />
+                          </div>
+                        )}
+                        {post.videoUrl && (
+                          <span className="absolute bottom-1.5 right-1.5 p-1 rounded bg-slate-950/80 text-white">
+                            <PlayCircle className="w-3 h-3 text-[#F5820D]" />
+                          </span>
+                        )}
                       </div>
-                      <p className="text-[10px] text-slate-400">{post.date}</p>
-                    </div>
-                  </button>
-                ))}
+                      <div className="p-2.5 space-y-1 flex-1 flex flex-col justify-between">
+                        <div>
+                          <span
+                            className={`inline-block px-1.5 py-0.5 rounded text-[9px] font-bold text-white ${badgeColor}`}
+                          >
+                            {post.category}
+                          </span>
+                          <h3 className="text-[11px] font-bold text-slate-900 dark:text-white line-clamp-2 mt-1 leading-snug">
+                            {post.title}
+                          </h3>
+                        </div>
+                        <p className="text-[10px] font-mono text-slate-400">{post.createdAt}</p>
+                      </div>
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
@@ -737,33 +769,44 @@ export const HomeShowcaseSection: React.FC<HomeShowcaseSectionProps> = ({
                 </p>
               </div>
 
-              <form
-                onSubmit={handleNewsletter}
-                className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 flex-1 max-w-lg"
-              >
-                <input
-                  type="email"
-                  required
-                  value={newsletterEmail}
-                  onChange={(e) => setNewsletterEmail(e.target.value)}
-                  placeholder="Enter your school email address"
-                  className="flex-1 px-4 py-2.5 rounded-lg bg-white text-slate-900 placeholder-slate-400 text-xs focus:outline-none"
-                />
-                <button
-                  type="submit"
-                  className="px-5 py-2.5 rounded-lg bg-[#F5820D] hover:bg-[#D97208] text-white font-bold text-xs flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 transition-colors"
+              <div className="flex-1 max-w-lg space-y-2">
+                <form
+                  onSubmit={handleNewsletter}
+                  className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5"
                 >
-                  {newsletterDone ? (
-                    <>
-                      <Check className="w-3.5 h-3.5" /> Subscribed
-                    </>
-                  ) : (
-                    <>
-                      <Send className="w-3.5 h-3.5" /> Subscribe
-                    </>
-                  )}
-                </button>
-              </form>
+                  <input
+                    type="email"
+                    required
+                    value={newsletterEmail}
+                    onChange={(e) => {
+                      setNewsletterEmail(e.target.value);
+                      if (newsletterError) setNewsletterError(null);
+                    }}
+                    placeholder="Enter your school email address"
+                    className="flex-1 px-4 py-2.5 rounded-lg bg-white text-slate-900 placeholder-slate-400 text-xs focus:outline-none"
+                  />
+                  <button
+                    type="submit"
+                    disabled={isSubscribing}
+                    className="px-5 py-2.5 rounded-lg bg-[#F5820D] hover:bg-[#D97208] disabled:opacity-70 text-white font-bold text-xs flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 transition-colors"
+                  >
+                    {isSubscribing ? (
+                      <span>Subscribing...</span>
+                    ) : newsletterDone ? (
+                      <>
+                        <Check className="w-3.5 h-3.5" /> Subscribed
+                      </>
+                    ) : (
+                      <>
+                        <Send className="w-3.5 h-3.5" /> Subscribe
+                      </>
+                    )}
+                  </button>
+                </form>
+                {newsletterError && (
+                  <p className="text-[11px] font-medium text-amber-200">{newsletterError}</p>
+                )}
+              </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-4xl mx-auto text-xs">
