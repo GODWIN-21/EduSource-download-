@@ -4,32 +4,41 @@ import {
   addSubjectToClassRecord as pgAddSubjectToClassRecord,
   approveResourceRecord as pgApproveResourceRecord,
   createClassRecord as pgCreateClassRecord,
+  createContactMessage as pgCreateContactMessage,
   createJournalPost as pgCreateJournalPost,
   createResourceRecord as pgCreateResourceRecord,
   createUserRecord as pgCreateUserRecord,
   deleteClassRecord as pgDeleteClassRecord,
+  deleteContactMessage as pgDeleteContactMessage,
   deleteJournalPost as pgDeleteJournalPost,
+  deleteNewsletterSubscriber as pgDeleteNewsletterSubscriber,
   deleteResourceRecord as pgDeleteResourceRecord,
   findUserByEmail as pgFindUserByEmail,
   findUserByUid as pgFindUserByUid,
+  getAdminOverviewData as pgGetAdminOverviewData,
   getJournalPostById as pgGetJournalPostById,
   getResourceById as pgGetResourceById,
+  getTeacherWorkspace as pgGetTeacherWorkspace,
   getUserDownloadHistoryList as pgGetUserDownloadHistoryList,
   getUserFavoritesList as pgGetUserFavoritesList,
   hasAnyAdminUser as pgHasAnyAdminUser,
   incrementJournalView as pgIncrementJournalView,
   incrementResourceDownloadRecord as pgIncrementResourceDownloadRecord,
   listAllClasses as pgListAllClasses,
+  listContactMessages as pgListContactMessages,
   listJournalPosts as pgListJournalPosts,
+  listNewsletterSubscribers as pgListNewsletterSubscribers,
   listResourceReviews as pgListResourceReviews,
   listResources as pgListResources,
   recordUserDownloadRecord as pgRecordUserDownloadRecord,
   rejectResourceRecord as pgRejectResourceRecord,
   removeSubjectFromClassRecord as pgRemoveSubjectFromClassRecord,
+  saveTeacherWorkspace as pgSaveTeacherWorkspace,
   submitResourceReview as pgSubmitResourceReview,
   subscribeNewsletter as pgSubscribeNewsletter,
   toggleUserFavoriteRecord as pgToggleUserFavoriteRecord,
   updateClassTermRecord as pgUpdateClassTermRecord,
+  updateContactMessageStatus as pgUpdateContactMessageStatus,
   updateJournalPost as pgUpdateJournalPost,
   upsertGoogleUser as pgUpsertGoogleUser,
   type DbUser,
@@ -41,33 +50,42 @@ import {
   sbApproveResourceRecord,
   sbClaimInitialAdminWithPassword,
   sbCreateClassRecord,
+  sbCreateContactMessage,
   sbCreateJournalPost,
   sbCreateResourceRecord,
   sbDeleteClassRecord,
+  sbDeleteContactMessage,
   sbDeleteJournalPost,
+  sbDeleteNewsletterSubscriber,
   sbDeleteResourceRecord,
   sbDownloadFromBucket,
   sbFindUserByEmail,
   sbFindUserByUid,
+  sbGetAdminOverviewData,
   sbGetJournalPostById,
   sbGetResourceById,
+  sbGetTeacherWorkspace,
   sbGetUserDownloadHistoryList,
   sbGetUserFavoritesList,
   sbHasAnyAdminUser,
   sbIncrementJournalView,
   sbIncrementResourceDownloadRecord,
   sbListAllClasses,
+  sbListContactMessages,
   sbListJournalPosts,
+  sbListNewsletterSubscribers,
   sbListResourceReviews,
   sbListResources,
   sbRecordUserDownloadRecord,
   sbRegisterTeacherWithPassword,
   sbRejectResourceRecord,
   sbRemoveSubjectFromClassRecord,
+  sbSaveTeacherWorkspace,
   sbSubmitResourceReview,
   sbSubscribeNewsletter,
   sbToggleUserFavoriteRecord,
   sbUpdateClassTermRecord,
+  sbUpdateContactMessageStatus,
   sbUpdateJournalPost,
   sbUploadToBucket,
   sbUpsertGoogleUser,
@@ -77,7 +95,11 @@ import {
 import type {
   AcademicTerm,
   AdminClassItem,
+  AdminOverviewData,
+  ContactMessageItem,
+  ContactMessageStatus,
   JournalPost,
+  NewsletterSubscriber,
   ResourceItem,
   ResourceReview,
   UserRole,
@@ -381,4 +403,60 @@ export async function deleteJournalPost(postId: string): Promise<boolean> {
 export async function incrementJournalView(postId: string): Promise<JournalPost | null> {
   return isSupabaseActive() ? sbIncrementJournalView(postId) : pgIncrementJournalView(postId);
 }
+
+export async function listNewsletterSubscribers(): Promise<NewsletterSubscriber[]> {
+  return isSupabaseActive() ? sbListNewsletterSubscribers() : pgListNewsletterSubscribers();
+}
+
+export async function deleteNewsletterSubscriber(id: number): Promise<boolean> {
+  return isSupabaseActive()
+    ? sbDeleteNewsletterSubscriber(id)
+    : pgDeleteNewsletterSubscriber(id);
+}
+
+export async function createContactMessage(input: {
+  fullName: string;
+  email: string;
+  subject: string;
+  message: string;
+}): Promise<ContactMessageItem> {
+  return isSupabaseActive() ? sbCreateContactMessage(input) : pgCreateContactMessage(input);
+}
+
+export async function listContactMessages(): Promise<ContactMessageItem[]> {
+  return isSupabaseActive() ? sbListContactMessages() : pgListContactMessages();
+}
+
+export async function updateContactMessageStatus(
+  id: number,
+  status: ContactMessageStatus
+): Promise<ContactMessageItem | null> {
+  return isSupabaseActive()
+    ? sbUpdateContactMessageStatus(id, status)
+    : pgUpdateContactMessageStatus(id, status);
+}
+
+export async function deleteContactMessage(id: number): Promise<boolean> {
+  return isSupabaseActive() ? sbDeleteContactMessage(id) : pgDeleteContactMessage(id);
+}
+
+export async function getAdminOverviewData(): Promise<AdminOverviewData> {
+  return isSupabaseActive() ? sbGetAdminOverviewData() : pgGetAdminOverviewData();
+}
+
+export async function getTeacherWorkspace(
+  userUid: string
+): Promise<Record<string, unknown> | null> {
+  return isSupabaseActive() ? sbGetTeacherWorkspace(userUid) : pgGetTeacherWorkspace(userUid);
+}
+
+export async function saveTeacherWorkspace(
+  userUid: string,
+  workspaceData: Record<string, unknown>
+): Promise<Record<string, unknown>> {
+  return isSupabaseActive()
+    ? sbSaveTeacherWorkspace(userUid, workspaceData)
+    : pgSaveTeacherWorkspace(userUid, workspaceData);
+}
+
 

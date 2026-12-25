@@ -126,6 +126,22 @@ export const journalPosts = pgTable("journal_posts", {
   createdAt: text("created_at").notNull(),
 });
 
+export const contactMessages = pgTable("contact_messages", {
+  id: serial("id").primaryKey(),
+  fullName: text("full_name").notNull(),
+  email: text("email").notNull(),
+  subject: text("subject").notNull().default("General Inquiry"),
+  message: text("message").notNull(),
+  status: text("status").notNull().default("new"), // "new" | "replied" | "archived"
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export const teacherWorkspaces = pgTable("teacher_workspaces", {
+  userUid: text("user_uid").primaryKey(),
+  workspaceData: jsonb("workspace_data").$type<Record<string, unknown>>().notNull().default({}),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
+
 export const usersRelations = relations(users, ({ many }) => ({
   classes: many(adminClasses),
   resources: many(resources),

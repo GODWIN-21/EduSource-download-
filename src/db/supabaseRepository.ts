@@ -6,8 +6,13 @@ import {
 } from "../lib/supabaseServer.ts";
 import type {
   AcademicTerm,
+  ActiveTeacherSummary,
   AdminClassItem,
+  AdminOverviewData,
+  ContactMessageItem,
+  ContactMessageStatus,
   JournalPost,
+  NewsletterSubscriber,
   ResourceItem,
   ResourceReview,
   UserRole,
@@ -203,6 +208,8 @@ export async function checkSupabaseHealth(): Promise<{
     "edusource_reviews",
     "edusource_newsletter_subscribers",
     "edusource_journal_posts",
+    "edusource_contact_messages",
+    "edusource_teacher_workspace",
   ] as const;
 
   for (const tbl of tables) {
@@ -1012,4 +1019,238 @@ export async function sbIncrementJournalView(postId: string): Promise<JournalPos
   const rows = (data as SupabaseJournalPostRow[] | null) || [];
   return rows[0] ? mapJournalPostRow(rows[0]) : null;
 }
+
+interface SupabaseSubscriberRow {
+  id: number;
+  email: string;
+  subscribed_at: string;
+}
+
+export async function sbListNewsletterSubscribers(): Promise<NewsletterSubscriber[]> {
+  const client = getClientOrThrow();
+  const { data, error } = await client
+    .from("edusource_newsletter_subscribers")
+    .select("*")
+    .order("subscribed_at", { ascending: false });
+  if (error) throwSupabaseError("listNewsletterSubscribers", error);
+  return ((data as SupabaseSubscriberRow[] | null) || []).map((r) => ({
+    id: Number(r.id),
+    email: r.email,
+    subscribedAt: r.subscribed_at,
+  }));
+}
+
+export async function sbDeleteNewsletterSubscriber(id: number): Promise<boolean> {
+  const client = getClientOrThrow();
+  const { data, error } = await client
+    .from("edusource_newsletter_subscribers")
+    .delete()
+    .eq("id", id)
+    .select("id");
+  if (error) throwSupabaseError("deleteNewsletterSubscriber", error);
+  return Array.isArray(data) && data.length > 0;
+}
+
+interface SupabaseContactRow {
+  id: number;
+  full_name: string;
+  email: string;
+  subject: string;
+  message: string;
+  status: string;
+  created_at: string;
+}
+
+function mapContactRow(row: SupabaseContactRow): ContactMessageItem {
+  const status: ContactMessageStatus =
+    row.status === "replied" || row.status === "archived" ? row.status : "new";
+  return {
+    id: Number(row.id),
+    fullName: row.full_name,
+    email: row.email,
+    subject: row.subject || "General Inquiry",
+    message: row.message,
+    status,
+    createdAt: row.created_at,
+  };
+}
+
+export async function sbCreateContactMessage(input: {
+  fullName: string;
+  email: string;
+  subject: string;
+  message: string;
+}): Promise<ContactMessageItem> {
+  const client = getClientOrThrow();
+  const { data, error } = await client
+    .from("edusource_contact_messages")
+    .insert({
+      full_name: input.fullName,
+      email: input.email.trim().toLowerCase(),
+      subject: input.subject || "General Inquiry",
+      message: input.message,
+      status: "new",
+    })
+    .select("*")
+    .single();
+  if (error) throwSupabaseError("createContactMessage", error);
+  return mapContactRow(data as SupabaseContactRow);
+}
+
+export async function sbListContactMessages(): Promise<ContactMessageItem[]> {
+  const client = getClientOrThrow();
+  const { data, error } = await client
+    .from("edusource_contact_messages")
+    .select("*")
+    .order("created_at", { ascending: false });
+  if (error) throwSupabaseError("listContactMessages", error);
+  return ((data as SupabaseContactRow[] | null) || []).map(mapContactRow);
+}
+
+export async function sbUpdateContactMessageStatus(
+  id: number,
+  status: ContactMessageStatus
+): Promise<ContactMessageItem | null> {
+  const client = getClientOrThrow();
+  const { data, error } = await client
+    .from("edusource_contact_messages")
+    .update({ status })
+    .eq("id", id)
+    .select("*")
+    .maybeSingle();
+  if (error) throwSupabaseError("updateContactMessageStatus", error);
+  return data ? mapContactRow(data as SupabaseContactRow) : null;
+}
+
+export async function sbDeleteContactMessage(id: number): Promise<boolean> {
+  const client = getClientOrThrow();
+  const { data, error } = await client
+    .from("edusource_contact_messages")
+    .delete()
+    .eq("id", id)
+    .select("id");
+  if (error) throwSupabaseError("deleteContactMessage", error);
+  return Array.isArray(data) && data.length > 0;
+}
+
+interface SupabaseTeacherSummaryRow {
+  uid: string;
+  name: string;
+  email: string;
+  school: string;
+  created_at: string;
+}
+
+export async function sbGetAdminOverviewData(): Promise<AdminOverviewData> {
+  const client = getClientOrThrow();
+
+  const [subscribersRes, inquiriesRes, teachersRes, downloadsRes, favoritesRes, reviewsRes, allResources] =
+    await Promise.all([
+      sbListNewsletterSubscribers(),
+      sbListContactMessages().catch((err) => {
+        if (err instanceof SupabaseSchemaError) return [] as ContactMessageItem[];
+        throw err;
+      }),
+      client.rpc("edusource_admin_list_teachers"),
+      client.from("edusource_downloads").select("user_uid"),
+      client.from("edusource_favorites").select("user_uid"),
+      client.from("edusource_reviews").select("user_uid"),
+      sbListResources(false),
+    ]);
+
+  const dlCounts = new Map<string, number>();
+  for (const d of ((downloadsRes.data as Array<{ user_uid: string }> | null) || [])) {
+    dlCounts.set(d.user_uid, (dlCounts.get(d.user_uid) || 0) + 1);
+  }
+  const favCounts = new Map<string, number>();
+  for (const f of ((favoritesRes.data as Array<{ user_uid: string }> | null) || [])) {
+    favCounts.set(f.user_uid, (favCounts.get(f.user_uid) || 0) + 1);
+  }
+  const revCounts = new Map<string, number>();
+  for (const rv of ((reviewsRes.data as Array<{ user_uid: string }> | null) || [])) {
+    revCounts.set(rv.user_uid, (revCounts.get(rv.user_uid) || 0) + 1);
+  }
+
+  let teacherRows: SupabaseTeacherSummaryRow[] = [];
+  if (!teachersRes.error) {
+    teacherRows = (teachersRes.data as SupabaseTeacherSummaryRow[] | null) || [];
+  } else if (!isSchemaMissingError(teachersRes.error)) {
+    throwSupabaseError("edusource_admin_list_teachers", teachersRes.error);
+  }
+
+  const activeTeachers: ActiveTeacherSummary[] = teacherRows.map((t) => ({
+    uid: t.uid,
+    name: t.name,
+    email: t.email,
+    school: t.school || "Partner School",
+    downloadsCount: dlCounts.get(t.uid) || 0,
+    savedCount: favCounts.get(t.uid) || 0,
+    reviewsCount: revCounts.get(t.uid) || 0,
+    joinedAt: t.created_at,
+  }));
+
+  const topResources = allResources
+    .slice()
+    .sort((a, b) => (b.downloadCount || 0) - (a.downloadCount || 0))
+    .slice(0, 8);
+
+  const totalDownloads = allResources.reduce((acc, r) => acc + (r.downloadCount || 0), 0);
+
+  return {
+    subscribers: subscribersRes,
+    contactMessages: inquiriesRes,
+    activeTeachers,
+    topResources,
+    totals: {
+      subscribersCount: subscribersRes.length,
+      unreadInquiriesCount: inquiriesRes.filter((m) => m.status === "new").length,
+      totalInquiriesCount: inquiriesRes.length,
+      teachersCount: activeTeachers.length,
+      totalDownloads,
+      publishedResourcesCount: allResources.length,
+    },
+  };
+}
+
+export async function sbGetTeacherWorkspace(
+  userUid: string
+): Promise<Record<string, unknown> | null> {
+  if (userUid === "env-admin") return null;
+  const client = getClientOrThrow();
+  const { data, error } = await client
+    .from("edusource_teacher_workspace")
+    .select("workspace_data, updated_at")
+    .eq("user_uid", userUid)
+    .maybeSingle();
+  if (error) throwSupabaseError("getTeacherWorkspace", error);
+  if (!data) return null;
+  const row = data as { workspace_data: Record<string, unknown> | null; updated_at: string };
+  if (!row.workspace_data || typeof row.workspace_data !== "object") return null;
+  return {
+    ...row.workspace_data,
+    updatedAt: row.updated_at,
+  };
+}
+
+export async function sbSaveTeacherWorkspace(
+  userUid: string,
+  workspaceData: Record<string, unknown>
+): Promise<Record<string, unknown>> {
+  const client = getClientOrThrow();
+  const nowIso = new Date().toISOString();
+  const { error } = await client.from("edusource_teacher_workspace").upsert(
+    {
+      user_uid: userUid,
+      workspace_data: workspaceData,
+      updated_at: nowIso,
+    },
+    { onConflict: "user_uid" }
+  );
+  if (error) throwSupabaseError("saveTeacherWorkspace", error);
+  return {
+    ...workspaceData,
+    updatedAt: nowIso,
+  };
+}
+
 

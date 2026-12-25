@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" rx="108" fill="#000080"/>
+  <rect x="28" y="28" width="456" height="456" rx="88" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="6"/>
+  <!-- Graduation Cap -->
+  <polygon points="256,128 424,208 256,288 88,208" fill="#FBBF24"/>
+  <polygon points="256,150 384,208 256,266 128,208" fill="#F5820D"/>
+  <!-- Cap base -->
+  <path d="M156,246 L156,318 C156,348 202,374 256,374 C310,374 356,348 356,318 L356,246 L256,294 Z" fill="#FFFFFF"/>
+  <!-- Tassel -->
+  <line x1="392" y1="224" x2="392" y2="332" stroke="#FBBF24" stroke-width="14" stroke-linecap="round"/>
+  <circle cx="392" cy="340" r="16" fill="#F5820D"/>
+</svg>

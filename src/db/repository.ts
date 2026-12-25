@@ -2,18 +2,25 @@ import { and, desc, eq, sql } from "drizzle-orm";
 import { db } from "../db/index.ts";
 import {
   adminClasses,
+  contactMessages,
   journalPosts,
   newsletterSubscribers,
   resourceReviews,
   resources,
   teacherDownloads,
   teacherFavorites,
+  teacherWorkspaces,
   users,
 } from "../db/schema.ts";
 import type {
   AcademicTerm,
+  ActiveTeacherSummary,
   AdminClassItem,
+  AdminOverviewData,
+  ContactMessageItem,
+  ContactMessageStatus,
   JournalPost,
+  NewsletterSubscriber,
   ResourceItem,
   ResourceReview,
   UserRole,
@@ -823,4 +830,224 @@ export async function incrementJournalView(postId: string): Promise<JournalPost 
     throw new Error("Unable to record article view.", { cause: error });
   }
 }
+
+export async function listNewsletterSubscribers(): Promise<NewsletterSubscriber[]> {
+  try {
+    const rows = await db
+      .select()
+      .from(newsletterSubscribers)
+      .orderBy(desc(newsletterSubscribers.subscribedAt));
+    return rows.map((r) => ({
+      id: r.id,
+      email: r.email,
+      subscribedAt: r.subscribedAt.toISOString(),
+    }));
+  } catch (error) {
+    console.error("Database listNewsletterSubscribers failed:", error);
+    throw new Error("Unable to load newsletter subscribers.", { cause: error });
+  }
+}
+
+export async function deleteNewsletterSubscriber(id: number): Promise<boolean> {
+  try {
+    const deleted = await db
+      .delete(newsletterSubscribers)
+      .where(eq(newsletterSubscribers.id, id))
+      .returning({ id: newsletterSubscribers.id });
+    return deleted.length > 0;
+  } catch (error) {
+    console.error("Database deleteNewsletterSubscriber failed:", error);
+    throw new Error("Unable to delete subscriber.", { cause: error });
+  }
+}
+
+function mapContactRow(row: typeof contactMessages.$inferSelect): ContactMessageItem {
+  const status: ContactMessageStatus =
+    row.status === "replied" || row.status === "archived" ? row.status : "new";
+  return {
+    id: row.id,
+    fullName: row.fullName,
+    email: row.email,
+    subject: row.subject,
+    message: row.message,
+    status,
+    createdAt: row.createdAt.toISOString(),
+  };
+}
+
+export async function createContactMessage(input: {
+  fullName: string;
+  email: string;
+  subject: string;
+  message: string;
+}): Promise<ContactMessageItem> {
+  try {
+    const inserted = await db
+      .insert(contactMessages)
+      .values({
+        fullName: input.fullName,
+        email: input.email.trim().toLowerCase(),
+        subject: input.subject || "General Inquiry",
+        message: input.message,
+        status: "new",
+      })
+      .returning();
+    return mapContactRow(inserted[0]);
+  } catch (error) {
+    console.error("Database createContactMessage failed:", error);
+    throw new Error("Unable to save contact message.", { cause: error });
+  }
+}
+
+export async function listContactMessages(): Promise<ContactMessageItem[]> {
+  try {
+    const rows = await db
+      .select()
+      .from(contactMessages)
+      .orderBy(desc(contactMessages.createdAt));
+    return rows.map(mapContactRow);
+  } catch (error) {
+    console.error("Database listContactMessages failed:", error);
+    throw new Error("Unable to load contact messages.", { cause: error });
+  }
+}
+
+export async function updateContactMessageStatus(
+  id: number,
+  status: ContactMessageStatus
+): Promise<ContactMessageItem | null> {
+  try {
+    const updated = await db
+      .update(contactMessages)
+      .set({ status })
+      .where(eq(contactMessages.id, id))
+      .returning();
+    return updated[0] ? mapContactRow(updated[0]) : null;
+  } catch (error) {
+    console.error("Database updateContactMessageStatus failed:", error);
+    throw new Error("Unable to update inquiry status.", { cause: error });
+  }
+}
+
+export async function deleteContactMessage(id: number): Promise<boolean> {
+  try {
+    const deleted = await db
+      .delete(contactMessages)
+      .where(eq(contactMessages.id, id))
+      .returning({ id: contactMessages.id });
+    return deleted.length > 0;
+  } catch (error) {
+    console.error("Database deleteContactMessage failed:", error);
+    throw new Error("Unable to delete contact message.", { cause: error });
+  }
+}
+
+export async function getAdminOverviewData(): Promise<AdminOverviewData> {
+  try {
+    const [subscribers, inquiries, teacherRows, allDownloads, allFavorites, allReviews, allResources] =
+      await Promise.all([
+        listNewsletterSubscribers(),
+        listContactMessages(),
+        db
+          .select({
+            uid: users.uid,
+            name: users.name,
+            email: users.email,
+            school: users.school,
+            createdAt: users.createdAt,
+          })
+          .from(users)
+          .where(eq(users.role, "teacher"))
+          .orderBy(desc(users.createdAt)),
+        db.select({ userUid: teacherDownloads.userUid }).from(teacherDownloads),
+        db.select({ userUid: teacherFavorites.userUid }).from(teacherFavorites),
+        db.select({ userUid: resourceReviews.userUid }).from(resourceReviews),
+        listResources(false),
+      ]);
+
+    const dlCounts = new Map<string, number>();
+    for (const d of allDownloads) dlCounts.set(d.userUid, (dlCounts.get(d.userUid) || 0) + 1);
+    const favCounts = new Map<string, number>();
+    for (const f of allFavorites) favCounts.set(f.userUid, (favCounts.get(f.userUid) || 0) + 1);
+    const revCounts = new Map<string, number>();
+    for (const rv of allReviews) revCounts.set(rv.userUid, (revCounts.get(rv.userUid) || 0) + 1);
+
+    const activeTeachers: ActiveTeacherSummary[] = teacherRows.map((t) => ({
+      uid: t.uid,
+      name: t.name,
+      email: t.email,
+      school: t.school || "Partner School",
+      downloadsCount: dlCounts.get(t.uid) || 0,
+      savedCount: favCounts.get(t.uid) || 0,
+      reviewsCount: revCounts.get(t.uid) || 0,
+      joinedAt: t.createdAt.toISOString(),
+    }));
+
+    const topResources = allResources
+      .slice()
+      .sort((a, b) => (b.downloadCount || 0) - (a.downloadCount || 0))
+      .slice(0, 8);
+
+    const totalDownloads = allResources.reduce((acc, r) => acc + (r.downloadCount || 0), 0);
+
+    return {
+      subscribers,
+      contactMessages: inquiries,
+      activeTeachers,
+      topResources,
+      totals: {
+        subscribersCount: subscribers.length,
+        unreadInquiriesCount: inquiries.filter((m) => m.status === "new").length,
+        totalInquiriesCount: inquiries.length,
+        teachersCount: activeTeachers.length,
+        totalDownloads,
+        publishedResourcesCount: allResources.length,
+      },
+    };
+  } catch (error) {
+    console.error("Database getAdminOverviewData failed:", error);
+    throw new Error("Unable to load admin overview analytics.", { cause: error });
+  }
+}
+
+export async function getTeacherWorkspace(
+  userUid: string
+): Promise<Record<string, unknown> | null> {
+  try {
+    const rows = await db
+      .select()
+      .from(teacherWorkspaces)
+      .where(eq(teacherWorkspaces.userUid, userUid))
+      .limit(1);
+    if (!rows[0] || !rows[0].workspaceData) return null;
+    return {
+      ...rows[0].workspaceData,
+      updatedAt: rows[0].updatedAt.toISOString(),
+    };
+  } catch (error) {
+    console.error("Database getTeacherWorkspace failed:", error);
+    throw new Error("Unable to load teacher workspace.", { cause: error });
+  }
+}
+
+export async function saveTeacherWorkspace(
+  userUid: string,
+  workspaceData: Record<string, unknown>
+): Promise<Record<string, unknown>> {
+  try {
+    const now = new Date();
+    await db
+      .insert(teacherWorkspaces)
+      .values({ userUid, workspaceData, updatedAt: now })
+      .onConflictDoUpdate({
+        target: teacherWorkspaces.userUid,
+        set: { workspaceData, updatedAt: now },
+      });
+    return { ...workspaceData, updatedAt: now.toISOString() };
+  } catch (error) {
+    console.error("Database saveTeacherWorkspace failed:", error);
+    throw new Error("Unable to save teacher workspace.", { cause: error });
+  }
+}
+
 

@@ -165,6 +165,92 @@ export interface FilterState {
   isFreeOnly: boolean;
 }
 
+export interface NewsletterSubscriber {
+  id: number;
+  email: string;
+  subscribedAt: string;
+}
+
+export type ContactMessageStatus = "new" | "replied" | "archived";
+
+export interface ContactMessageItem {
+  id: number;
+  fullName: string;
+  email: string;
+  subject: string;
+  message: string;
+  status: ContactMessageStatus;
+  createdAt: string;
+}
+
+export interface ActiveTeacherSummary {
+  uid: string;
+  name: string;
+  email: string;
+  school: string;
+  downloadsCount: number;
+  savedCount: number;
+  reviewsCount: number;
+  joinedAt: string;
+}
+
+export interface AdminOverviewData {
+  subscribers: NewsletterSubscriber[];
+  contactMessages: ContactMessageItem[];
+  activeTeachers: ActiveTeacherSummary[];
+  topResources: ResourceItem[];
+  totals: {
+    subscribersCount: number;
+    unreadInquiriesCount: number;
+    totalInquiriesCount: number;
+    teachersCount: number;
+    totalDownloads: number;
+    publishedResourcesCount: number;
+  };
+}
+
+export interface LessonChecklistItem {
+  id: string;
+  week: number;
+  title: string;
+  notes?: string;
+  linkedResourceId?: string;
+  completed: boolean;
+}
+
+export interface TermCalendarEvent {
+  id: string;
+  week: number;
+  title: string;
+  type: "lesson" | "assessment" | "break" | "deadline" | "event";
+  dayLabel?: string;
+  notes?: string;
+}
+
+export interface SchoolHeaderTemplate {
+  id: string;
+  name: string;
+  schoolName: string;
+  motto: string;
+  district: string;
+  academicYear: string;
+  term: AcademicTerm;
+  teacherName: string;
+  subject: string;
+  className: string;
+  accentColor: string;
+  logoDataUrl?: string;
+  updatedAt: string;
+}
+
+export interface TeacherWorkspaceData {
+  termStartDates: Record<AcademicTerm, string>;
+  checklists: Record<AcademicTerm, LessonChecklistItem[]>;
+  calendarEvents: Record<AcademicTerm, TermCalendarEvent[]>;
+  headerTemplates: SchoolHeaderTemplate[];
+  updatedAt?: string;
+}
+
 export type PageView =
   | "home"
   | "services"

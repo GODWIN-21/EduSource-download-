@@ -13,6 +13,12 @@ import { useAuth } from "../context/AuthContext";
 import { FrontPageEditor, ResourceFrontPage, resourceToFrontPageProps } from "./ResourceFrontPage";
 import { ResourcePreviewModal } from "./ResourcePreviewModal";
 import {
+  LessonWeekChecklistPanel,
+  SchoolHeaderTemplatesPanel,
+  TermCalendarPanel,
+  useTeacherWorkspace,
+} from "./TeacherWorkspaceTools";
+import {
   detectFileType,
   getInitialAvatarDataUrl,
   getResourceCoverDataUrl,
@@ -34,6 +40,9 @@ import {
   CheckCircle2,
   FolderCheck,
   History,
+  CheckSquare,
+  Calendar,
+  FileBadge,
 } from "lucide-react";
 
 interface TeacherPageProps {
@@ -58,7 +67,15 @@ export const TeacherDashboard: React.FC<TeacherPageProps> = ({
   const [selectedClassFilter, setSelectedClassFilter] = useState<string>("All Classes");
   const [selectedTermFilter, setSelectedTermFilter] = useState<AcademicTerm | "All Terms">("All Terms");
   const [searchQuery, setSearchQuery] = useState("");
-  const [activeTab, setActiveTab] = useState<"library" | "downloads" | "saved" | "upload">("library");
+  const [activeTab, setActiveTab] = useState<
+    "library" | "checklist" | "calendar" | "headers" | "downloads" | "saved" | "upload"
+  >("library");
+  const { workspace, updateWorkspace, syncState } = useTeacherWorkspace(
+    user?.id,
+    user?.name || "Class Teacher",
+    user?.school || "Partner School",
+    authToken
+  );
   const [previewResource, setPreviewResource] = useState<ResourceItem | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
@@ -356,6 +373,45 @@ export const TeacherDashboard: React.FC<TeacherPageProps> = ({
 
           <button
             type="button"
+            onClick={() => setActiveTab("checklist")}
+            id="teacher-tab-checklist"
+            className={`px-4 py-2 rounded-xl font-semibold text-xs whitespace-nowrap shrink-0 transition-colors flex items-center gap-2 ${
+              activeTab === "checklist"
+                ? "bg-[#000080] text-white"
+                : "bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800"
+            }`}
+          >
+            <CheckSquare className="w-3.5 h-3.5" /> Weekly Checklist
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setActiveTab("calendar")}
+            id="teacher-tab-calendar"
+            className={`px-4 py-2 rounded-xl font-semibold text-xs whitespace-nowrap shrink-0 transition-colors flex items-center gap-2 ${
+              activeTab === "calendar"
+                ? "bg-[#000080] text-white"
+                : "bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800"
+            }`}
+          >
+            <Calendar className="w-3.5 h-3.5" /> Term Calendar
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setActiveTab("headers")}
+            id="teacher-tab-headers"
+            className={`px-4 py-2 rounded-xl font-semibold text-xs whitespace-nowrap shrink-0 transition-colors flex items-center gap-2 ${
+              activeTab === "headers"
+                ? "bg-[#000080] text-white"
+                : "bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800"
+            }`}
+          >
+            <FileBadge className="w-3.5 h-3.5" /> Header Templates
+          </button>
+
+          <button
+            type="button"
             onClick={() => setActiveTab("upload")}
             id="teacher-tab-upload"
             className={`px-4 py-2 rounded-xl font-semibold text-xs whitespace-nowrap shrink-0 transition-colors flex items-center gap-2 ${
@@ -367,6 +423,36 @@ export const TeacherDashboard: React.FC<TeacherPageProps> = ({
             <UploadCloud className="w-3.5 h-3.5" /> Submit Resource to Admin
           </button>
         </div>
+
+        {/* TEACHER WORKSPACE UPGRADE TABS */}
+        {activeTab === "checklist" && (
+          <LessonWeekChecklistPanel
+            workspace={workspace}
+            updateWorkspace={updateWorkspace}
+            syncState={syncState}
+            resources={adminResources}
+            onPreviewResource={(res) => setPreviewResource(res)}
+            showToast={showToast}
+          />
+        )}
+
+        {activeTab === "calendar" && (
+          <TermCalendarPanel
+            workspace={workspace}
+            updateWorkspace={updateWorkspace}
+            syncState={syncState}
+            showToast={showToast}
+          />
+        )}
+
+        {activeTab === "headers" && (
+          <SchoolHeaderTemplatesPanel
+            workspace={workspace}
+            updateWorkspace={updateWorkspace}
+            syncState={syncState}
+            showToast={showToast}
+          />
+        )}
 
         {/* TAB 1: ADMIN LIBRARY */}
         {activeTab === "library" && (

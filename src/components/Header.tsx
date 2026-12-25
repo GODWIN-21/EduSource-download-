@@ -15,6 +15,9 @@ import {
   LogOut,
   GraduationCap,
 } from "lucide-react";
+import { motion } from "motion/react";
+import { PWAInstallButton } from "./PWAInstallButton";
+import { ScrollProgressBar } from "./MotionEffects";
 
 interface HeaderProps {
   currentPage: PageView;
@@ -83,78 +86,123 @@ export const Header: React.FC<HeaderProps> = ({
     }
   };
 
+  const isOverDarkHero = currentPage === "home" && !isScrolled;
+
   return (
-    <header className="fixed top-0 left-0 right-0 z-50">
-      {/* Primary Navigation Row */}
-      <div
-        className={`transition-all duration-200 ${
-          isScrolled
-            ? "bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border-b border-slate-200/90 dark:border-slate-800 py-3 shadow-xs"
-            : "bg-white/95 dark:bg-slate-950/95 backdrop-blur-md border-b border-slate-100 dark:border-slate-900 py-3.5"
-        }`}
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between gap-6">
-            {/* Brand Zone */}
-            <button
-              onClick={() => setCurrentPage("home")}
-              className="flex items-center gap-2.5 shrink-0 focus:outline-none group"
-              id="brand-logo-btn"
-              aria-label="EduSource Home"
-            >
-              <div className="w-9 h-9 rounded-xl bg-[#000080] flex items-center justify-center text-white shadow-xs group-hover:scale-105 transition-transform">
-                <GraduationCap className="w-5 h-5 text-amber-400" />
-              </div>
-              <span className="text-xl font-extrabold tracking-tight text-[#000080] dark:text-white">
-                EduSource<span className="text-[#F5820D]">.</span>
-              </span>
-            </button>
-
-            {/* Desktop Navigation */}
-            <nav className="hidden lg:flex items-center gap-6">
-              {navItems.map((item) => {
-                const isActive = currentPage === item.page;
-                return (
-                  <button
-                    key={item.page}
-                    onClick={() => setCurrentPage(item.page)}
-                    id={`nav-link-${item.page}`}
-                    className={`text-sm font-medium transition-colors whitespace-nowrap shrink-0 pb-0.5 border-b-2 ${
-                      isActive
-                        ? "text-[#000080] dark:text-sky-400 border-[#000080] dark:border-sky-400 font-semibold"
-                        : "text-slate-600 dark:text-slate-300 border-transparent hover:text-[#000080] dark:hover:text-white"
-                    }`}
-                  >
-                    {item.label}
-                  </button>
-                );
-              })}
-            </nav>
-
-            {/* Right Controls */}
-            <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+    <>
+      <ScrollProgressBar />
+      <header className="fixed top-0 left-0 right-0 z-50">
+        {/* Primary Navigation Row */}
+        <div
+          className={`transition-all duration-300 ${
+            isOverDarkHero
+              ? "bg-[#061226]/70 backdrop-blur-xl border-b border-white/[0.08] py-3.5"
+              : isScrolled
+              ? "bg-white/95 dark:bg-[#071022]/95 backdrop-blur-xl border-b border-slate-200/90 dark:border-slate-800 py-3 shadow-xs"
+              : "bg-white/95 dark:bg-[#071022]/95 backdrop-blur-md border-b border-slate-100 dark:border-slate-800/80 py-3.5"
+          }`}
+        >
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex items-center justify-between gap-6">
+              {/* Brand Zone */}
               <button
-                onClick={onOpenSearch || (() => setCurrentPage("resources"))}
-                id="header-search-btn"
-                className="px-2.5 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors flex items-center gap-2 whitespace-nowrap shrink-0"
-                title="Quick Search (Ctrl+K)"
-                aria-label="Quick Search Resources"
+                onClick={() => setCurrentPage("home")}
+                className="flex items-center gap-2.5 shrink-0 focus:outline-none group cursor-pointer"
+                id="brand-logo-btn"
+                aria-label="EduSource Home"
               >
-                <Search className="w-4 h-4" />
-                <span className="hidden xl:inline-block text-[11px] font-mono text-slate-400 border border-slate-200 dark:border-slate-700 rounded px-1.5 py-0.5 leading-none">
-                  Ctrl+K
+                <div
+                  className={`w-9 h-9 rounded-xl flex items-center justify-center shadow-xs group-hover:scale-105 transition-all ${
+                    isOverDarkHero
+                      ? "bg-white/10 border border-white/15 text-white"
+                      : "bg-[#0B2347] text-white"
+                  }`}
+                >
+                  <GraduationCap className="w-5 h-5 text-amber-400" />
+                </div>
+                <span
+                  className={`text-xl font-extrabold tracking-tight transition-colors ${
+                    isOverDarkHero ? "text-white" : "text-[#0B2347] dark:text-white"
+                  }`}
+                >
+                  EduSource<span className="text-amber-500">.</span>
                 </span>
               </button>
 
-              <button
-                onClick={toggleTheme}
-                id="header-theme-toggle"
-                className="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-                title={theme === "light" ? "Switch to Dark Mode" : "Switch to Light Mode"}
-                aria-label="Toggle Color Theme"
-              >
-                {theme === "light" ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
-              </button>
+              {/* Desktop Navigation */}
+              <nav className="hidden lg:flex items-center gap-6">
+                {navItems.map((item) => {
+                  const isActive = currentPage === item.page;
+                  return (
+                    <button
+                      key={item.page}
+                      onClick={() => setCurrentPage(item.page)}
+                      id={`nav-link-${item.page}`}
+                      className={`relative text-sm transition-colors whitespace-nowrap shrink-0 py-1 cursor-pointer ${
+                        isActive
+                          ? isOverDarkHero
+                            ? "text-white font-semibold"
+                            : "text-[#0B2347] dark:text-sky-400 font-semibold"
+                          : isOverDarkHero
+                          ? "text-slate-300 hover:text-white font-medium"
+                          : "text-slate-600 dark:text-slate-300 hover:text-[#0B2347] dark:hover:text-white font-medium"
+                      }`}
+                    >
+                      {item.label}
+                      {isActive && (
+                        <motion.span
+                          layoutId="header-active-underline"
+                          transition={{ type: "spring", stiffness: 400, damping: 32 }}
+                          className={`absolute left-0 right-0 -bottom-0.5 h-[2px] rounded-full ${
+                            isOverDarkHero ? "bg-amber-400" : "bg-[#0B2347] dark:bg-sky-400"
+                          }`}
+                        />
+                      )}
+                    </button>
+                  );
+                })}
+              </nav>
+
+              {/* Right Controls */}
+              <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+                <button
+                  onClick={onOpenSearch || (() => setCurrentPage("resources"))}
+                  id="header-search-btn"
+                  className={`px-2.5 py-2 rounded-lg transition-colors flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer ${
+                    isOverDarkHero
+                      ? "text-slate-200 hover:bg-white/10"
+                      : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+                  }`}
+                  title="Quick Search (Ctrl+K)"
+                  aria-label="Quick Search Resources"
+                >
+                  <Search className="w-4 h-4" />
+                  <span
+                    className={`hidden xl:inline-block text-[11px] font-mono rounded px-1.5 py-0.5 leading-none border ${
+                      isOverDarkHero
+                        ? "text-slate-300 border-white/20"
+                        : "text-slate-400 border-slate-200 dark:border-slate-700"
+                    }`}
+                  >
+                    Ctrl+K
+                  </span>
+                </button>
+
+                <PWAInstallButton compact />
+
+                <button
+                  onClick={toggleTheme}
+                  id="header-theme-toggle"
+                  className={`p-2 rounded-lg transition-colors cursor-pointer ${
+                    isOverDarkHero
+                      ? "text-slate-200 hover:bg-white/10"
+                      : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+                  }`}
+                  title={theme === "light" ? "Switch to Dark Mode" : "Switch to Light Mode"}
+                  aria-label="Toggle Color Theme"
+                >
+                  {theme === "light" ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
+                </button>
 
               {user ? (
                 <div className="relative">
@@ -260,7 +308,7 @@ export const Header: React.FC<HeaderProps> = ({
                 <button
                   onClick={triggerSignIn}
                   id="header-sign-in-btn"
-                  className="px-4 py-2 bg-[#F5820D] hover:bg-[#D97208] text-white rounded-lg text-xs font-bold transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0"
+                  className="px-4 py-2 bg-amber-500 hover:bg-amber-400 text-[#061226] rounded-lg text-xs font-bold transition-all hover:-translate-y-0.5 flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   <User className="w-3.5 h-3.5" /> Sign In
                 </button>
@@ -269,7 +317,11 @@ export const Header: React.FC<HeaderProps> = ({
               <button
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
                 id="mobile-menu-toggle-btn"
-                className="lg:hidden p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                className={`lg:hidden p-2 rounded-lg transition-colors cursor-pointer ${
+                  isOverDarkHero
+                    ? "text-slate-200 hover:bg-white/10"
+                    : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+                }`}
                 aria-label="Toggle Menu"
               >
                 {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -303,6 +355,7 @@ export const Header: React.FC<HeaderProps> = ({
           ))}
         </div>
       )}
-    </header>
+      </header>
+    </>
   );
 };

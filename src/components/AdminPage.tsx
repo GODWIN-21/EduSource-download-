@@ -23,6 +23,7 @@ import { useAuth } from "../context/AuthContext";
 import { FrontPageEditor, ResourceFrontPage, resourceToFrontPageProps } from "./ResourceFrontPage";
 import { ResourcePreviewModal } from "./ResourcePreviewModal";
 import { AdminJournalPanel, JournalDraftInput } from "./AdminJournalPanel";
+import { AdminOverviewPanel } from "./AdminOverviewPanel";
 import { JournalArticleModal } from "./JournalArticleModal";
 import {
   ShieldAlert,
@@ -44,6 +45,7 @@ import {
   BookOpen,
   Calendar,
   Newspaper,
+  BarChart3,
 } from "lucide-react";
 
 interface AdminPageProps {
@@ -94,8 +96,9 @@ export const AdminPage: React.FC<AdminPageProps> = ({
 }) => {
   const { authToken } = useAuth();
   const [activeTab, setActiveTab] = useState<
-    "classes" | "directory" | "queue" | "models" | "journal"
-  >("classes");
+    "overview" | "classes" | "directory" | "queue" | "models" | "journal"
+  >("overview");
+  const [unreadInquiriesCount, setUnreadInquiriesCount] = useState(0);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const [previewResource, setPreviewResource] = useState<ResourceItem | null>(null);
@@ -484,6 +487,24 @@ export const AdminPage: React.FC<AdminPageProps> = ({
 
         {/* Workspace Navigation Tabs */}
         <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
+          <button
+            onClick={() => setActiveTab("overview")}
+            id="admin-tab-overview"
+            className={`px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors flex items-center gap-2 ${
+              activeTab === "overview"
+                ? "bg-purple-600 text-white"
+                : "bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800"
+            }`}
+          >
+            <BarChart3 className="w-3.5 h-3.5" />
+            Overview &amp; Subscribers
+            {unreadInquiriesCount > 0 && (
+              <span className="px-1.5 py-0.5 rounded-md bg-amber-400 text-slate-950 text-[10px] font-bold leading-none">
+                {unreadInquiriesCount}
+              </span>
+            )}
+          </button>
+
           <button
             onClick={() => setActiveTab("classes")}
             id="admin-tab-classes"
@@ -1248,6 +1269,15 @@ export const AdminPage: React.FC<AdminPageProps> = ({
         )}
 
         {/* TAB 5: JOURNAL ARTICLES PUBLISHER */}
+        {activeTab === "overview" && (
+          <AdminOverviewPanel
+            authToken={authToken}
+            onPreviewResource={(res) => setPreviewResource(res)}
+            showToast={showToast}
+            onUnreadCountChange={setUnreadInquiriesCount}
+          />
+        )}
+
         {activeTab === "journal" && (
           <AdminJournalPanel
             posts={journalPosts}

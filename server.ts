@@ -10,17 +10,22 @@ import {
   approveResourceRecord,
   claimInitialAdminWithPassword,
   createClassRecord,
+  createContactMessage,
   createJournalPost,
   createResourceRecord,
   deleteClassRecord,
+  deleteContactMessage,
   deleteJournalPost,
+  deleteNewsletterSubscriber,
   deleteResourceRecord,
   extractBucketPathFromUrl,
   findUserByEmail,
   findUserByUid,
+  getAdminOverviewData,
   getDatabaseHealth,
   getJournalPostById,
   getResourceById,
+  getTeacherWorkspace,
   getUserDownloadHistoryList,
   getUserFavoritesList,
   hasAnyAdminUser,
@@ -35,6 +40,7 @@ import {
   registerTeacherWithPassword,
   rejectResourceRecord,
   removeSubjectFromClassRecord,
+  saveTeacherWorkspace,
   sbDownloadFromBucket,
   sbUploadToBucket,
   submitResourceReview,
@@ -42,6 +48,7 @@ import {
   SupabaseSchemaError,
   toggleUserFavoriteRecord,
   updateClassTermRecord,
+  updateContactMessageStatus,
   updateJournalPost,
   upsertGoogleUser,
   verifyUserCredentials,
@@ -56,7 +63,7 @@ import {
   signSessionToken,
   timingSafeStringMatch,
 } from "./src/middleware/auth.ts";
-import type { AcademicTerm, JournalPost, ResourceItem } from "./src/types.ts";
+import type { AcademicTerm, ContactMessageStatus, JournalPost, ResourceItem } from "./src/types.ts";
 
 dotenv.config();
 
@@ -1373,11 +1380,195 @@ async function startServer() {
     }
   });
 
+  // --- CONTACT INQUIRIES API ---
+
+  app.post("/api/contact", async (req, res) => {
+    try {
+      const fullName =
+        typeof req.body?.fullName === "string" ? req.body.fullName.trim().slice(0, 120) : "";
+      const email =
+        typeof req.body?.email === "string" ? req.body.email.trim().toLowerCase().slice(0, 180) : "";
+      const subject =
+        typeof req.body?.subject === "string" && req.body.subject.trim()
+          ? req.body.subject.trim().slice(0, 140)
+          : "General Inquiry";
+      const message =
+        typeof req.body?.message === "string" ? req.body.message.trim().slice(0, 3000) : "";
+
+      if (!fullName || fullName.length < 2) {
+        return res.status(400).json({ error: "Please enter your full name." });
+      }
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        return res.status(400).json({ error: "Please enter a valid email address." });
+      }
+      if (!message || message.length < 5) {
+        return res.status(400).json({ error: "Please enter a message (at least 5 characters)." });
+      }
+
+      const saved = await createContactMessage({ fullName, email, subject, message });
+      return res.status(201).json({ success: true, inquiry: saved });
+    } catch (error: any) {
+      if (error instanceof SupabaseSchemaError) {
+        return res.status(503).json({ supabaseSetupRequired: true, error: error.message });
+      }
+      return res.status(500).json({ error: error.message || "Failed to send message." });
+    }
+  });
+
+  // --- ADMIN OVERVIEW, SUBSCRIBERS & INQUIRIES API ---
+
+  app.get("/api/admin/overview", requireAuth, requireAdmin, async (req: AuthRequest, res) => {
+    try {
+      const overview = await getAdminOverviewData();
+      return res.json(overview);
+    } catch (error: any) {
+      if (error instanceof SupabaseSchemaError) {
+        return res.status(503).json({ supabaseSetupRequired: true, error: error.message });
+      }
+      return res.status(500).json({ error: error.message || "Failed to load admin overview." });
+    }
+  });
+
+  app.patch(
+    "/api/admin/inquiries/:id",
+    requireAuth,
+    requireAdmin,
+    async (req: AuthRequest, res) => {
+      try {
+        const id = Number(req.params.id);
+        if (!Number.isInteger(id) || id <= 0) {
+          return res.status(400).json({ error: "Invalid inquiry ID." });
+        }
+        const rawStatus = req.body?.status;
+        if (rawStatus !== "new" && rawStatus !== "replied" && rawStatus !== "archived") {
+          return res.status(400).json({ error: "Invalid status value." });
+        }
+        const updated = await updateContactMessageStatus(id, rawStatus as ContactMessageStatus);
+        if (!updated) {
+          return res.status(404).json({ error: "Inquiry not found." });
+        }
+        return res.json({ inquiry: updated });
+      } catch (error: any) {
+        if (error instanceof SupabaseSchemaError) {
+          return res.status(503).json({ supabaseSetupRequired: true, error: error.message });
+        }
+        return res.status(500).json({ error: error.message || "Failed to update inquiry." });
+      }
+    }
+  );
+
+  app.delete(
+    "/api/admin/inquiries/:id",
+    requireAuth,
+    requireAdmin,
+    async (req: AuthRequest, res) => {
+      try {
+        const id = Number(req.params.id);
+        if (!Number.isInteger(id) || id <= 0) {
+          return res.status(400).json({ error: "Invalid inquiry ID." });
+        }
+        const deleted = await deleteContactMessage(id);
+        if (!deleted) {
+          return res.status(404).json({ error: "Inquiry not found." });
+        }
+        return res.json({ success: true });
+      } catch (error: any) {
+        if (error instanceof SupabaseSchemaError) {
+          return res.status(503).json({ supabaseSetupRequired: true, error: error.message });
+        }
+        return res.status(500).json({ error: error.message || "Failed to delete inquiry." });
+      }
+    }
+  );
+
+  app.delete(
+    "/api/admin/subscribers/:id",
+    requireAuth,
+    requireAdmin,
+    async (req: AuthRequest, res) => {
+      try {
+        const id = Number(req.params.id);
+        if (!Number.isInteger(id) || id <= 0) {
+          return res.status(400).json({ error: "Invalid subscriber ID." });
+        }
+        const deleted = await deleteNewsletterSubscriber(id);
+        if (!deleted) {
+          return res.status(404).json({ error: "Subscriber not found." });
+        }
+        return res.json({ success: true });
+      } catch (error: any) {
+        if (error instanceof SupabaseSchemaError) {
+          return res.status(503).json({ supabaseSetupRequired: true, error: error.message });
+        }
+        return res.status(500).json({ error: error.message || "Failed to remove subscriber." });
+      }
+    }
+  );
+
+  // --- TEACHER WORKSPACE SYNC API (Checklists, Term Calendar, School Headers) ---
+
+  app.get("/api/me/workspace", requireAuth, async (req: AuthRequest, res) => {
+    try {
+      const workspace = await getTeacherWorkspace(req.authUser!.uid);
+      return res.json({ workspace });
+    } catch (error: any) {
+      if (error instanceof SupabaseSchemaError) {
+        return res.json({ workspace: null, supabaseSetupRequired: true });
+      }
+      return res.status(500).json({ error: error.message || "Failed to load workspace." });
+    }
+  });
+
+  app.put("/api/me/workspace", requireAuth, async (req: AuthRequest, res) => {
+    try {
+      const raw = req.body?.workspace;
+      if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+        return res.status(400).json({ error: "Workspace payload must be an object." });
+      }
+      const serialized = JSON.stringify(raw);
+      if (serialized.length > 2 * 1024 * 1024) {
+        return res.status(413).json({ error: "Workspace data exceeds 2 MB limit." });
+      }
+      const saved = await saveTeacherWorkspace(
+        req.authUser!.uid,
+        raw as Record<string, unknown>
+      );
+      return res.json({ workspace: saved });
+    } catch (error: any) {
+      if (error instanceof SupabaseSchemaError) {
+        return res.status(503).json({ supabaseSetupRequired: true, error: error.message });
+      }
+      return res.status(500).json({ error: error.message || "Failed to save workspace." });
+    }
+  });
+
   // Vite development middleware vs Static Production
   if (process.env.NODE_ENV !== "production") {
     const vite = await createViteServer({
-      server: { middlewareMode: true },
+      server: { middlewareMode: true, hmr: false, ws: false },
       appType: "spa",
+      plugins: [
+        {
+          name: "disable-hmr-client-ws",
+          enforce: "post",
+          transform(code, id) {
+            if (id.includes("vite/dist/client/client.mjs")) {
+              return {
+                code: code
+                  .replace(
+                    "transport.connect(createHMRHandler(handleMessage));",
+                    "/* HMR WebSocket disabled */"
+                  )
+                  .replace(
+                    'throw new Error("send was called before connect");',
+                    "return;"
+                  ),
+                map: null,
+              };
+            }
+          },
+        },
+      ],
     });
     app.use(vite.middlewares);
   } else {

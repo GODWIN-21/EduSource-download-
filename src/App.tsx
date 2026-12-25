@@ -29,9 +29,56 @@ import { AuthModal } from "./components/AuthModal";
 import { QuickSearchModal } from "./components/QuickSearchModal";
 import { ResourcePreviewModal } from "./components/ResourcePreviewModal";
 import { JournalArticleModal } from "./components/JournalArticleModal";
+import { OfflineIndicator } from "./components/OfflineIndicator";
 import type { JournalDraftInput } from "./components/AdminJournalPanel";
 import { isAdminPublishedResource, triggerResourceDownload } from "./utils/resourceFile";
 import { Lock, ShieldAlert, User } from "lucide-react";
+
+const OFFLINE_CATALOG_KEY = "edusource_offline_catalog_v1";
+
+function readOfflineCatalog(): {
+  resources: ResourceItem[];
+  classes: AdminClassItem[];
+  journalPosts: JournalPost[];
+} {
+  try {
+    const raw = localStorage.getItem(OFFLINE_CATALOG_KEY);
+    if (!raw) return { resources: [], classes: [], journalPosts: [] };
+    const parsed = JSON.parse(raw);
+    return {
+      resources: Array.isArray(parsed?.resources) ? parsed.resources : [],
+      classes: Array.isArray(parsed?.classes) ? parsed.classes : [],
+      journalPosts: Array.isArray(parsed?.journalPosts) ? parsed.journalPosts : [],
+    };
+  } catch {
+    return { resources: [], classes: [], journalPosts: [] };
+  }
+}
+
+function writeOfflineCatalog(data: {
+  resources?: ResourceItem[];
+  classes?: AdminClassItem[];
+  journalPosts?: JournalPost[];
+}) {
+  try {
+    const current = readOfflineCatalog();
+    // Strip large inline base64 payloads so localStorage stays lightweight & fast
+    const lightResources = (data.resources ?? current.resources).map((r) => ({
+      ...r,
+      fileDataUrl: r.fileDataUrl && r.fileDataUrl.startsWith("data:") ? undefined : r.fileDataUrl,
+    }));
+    localStorage.setItem(
+      OFFLINE_CATALOG_KEY,
+      JSON.stringify({
+        resources: lightResources,
+        classes: data.classes ?? current.classes,
+        journalPosts: data.journalPosts ?? current.journalPosts,
+      })
+    );
+  } catch {
+    // ignore quota errors
+  }
+}
 
 function MainAppContent() {
   const { user, authToken, isAdminVerified, isAuthModalOpen, openAuthModal, closeAuthModal, addDownload } =
@@ -42,10 +89,12 @@ function MainAppContent() {
   });
   const [authModalMode, setAuthModalMode] = useState<"login" | "register">("login");
 
-  // Resources, Classes & Journal Articles hydrated from Supabase/PostgreSQL backend
-  const [resources, setResources] = useState<ResourceItem[]>([]);
-  const [classes, setClasses] = useState<AdminClassItem[]>([]);
-  const [journalPosts, setJournalPosts] = useState<JournalPost[]>([]);
+  // Resources, Classes & Journal Articles hydrated from Supabase/PostgreSQL backend (with offline cache fallback)
+  const [resources, setResources] = useState<ResourceItem[]>(() => readOfflineCatalog().resources);
+  const [classes, setClasses] = useState<AdminClassItem[]>(() => readOfflineCatalog().classes);
+  const [journalPosts, setJournalPosts] = useState<JournalPost[]>(
+    () => readOfflineCatalog().journalPosts
+  );
   const [isLoadingData, setIsLoadingData] = useState(true);
   const [syncError, setSyncError] = useState<string | null>(null);
 
@@ -88,22 +137,45 @@ function MainAppContent() {
 
         if (!active) return;
 
+        let nextResources: ResourceItem[] | undefined;
+        let nextClasses: AdminClassItem[] | undefined;
+        let nextJournal: JournalPost[] | undefined;
+
         if (resResp.ok) {
           const resJson = await resResp.json();
-          if (Array.isArray(resJson.resources)) setResources(resJson.resources);
+          if (Array.isArray(resJson.resources)) {
+            nextResources = resJson.resources;
+            setResources(resJson.resources);
+          }
         }
         if (clsResp.ok) {
           const clsJson = await clsResp.json();
-          if (Array.isArray(clsJson.classes)) setClasses(clsJson.classes);
+          if (Array.isArray(clsJson.classes)) {
+            nextClasses = clsJson.classes;
+            setClasses(clsJson.classes);
+          }
         }
         if (journalResp.ok) {
           const journalJson = await journalResp.json();
-          if (Array.isArray(journalJson.posts)) setJournalPosts(journalJson.posts);
+          if (Array.isArray(journalJson.posts)) {
+            nextJournal = journalJson.posts;
+            setJournalPosts(journalJson.posts);
+          }
+        }
+        if (nextResources || nextClasses || nextJournal) {
+          writeOfflineCatalog({
+            resources: nextResources,
+            classes: nextClasses,
+            journalPosts: nextJournal,
+          });
         }
         setSyncError(null);
       } catch {
         if (active) {
-          setSyncError("Unable to load curriculum records right now. Please refresh to try again.");
+          const cached = readOfflineCatalog();
+          if (cached.resources.length === 0 && cached.classes.length === 0) {
+            setSyncError("Unable to load curriculum records right now. Please refresh to try again.");
+          }
         }
       } finally {
         if (active) setIsLoadingData(false);
@@ -657,6 +729,9 @@ function MainAppContent() {
         post={selectedJournalPost}
         onClose={() => setSelectedJournalPost(null)}
       />
+
+      {/* Offline Connectivity Indicator */}
+      <OfflineIndicator />
     </div>
   );
 }

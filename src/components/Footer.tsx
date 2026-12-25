@@ -25,22 +25,23 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentPage }) => {
   ];
 
   return (
-    <footer className="bg-[#00004D] text-slate-300 pt-14 pb-8 border-t border-indigo-950">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-10 border-b border-indigo-900/60">
+    <footer className="relative bg-[#050D1E] text-slate-300 pt-14 pb-8 border-t border-white/[0.08] overflow-hidden">
+      <div aria-hidden="true" className="absolute inset-0 edu-dot-pattern opacity-20 pointer-events-none" />
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-10 border-b border-white/[0.08]">
           {/* Col 1: Brand */}
           <div className="lg:col-span-4 space-y-3">
             <button
               type="button"
               onClick={() => setCurrentPage("home")}
               aria-label="EduSource Home"
-              className="inline-flex items-center gap-2.5 group focus:outline-none"
+              className="inline-flex items-center gap-2.5 group focus:outline-none cursor-pointer"
             >
-              <div className="w-9 h-9 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center group-hover:bg-white/15 transition-colors">
-                <GraduationCap className="w-5 h-5 text-[#F5820D]" />
+              <div className="w-9 h-9 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center group-hover:bg-white/15 group-hover:scale-105 transition-all">
+                <GraduationCap className="w-5 h-5 text-amber-400" />
               </div>
               <span className="text-xl font-extrabold tracking-tight text-white">
-                EduSource<span className="text-[#F5820D]">.</span>
+                EduSource<span className="text-amber-500">.</span>
               </span>
             </button>
             <p className="text-xs text-slate-400 leading-relaxed max-w-xs">
