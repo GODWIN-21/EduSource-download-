@@ -224,7 +224,7 @@ export const BlogSection: React.FC<BlogSectionProps> = ({
             })}
           </div>
         ) : (
-          <div className="p-12 text-center bg-white dark:bg-slate-900 rounded-2xl border border-dashed border-slate-200 dark:border-slate-800 space-y-2">
+          <div className="p-12 text-center bg-white dark:bg-slate-900 rounded-2xl border border-dashed border-slate-200 dark:border-slate-800 space-y-3">
             <BookOpen className="w-9 h-9 text-slate-400 mx-auto" />
             <h3 className="text-sm font-bold text-slate-800 dark:text-slate-200">
               No matching articles found
@@ -232,6 +232,16 @@ export const BlogSection: React.FC<BlogSectionProps> = ({
             <p className="text-xs text-slate-500 dark:text-slate-400">
               Try clearing your search filter or choosing another category.
             </p>
+            <button
+              type="button"
+              onClick={() => {
+                setSearchQuery("");
+                setSelectedCategory("All");
+              }}
+              className="px-4 py-2 rounded-lg bg-[#0B2347] dark:bg-sky-600 text-white text-xs font-semibold cursor-pointer"
+            >
+              Reset Filters
+            </button>
           </div>
         )}
       </div>

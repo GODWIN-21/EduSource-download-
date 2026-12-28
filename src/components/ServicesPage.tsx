@@ -1,9 +1,15 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { CATEGORIES } from "../data/categories";
 import { SUBJECTS } from "../data/subjects";
 import { useAuth } from "../context/AuthContext";
-import { ResourceCategory, ResourceItem, GradeLevel, FrontPageAccent } from "../types";
+import {
+  AdminClassItem,
+  ResourceCategory,
+  ResourceItem,
+  GradeLevel,
+  FrontPageAccent,
+} from "../types";
 import { FrontPageEditor, ResourceFrontPage, resourceToFrontPageProps } from "./ResourceFrontPage";
 import { ResourcePreviewModal } from "./ResourcePreviewModal";
 import {
@@ -40,6 +46,8 @@ import {
 
 interface ServicesPageProps {
   resources: ResourceItem[];
+  classes?: AdminClassItem[];
+  initialCategory?: ResourceCategory | "All";
   isLoading?: boolean;
   onUploadResource: (newResource: ResourceItem) => Promise<{ ok: boolean; error?: string }> | void;
   onDeleteResource?: (id: string) => void;
@@ -49,6 +57,8 @@ interface ServicesPageProps {
 
 export const ServicesPage: React.FC<ServicesPageProps> = ({
   resources,
+  classes = [],
+  initialCategory = "All",
   isLoading = false,
   onUploadResource,
   onDeleteResource,
@@ -56,8 +66,12 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
   onResourceUpdated,
 }) => {
   const { user, authToken, isAdminVerified, addDownload, openAuthModal } = useAuth();
-  const [activeCategory, setActiveCategory] = useState<ResourceCategory | "All">("All");
+  const [activeCategory, setActiveCategory] = useState<ResourceCategory | "All">(initialCategory);
   const [searchQuery, setSearchQuery] = useState("");
+
+  useEffect(() => {
+    setActiveCategory(initialCategory);
+  }, [initialCategory]);
   const [isUploadModalOpen, setIsUploadModalOpen] = useState(false);
   const [uploadTargetCategory, setUploadTargetCategory] = useState<ResourceCategory>("Scheme of Work");
 
@@ -707,6 +721,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                           {Array.from(
                             new Set([
                               ...SUBJECTS.map((s) => s.name),
+                              ...classes.flatMap((c) => c.subjects).filter(Boolean),
                               ...publishedResources.map((r) => r.subject).filter(Boolean),
                             ])
                           ).map((subjName) => (

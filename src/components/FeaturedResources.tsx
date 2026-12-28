@@ -51,7 +51,10 @@ export const FeaturedResources: React.FC<FeaturedResourcesProps> = ({
       return false;
     }
 
-    if (filters.subject !== "All Subjects" && res.subject !== filters.subject) {
+    if (
+      filters.subject !== "All Subjects" &&
+      res.subject.toLowerCase() !== filters.subject.toLowerCase()
+    ) {
       return false;
     }
 

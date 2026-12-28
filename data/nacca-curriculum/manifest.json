@@ -1,0 +1,4978 @@
+{
+  "generatedAt": "2026-12-28T11:52:13.362Z",
+  "curricula": [
+    {
+      "id": "social-studies",
+      "subject": "Social Studies",
+      "title": "Social Studies — Common Core Programme (CCP) JHS1 (B7)–JHS3 (B9)",
+      "shortTitle": "Social Studies (B7–B9)",
+      "filename": "social-studies_6ddd5288.pdf",
+      "publicPath": "/assets/aistudio/social-studies_6ddd5288.pdf",
+      "periodsPerWeek": "3 × 50 min/week",
+      "defaultDuration": "50 minutes",
+      "totalPages": 158,
+      "extractedChars": 223818,
+      "avgCharsPerPage": 1417,
+      "textPages": 155,
+      "levelPageCounts": {
+        "INTRO": 30,
+        "B7": 40,
+        "B8": 35,
+        "B9": 41,
+        "APP": 12
+      },
+      "lowTextWarning": false,
+      "indicatorCount": 54,
+      "sampleIndicators": [
+        "B7.1.1.1.1",
+        "B7.1.1.2.1",
+        "B7.1.2.1.1",
+        "B7.1.3.1.1",
+        "B7.1.3.2.1",
+        "B7.2.1.1.1",
+        "B7.2.3.1.1",
+        "B7.2.4.1.1",
+        "B7.3.1.1.1",
+        "B7.4.1.1.1",
+        "B7.5.1.1.1",
+        "B7.5.2.1.1"
+      ],
+      "strandsByLevel": {
+        "B7": [
+          {
+            "name": "Strand 1: ENVIRONMENT",
+            "subStrands": [
+              "Sub-strand 1: ENVIRONMENTAL ISSUES",
+              "Sub-strand 2: MAPPING SKILLS",
+              "Sub-strand 3: UNDERSTANDING OUR NATURAL WORLD"
+            ]
+          },
+          {
+            "name": "Strand 2: FAMILY LIFE",
+            "subStrands": [
+              "Sub-strand 1: ADOLESCENT REPRODUCTIVE HEALTH",
+              "Sub-strand 3: SOCIALISATION",
+              "Sub-strand 4: POPULATION"
+            ]
+          },
+          {
+            "name": "Strand 3: SENSE OF PURPOSE",
+            "subStrands": [
+              "Sub-strand 1: SELF-IDENTITY"
+            ]
+          },
+          {
+            "name": "Strand 4: LAW AND ORDER",
+            "subStrands": [
+              "Sub-strand 1: CITIZENSHIP AND HUMAN RIGHTS"
+            ]
+          },
+          {
+            "name": "Strand 5: SOCIO-ECONOMIC DEVELOPMENT",
+            "subStrands": [
+              "Sub-strand 1: HUMAN RESOURCE DEVELOPMENT",
+              "Sub-strand 2: FINANCIAL AND INVESTMENT ISSUES",
+              "Sub-strand 3: TOURISM"
+            ]
+          },
+          {
+            "name": "Strand 6: NATIONHOOD",
+            "subStrands": [
+              "Sub-strand 1: INDEPENDENT GHANA"
+            ]
+          }
+        ],
+        "B8": [
+          {
+            "name": "Strand 1: ENVIRONMENT",
+            "subStrands": [
+              "Sub-strand 1: ENVIRONMENTAL ISSUES",
+              "Sub-strand 2: MAPPING SKILLS",
+              "Sub-strand 3: UNDERSTANDING OUR NATURAL WORLD"
+            ]
+          },
+          {
+            "name": "Strand 2: FAMILY LIFE",
+            "subStrands": [
+              "Sub-strand 2: THE FAMILY",
+              "Sub-strand 4: POPULATION"
+            ]
+          },
+          {
+            "name": "Strand 3: SENSE OF PURPOSE",
+            "subStrands": [
+              "Sub-strand 2: THE INDIVIDUAL AND THE COMMUNITY"
+            ]
+          },
+          {
+            "name": "Strand 4: LAW AND ORDER",
+            "subStrands": [
+              "Sub-strand 1: CITIZENSHIP AND HUMAN RIGHTS",
+              "Sub-strand 2: CONFLICT PREVENTION AND MANAGEMENT"
+            ]
+          },
+          {
+            "name": "Strand 5: SOCIO-ECONOMIC DEVELOPMENT",
+            "subStrands": [
+              "Sub-strand 2: FINANCIAL AND INVESTMENT ISSUES",
+              "Sub-strand 3: TOURISM"
+            ]
+          },
+          {
+            "name": "Strand 6: NATIONHOOD",
+            "subStrands": [
+              "Sub-strand 2: THE REPUBLICS"
+            ]
+          }
+        ],
+        "B9": [
+          {
+            "name": "Strand 1: ENVIRONMENT",
+            "subStrands": [
+              "Sub-strand 1: ENVIRONMENTAL ISSUES",
+              "Sub-strand 4: OUR NATURAL AND HUMAN RESOURCES"
+            ]
+          },
+          {
+            "name": "Strand 2: FAMILY LIFE",
+            "subStrands": [
+              "Sub-strand 2: THE FAMILY",
+              "Sub-strand 4: POPULATION"
+            ]
+          },
+          {
+            "name": "Strand 3: SENSE OF PURPOSE",
+            "subStrands": [
+              "Sub-strand 3: CULTURE AND NATIONAL IDENTITY"
+            ]
+          },
+          {
+            "name": "Strand 4: LAW AND ORDER",
+            "subStrands": [
+              "Sub-strand 3: THE 1992 CONSTITUTION",
+              "Sub-strand 4: PEACE AND SECURITY IN OUR NATION",
+              "Sub-strand 5: PROMOTING DEMOCRACY AND POLITICAL STABILITY"
+            ]
+          },
+          {
+            "name": "Strand 5: SOCIO-ECONOMIC DEVELOPMENT",
+            "subStrands": [
+              "Sub-strand 2: FINANCIAL AND INVESTMENT ISSUES",
+              "Sub-strand 4: SCIENCE AND TECHNOLOGY"
+            ]
+          },
+          {
+            "name": "Strand 6: NATIONHOOD",
+            "subStrands": [
+              "Sub-strand 2: THE REPUBLICS"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "science",
+      "subject": "Science",
+      "title": "Science — Common Core Programme (CCP) JHS1 (B7)–JHS3 (B9)",
+      "shortTitle": "Science (B7–B9)",
+      "filename": "science_10e9fbec.pdf",
+      "publicPath": "/assets/aistudio/science_10e9fbec.pdf",
+      "periodsPerWeek": "4 × 50 min/week",
+      "defaultDuration": "50 minutes",
+      "totalPages": 170,
+      "extractedChars": 239844,
+      "avgCharsPerPage": 1411,
+      "textPages": 166,
+      "levelPageCounts": {
+        "INTRO": 32,
+        "B7": 55,
+        "B8": 35,
+        "B9": 38,
+        "APP": 10
+      },
+      "lowTextWarning": false,
+      "indicatorCount": 152,
+      "sampleIndicators": [
+        "B7.1.1.1.1",
+        "B7.1.1.1.2",
+        "B7.1.1.1.3",
+        "B7.1.1.2.1",
+        "B7.1.2.1.1",
+        "B7.1.2.1.2",
+        "B7.2.1.1.1",
+        "B7.2.1.1.2",
+        "B7.2.2.1.1",
+        "B7.2.2.1.2",
+        "B7.2.3.1.1",
+        "B7.2.3.1.2"
+      ],
+      "strandsByLevel": {
+        "B7": [
+          {
+            "name": "Strand 1: DIVERSITY OF MATTER",
+            "subStrands": [
+              "Sub-strand 1: MATERIALS",
+              "Sub-strand 2: LIVING CELLS"
+            ]
+          },
+          {
+            "name": "Strand 2: CYCLES",
+            "subStrands": [
+              "Sub-strand 1: EARTH SCIENCE",
+              "Sub-strand 2: LIFE CYCLE OF ORGANISMS",
+              "Sub-strand 3: CROP PRODUCTION",
+              "Sub-strand 4: ANIMAL PRODUCTION"
+            ]
+          },
+          {
+            "name": "Strand 3: SYSTEMS",
+            "subStrands": [
+              "Sub-strand 1: THE HUMAN BODY SYSTEM",
+              "Sub-strand 2: THE SOLAR SYSTEM",
+              "Sub-strand 3: ECOSYSTEM",
+              "Sub-strand 4: FARMING SYSTEMS"
+            ]
+          },
+          {
+            "name": "Strand 4: FORCES AND ENERGY",
+            "subStrands": [
+              "Sub-strand 1: ENERGY",
+              "Sub-strand 2: ELECTRICITY AND ELECTRONICS",
+              "Sub-strand 3: CONVERSION AND CONSERVATION OF ENERGY",
+              "Sub-strand 4: FORCE AND MOTION",
+              "Sub-strand 5: AGRICULTURAL TOOLS"
+            ]
+          },
+          {
+            "name": "Strand 5: HUMANS AND THE ENVIRONMENT",
+            "subStrands": [
+              "Sub-strand 1: WASTE MANAGEMENT",
+              "Sub-strand 2: HUMAN HEALTH",
+              "Sub-strand 3: SCIENCE AND INDUSTRY",
+              "Sub-strand 4: CLIMATE CHANGE AND GREEN ECONOMY",
+              "Sub-strand 5: UNDERSTANDING THE ENVIRONMENT"
+            ]
+          }
+        ],
+        "B8": [
+          {
+            "name": "Strand 1: DIVERSITY OF MATTER",
+            "subStrands": [
+              "Sub-strand 1: MATERIALS",
+              "Sub-strand 2: LIVING CELLS"
+            ]
+          },
+          {
+            "name": "Strand 2: CYCLES",
+            "subStrands": [
+              "Sub-strand 1: EARTH SCIENCE",
+              "Sub-strand 2: LIFE CYCLE OF ORGANISMS",
+              "Sub-strand 3: CROP PRODUCTION",
+              "Sub-strand 4: ANIMAL PRODUCTION"
+            ]
+          },
+          {
+            "name": "Strand 3: SYSTEMS",
+            "subStrands": [
+              "Sub-strand 1: THE HUMAN BODY SYSTEM",
+              "Sub-strand 2: THE SOLAR SYSTEM",
+              "Sub-strand 3: ECOSYSTEM",
+              "Sub-strand 4: FARMING SYSTEMS"
+            ]
+          },
+          {
+            "name": "Strand 4: FORCES AND ENERGY",
+            "subStrands": [
+              "Sub-strand 1: ENERGY",
+              "Sub-strand 2: ELECTRICITY AND ELECTRONICS",
+              "Sub-strand 3: CONVERSION AND CONSERVATION OF ENERGY",
+              "Sub-strand 4: FORCE AND MOTION",
+              "Sub-strand 5: AGRICULTURAL TOOLS"
+            ]
+          },
+          {
+            "name": "Strand 5: HUMANS AND THE ENVIRONMENT",
+            "subStrands": [
+              "Sub-strand 1: WASTE MANAGEMENT",
+              "Sub-strand 2: HUMAN HEALTH",
+              "Sub-strand 3: SCIENCE AND INDUSTRY",
+              "Sub-strand 4: CLIMATE CHANGE AND GREEN ECONOMY",
+              "Sub-strand 5: UNDERSTANDING THE ENVIRONMENT"
+            ]
+          }
+        ],
+        "B9": [
+          {
+            "name": "Strand 1: DIVERSITY OF MATTER",
+            "subStrands": [
+              "Sub-strand 1: MATERIALS",
+              "Sub-strand 2: LIVING CELLS"
+            ]
+          },
+          {
+            "name": "Strand 2: CYCLES",
+            "subStrands": [
+              "Sub-strand 1: EARTH SCIENCES",
+              "Sub-strand 2: LIFE CYCLE OF ORGANISMS",
+              "Sub-strand 3: CROP PRODUCTION",
+              "Sub-strand 4: ANIMAL PRODUCTION"
+            ]
+          },
+          {
+            "name": "Strand 3: SYSTEMS",
+            "subStrands": [
+              "Sub-strand 1: THE HUMAN BODY SYSTEM",
+              "Sub-strand 2: THE SOLAR SYSTEM",
+              "Sub-strand 3: ECOSYSTEM",
+              "Sub-strand 4: FARMING SYSTEMS"
+            ]
+          },
+          {
+            "name": "Strand 4: FORCES AND ENERGY",
+            "subStrands": [
+              "Sub-strand 1: ENERGY",
+              "Sub-strand 2: ELECTRICITY AND ELECTRONICS",
+              "Sub-strand 3: CONVERSION AND CONSERVATION OF ENERGY",
+              "Sub-strand 4: FORCE AND MOTION",
+              "Sub-strand 5: AGRICULTURAL TOOLS"
+            ]
+          },
+          {
+            "name": "Strand 5: HUMANS AND THE ENVIRONMENT",
+            "subStrands": [
+              "Sub-strand 1: WASTE MANAGEMENT",
+              "Sub-strand 2: HUMAN HEALTH",
+              "Sub-strand 3: SCIENCE AND INDUSTRY",
+              "Sub-strand 4: CLIMATE CHANGE AND GREEN ECONOMY",
+              "Sub-strand 5: UNDERSTANDING THE ENVIRONMENT"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "rme",
+      "subject": "Religious & Moral Education",
+      "title": "Religious and Moral Education — Common Core Programme (CCP) JHS1 (B7)–JHS3 (B9)",
+      "shortTitle": "RME (B7–B9)",
+      "filename": "religious-and-moral-education_8ac4e955.pdf",
+      "publicPath": "/assets/aistudio/religious-and-moral-education_8ac4e955.pdf",
+      "periodsPerWeek": "3 × 50 min/week",
+      "defaultDuration": "50 minutes",
+      "specialNote": "Cultural sensitivity: Never visually depict Allah or Prophet Muhammad (SAW); always use (SAW)/(PUBH) reverently when referring to Prophet Muhammad (SAW).",
+      "totalPages": 114,
+      "extractedChars": 185832,
+      "avgCharsPerPage": 1630,
+      "textPages": 111,
+      "levelPageCounts": {
+        "INTRO": 28,
+        "B7": 27,
+        "B8": 28,
+        "B9": 23,
+        "APP": 8
+      },
+      "lowTextWarning": false,
+      "indicatorCount": 69,
+      "sampleIndicators": [
+        "B7.1.1.1.1",
+        "B7.1.1.1.2",
+        "B7.1.1.1.3",
+        "B7.2.1.1.1",
+        "B7.2.1.1.2",
+        "B7.2.1.1.3",
+        "B7.2.1.1.4",
+        "B7.2.2.1.1",
+        "B7.2.2.1.2",
+        "B7.2.2.1.3",
+        "B7.2.3.4.5",
+        "B7.3.1.1.1"
+      ],
+      "strandsByLevel": {
+        "B7": [
+          {
+            "name": "Strand 1: GOD, HIS CREATION AND ATTRIBUTES",
+            "subStrands": [
+              "Sub-strand 1: GOD, HIS NATURE AND ATTRIBUTES"
+            ]
+          },
+          {
+            "name": "Strand 2: RELIGIOUS PRACTICES",
+            "subStrands": [
+              "Sub-strand 1: WORSHIP",
+              "Sub-strand 2: RELIGIOUS SONGS AND RECITATIONS"
+            ]
+          },
+          {
+            "name": "Strand 3: THE FAMILY AND THE COMMUNITY",
+            "subStrands": [
+              "Sub-strand 1: FAMILY SYSTEMS"
+            ]
+          },
+          {
+            "name": "Strand 4: RELIGIOUS LEADERS AND PERSONALITIES",
+            "subStrands": [
+              "Sub-strand 1: RELIGIOUS LEADERS"
+            ]
+          },
+          {
+            "name": "Strand 5: ETHICS AND MORAL LIFE",
+            "subStrands": [
+              "Sub-strand 1: MANNERS AND DECENCY",
+              "Sub-strand 2: SUBSTANCE ABUSE"
+            ]
+          },
+          {
+            "name": "Strand 6: RELIGION AND ECONOMIC LIFE",
+            "subStrands": [
+              "Sub-strand 1: WORK, ENTREPRENEURSHIP AND SOCIAL SECURITY"
+            ]
+          }
+        ],
+        "B8": [
+          {
+            "name": "Strand 1: GOD, HIS CREATION AND ATTRIBUTES",
+            "subStrands": [
+              "Sub-strand 1: THE CREATION STORIES OF THE THREE MAJOR RELIGIONS IN GHANA"
+            ]
+          },
+          {
+            "name": "Strand 2: RELIGIOUS PRACTICES",
+            "subStrands": [
+              "Sub-strand 1: RITES OF PASSAGE"
+            ]
+          },
+          {
+            "name": "Strand 3: THE FAMILY AND THE COMMUNITY",
+            "subStrands": [
+              "Sub-strand 1: AUTHORITY AND OBEDIENCE"
+            ]
+          },
+          {
+            "name": "Strand 4: RELIGIOUS LEADERS AND PERSONALITIES",
+            "subStrands": [
+              "Sub-strand 1: PROPHETS AND CALIPHS"
+            ]
+          },
+          {
+            "name": "Strand 5: ETHICS AND MORAL LIFE",
+            "subStrands": [
+              "Sub-strand 1: MORAL TEACHINGS IN THE THREE MAJOR RELIGIONS IN GHANA"
+            ]
+          },
+          {
+            "name": "Strand 6: RELIGION AND ECONOMIC LIFE",
+            "subStrands": [
+              "Sub-strand 1: MONEY",
+              "Sub-strand 2: BRIBERY AND CORRUPTION"
+            ]
+          }
+        ],
+        "B9": [
+          {
+            "name": "Strand 1: GOD, HIS CREATION AND ATTRIBUTES",
+            "subStrands": [
+              "Sub-strand 1: THE PURPOSE AND USEFULNESS OF GOD’S CREATION",
+              "Sub-strand 2: THE ENVIRONMENT"
+            ]
+          },
+          {
+            "name": "Strand 2: RELIGIOUS PRACTICES",
+            "subStrands": [
+              "Sub-strand 1: RELIGIOUS FESTIVALS"
+            ]
+          },
+          {
+            "name": "Strand 3: THE FAMILY AND THE COMMUNITY",
+            "subStrands": [
+              "Sub-strand 1: RELIGION AND SOCIAL COHESION"
+            ]
+          },
+          {
+            "name": "Strand 4: RELIGIOUS LEADERS AND PERSONALITIES",
+            "subStrands": [
+              "Sub-strand 1: WOMEN IN RELIGION AND LEADERSHIP POSITIONS"
+            ]
+          },
+          {
+            "name": "Strand 5: ETHICS AND MORAL LIFE",
+            "subStrands": [
+              "Sub-strand 1: REWARD, PUNISHMENT AND REPENTANCE"
+            ]
+          },
+          {
+            "name": "Strand 6: RELIGION AND ECONOMIC LIFE",
+            "subStrands": [
+              "Sub-strand 1: TIME AND LEISURE"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "peh",
+      "subject": "Physical Education & Health",
+      "title": "Physical Education and Health — Common Core Programme (CCP) JHS1 (B7)–JHS3 (B9)",
+      "shortTitle": "PEH (B7–B9)",
+      "filename": "physical-education-and-health_1bbdc4cd.pdf",
+      "publicPath": "/assets/aistudio/physical-education-and-health_1bbdc4cd.pdf",
+      "periodsPerWeek": "3 × 50 min/week (150 min)",
+      "defaultDuration": "50 minutes",
+      "totalPages": 93,
+      "extractedChars": 136918,
+      "avgCharsPerPage": 1472,
+      "textPages": 90,
+      "levelPageCounts": {
+        "INTRO": 29,
+        "B7": 22,
+        "B8": 17,
+        "B9": 12,
+        "APP": 13
+      },
+      "lowTextWarning": false,
+      "indicatorCount": 55,
+      "sampleIndicators": [
+        "B7.1.1.1.1",
+        "B7.1.2.1.1",
+        "B7.1.2.3.1",
+        "B7.1.3.1.1",
+        "B7.1.3.1.2",
+        "B7.2.1.1.1",
+        "B7.2.1.2.1",
+        "B7.2.1.3.1",
+        "B7.2.2.1.1",
+        "B7.2.2.2.1",
+        "B7.2.2.3.1",
+        "B7.2.2.4.1"
+      ],
+      "strandsByLevel": {
+        "B7": [
+          {
+            "name": "Strand 1: HEALTH EDUCATION",
+            "subStrands": [
+              "Sub-strand 1: NUTRITION AND PHYSICAL ACTIVITY",
+              "Sub-strand 2: DISEASE PREVENTION AND MANAGEMENT",
+              "Sub-strand 3: FIRST AID, INJURY PREVENTION AND MANAGEMENT"
+            ]
+          },
+          {
+            "name": "Strand 2: PHYSICAL ACTIVITY EDUCATION",
+            "subStrands": [
+              "Sub-strand 1: TRADITIONAL RHYTHMIC GYMNASTICS, GAMES AND DANCE",
+              "Sub-strand 2: PHYSICAL FITNESS",
+              "Sub-strand 3: ORGANISED SPORTS AND PHYSICAL ACTIVITY PARTICIPATION"
+            ]
+          }
+        ],
+        "B8": [
+          {
+            "name": "Strand 1: HEALTH EDUCATION",
+            "subStrands": [
+              "Sub-strand 1: NUTRITION AND PHYSICAL ACTIVITY",
+              "Sub-strand 2: DISEASE PREVENTION AND MANAGEMENT",
+              "Sub-strand 3: FIRST AID, INJURY PREVENTION AND MANAGEMENT"
+            ]
+          },
+          {
+            "name": "Strand 2: PHYSICAL ACTIVITY EDUCATION",
+            "subStrands": [
+              "Sub-strand 1: TRADITIONAL RHYTHMIC GYMNASTICS, GAMES AND DANCE",
+              "Sub-strand 2: PHYSICAL FITNESS",
+              "Sub-strand 3: ORGANISED SPORTS AND PHYSICAL ACTIVITY PARTICIPATION"
+            ]
+          }
+        ],
+        "B9": [
+          {
+            "name": "Strand 1: HEALTH EDUCATION",
+            "subStrands": [
+              "Sub-strand 1: NUTRITION AND PHYSICAL ACTIVITY",
+              "Sub-strand 2: DISEASE PREVENTION AND MANAGEMENT",
+              "Sub-strand 3: FIRST AID, INJURY PREVENTION AND MANAGEMENT"
+            ]
+          },
+          {
+            "name": "Strand 2: PHYSICAL ACTIVITY EDUCATION",
+            "subStrands": [
+              "Sub-strand 1: TRADITIONAL RHYTHMIC GYMNASTICS, GAMES AND DANCE",
+              "Sub-strand 2: PHYSICAL FITNESS",
+              "Sub-strand 3: ORGANISED SPORTS AND PHYSICAL ACTIVITY PARTICIPATION"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "mathematics",
+      "subject": "Mathematics",
+      "title": "Mathematics — Common Core Programme (CCP) JHS1 (B7)–JHS3 (B9)",
+      "shortTitle": "Mathematics (B7–B9)",
+      "filename": "mathematics-1_220a7c1d.pdf",
+      "publicPath": "/assets/aistudio/mathematics-1_220a7c1d.pdf",
+      "periodsPerWeek": "4 × 50 min/week",
+      "defaultDuration": "50 minutes",
+      "totalPages": 259,
+      "extractedChars": 279158,
+      "avgCharsPerPage": 1078,
+      "textPages": 256,
+      "levelPageCounts": {
+        "INTRO": 30,
+        "B7": 88,
+        "B8": 75,
+        "B9": 62,
+        "APP": 4
+      },
+      "lowTextWarning": false,
+      "indicatorCount": 168,
+      "sampleIndicators": [
+        "B7.1.1.1.1",
+        "B7.1.1.1.3",
+        "B7.1.1.1.4",
+        "B7.1.1.1.5",
+        "B7.1.2.1.1",
+        "B7.1.2.1.2",
+        "B7.1.2.1.3",
+        "B7.1.2.2.1",
+        "B7.1.2.2.2",
+        "B7.1.2.2.3",
+        "B7.1.2.3.1",
+        "B7.1.2.3.2"
+      ],
+      "strandsByLevel": {
+        "B7": [
+          {
+            "name": "Strand 1: NUMBER",
+            "subStrands": [
+              "Sub-strand 1: Number and Numeration Systems",
+              "Sub-strand 2: Number Operations",
+              "Sub-strand 3: Fractions, Decimals and Percentages",
+              "Sub-strand 4: Number: Ratios and Proportion"
+            ]
+          },
+          {
+            "name": "Strand 2: ALGEBRA",
+            "subStrands": [
+              "Sub-strand 1: Patterns and Relations",
+              "Sub-strand 2: Algebraic Expressions",
+              "Sub-strand 3: Variables and Equations"
+            ]
+          },
+          {
+            "name": "Strand 3: GEOMETRY AND MEASUREMENT",
+            "subStrands": [
+              "Sub-strand 1: Shape and Space",
+              "Sub-strand 2: Measurement",
+              "Sub-strand 3: Position and Transformation"
+            ]
+          },
+          {
+            "name": "Strand 4: HANDLING DATA",
+            "subStrands": [
+              "Sub-strand 1: Data",
+              "Sub-strand 2: Chance or Probability"
+            ]
+          }
+        ],
+        "B8": [
+          {
+            "name": "Strand 1: NUMBER",
+            "subStrands": [
+              "Sub-strand 1: Number and Numeration Systems",
+              "Sub-strand 2: Number Operations",
+              "Sub-strand 3: Fractions, Decimals and Percentages",
+              "Sub-strand 4: Number: Ratios and Proportion"
+            ]
+          },
+          {
+            "name": "Strand 2: ALGEBRA",
+            "subStrands": [
+              "Sub-strand 1: Patterns and Relations",
+              "Sub-strand 2: Algebraic Expressions",
+              "Sub-strand 3: Variables and Equations"
+            ]
+          },
+          {
+            "name": "Strand 3: GEOMETRY AND MEASUREMENT",
+            "subStrands": [
+              "Sub-strand 1: Shapes and Space",
+              "Sub-strand 2: Measurement",
+              "Sub-strand 3: Position and Transformation"
+            ]
+          },
+          {
+            "name": "Strand 4: HANDLING DATA",
+            "subStrands": [
+              "Sub-strand 1: Data",
+              "Sub-strand 2: Chance or Probability"
+            ]
+          }
+        ],
+        "B9": [
+          {
+            "name": "Strand 1: NUMBER",
+            "subStrands": [
+              "Sub-strand 1: Number and Numeration System",
+              "Sub-strand 2: Number Operations",
+              "Sub-strand 3: Fractions, Decimals and Percentages",
+              "Sub-strand 4: Number: Ratios and Proportion"
+            ]
+          },
+          {
+            "name": "Strand 2: ALGEBRA",
+            "subStrands": [
+              "Sub-strand 1: Patterns and Relations",
+              "Sub-strand 2: Algebraic Expressions",
+              "Sub-strand 3: Variables and Equations"
+            ]
+          },
+          {
+            "name": "Strand 3: GEOMETRY AND MEASUREMENT",
+            "subStrands": [
+              "Sub-strand 1: Shapes and Space",
+              "Sub-strand 2: Measurement",
+              "Sub-strand 3: Position and Transformation"
+            ]
+          },
+          {
+            "name": "Strand 4: HANDLING DATA",
+            "subStrands": [
+              "Sub-strand 1: Data",
+              "Sub-strand 2: Chance or Probability"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "english-language",
+      "subject": "English Language",
+      "title": "English Language — Common Core Programme (CCP) JHS1 (B7)–JHS3 (B9)",
+      "shortTitle": "English Language (B7–B9)",
+      "filename": "english-language_591295cc.pdf",
+      "publicPath": "/assets/aistudio/english-language_591295cc.pdf",
+      "periodsPerWeek": "4 × 50 min/week",
+      "defaultDuration": "50 minutes",
+      "totalPages": 139,
+      "extractedChars": 187964,
+      "avgCharsPerPage": 1352,
+      "textPages": 136,
+      "levelPageCounts": {
+        "INTRO": 36,
+        "B7": 36,
+        "B8": 32,
+        "B9": 32,
+        "APP": 3
+      },
+      "lowTextWarning": false,
+      "indicatorCount": 152,
+      "sampleIndicators": [
+        "B7.1.1.1.1",
+        "B7.1.1.1.2",
+        "B7.1.1.1.3",
+        "B7.1.1.1.4",
+        "B7.1.1.1.5",
+        "B7.1.2.1.1",
+        "B7.1.2.1.2",
+        "B7.1.3.1.1",
+        "B7.1.3.1.2",
+        "B7.1.3.1.3",
+        "B7.2.1.1.1",
+        "B7.2.1.1.2"
+      ],
+      "strandsByLevel": {
+        "B7": [
+          {
+            "name": "Strand 1: ORAL LANGUAGE (LISTENING AND SPEAKING)",
+            "subStrands": [
+              "Sub-strand 1: CONVERSATION/EVERYDAY DISCOURSE",
+              "Sub-strand 2: LISTENING COMPREHENSION",
+              "Sub-strand 3: ENGLISH SOUNDS"
+            ]
+          },
+          {
+            "name": "Strand 2: READING",
+            "subStrands": [
+              "Sub-strand 1: COMPREHENSION",
+              "Sub-strand 2: SUMMARISING"
+            ]
+          },
+          {
+            "name": "Strand 3: GRAMMAR USAGE",
+            "subStrands": [
+              "Sub-strand 1: GRAMMAR",
+              "Sub-strand 2: PUNCTUATION AND CAPITALISATION",
+              "Sub-strand 3: VOCABULARY"
+            ]
+          },
+          {
+            "name": "Strand 4: WRITING",
+            "subStrands": [
+              "Sub-strand 1: PRODUCTION AND",
+              "Sub-strand 2: TEXT TYPES AND PURPOSES",
+              "Sub-strand 3: BUILDING AND PRESENTING KNOWLEDGE"
+            ]
+          },
+          {
+            "name": "Strand 5: LITERATURE",
+            "subStrands": [
+              "Sub-strand 1: NARRATIVE, DRAMA AND POETRY"
+            ]
+          }
+        ],
+        "B8": [
+          {
+            "name": "Strand 1: ORAL LANGUAGE (LISTENING AND SPEAKING)",
+            "subStrands": [
+              "Sub-strand 1: CONVERSATION/EVERYDAY DISCOURSE",
+              "Sub-strand 2: LISTENING COMPREHENSION",
+              "Sub-strand 3: ENGLISH SOUNDS"
+            ]
+          },
+          {
+            "name": "Strand 2: READING",
+            "subStrands": [
+              "Sub-strand 1: COMPREHENSION"
+            ]
+          },
+          {
+            "name": "Strand 3: GRAMMAR AND GRAMMAR USAGE",
+            "subStrands": [
+              "Sub-strand 1: GRAMMAR",
+              "Sub-strand 2: PUNCTUATION AND CAPITALISATION",
+              "Sub-strand 3: VOCABULARY"
+            ]
+          },
+          {
+            "name": "Strand 4: WRITING",
+            "subStrands": [
+              "Sub-strand 1: PRODUCTION AND DISTRIBUTION OF WRITING",
+              "Sub-strand 2: TEXT TYPES AND PURPOSES",
+              "Sub-strand 3: BUILDING AND PRESENT KNOWLEDGE"
+            ]
+          },
+          {
+            "name": "Strand 5: LITERATURE",
+            "subStrands": [
+              "Sub-strand 1: NARRATIVE, DRAMA AND POETRY"
+            ]
+          }
+        ],
+        "B9": [
+          {
+            "name": "Strand 1: ORAL LANGUAGE (LISTENING AND SPEAKING)",
+            "subStrands": [
+              "Sub-strand 1: CONVERSATION/EVERYDAY DISCOURSE",
+              "Sub-strand 2: LISTENING COMPREHENSION",
+              "Sub-strand 3: ENGLISH SOUNDS"
+            ]
+          },
+          {
+            "name": "Strand 2: READING",
+            "subStrands": [
+              "Sub-strand 1: COMPREHENSION",
+              "Sub-strand 2: SUMMARISING"
+            ]
+          },
+          {
+            "name": "Strand 3: GRAMMAR USAGE",
+            "subStrands": [
+              "Sub-strand 1: GRAMMAR",
+              "Sub-strand 2: PUNCTUATION AND CAPITALISATION",
+              "Sub-strand 3: VOCABULARY"
+            ]
+          },
+          {
+            "name": "Strand 4: WRITING",
+            "subStrands": [
+              "Sub-strand 1: PRODUCTION AND DISTRIBUTION OF WRITING",
+              "Sub-strand 2: TEXT TYPES AND PURPOSES",
+              "Sub-strand 3: BUILDING AND PRESENTING KNOWLEDGE"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ghanaian-language",
+      "subject": "Ghanaian Language",
+      "title": "Ghanaian Language — Common Core Programme (CCP) JHS1 (B7)–JHS3 (B9)",
+      "shortTitle": "Ghanaian Language (B7–B9)",
+      "filename": "ghanaian-language_cb16d15f.pdf",
+      "publicPath": "/assets/aistudio/ghanaian-language_cb16d15f.pdf",
+      "periodsPerWeek": "3 × 50 min/week",
+      "defaultDuration": "50 minutes",
+      "totalPages": 107,
+      "extractedChars": 153276,
+      "avgCharsPerPage": 1432,
+      "textPages": 103,
+      "levelPageCounts": {
+        "INTRO": 30,
+        "B7": 32,
+        "B8": 20,
+        "B9": 17,
+        "APP": 8
+      },
+      "lowTextWarning": false,
+      "indicatorCount": 104,
+      "sampleIndicators": [
+        "B7.1.1.1.1",
+        "B7.1.1.1.2",
+        "B7.1.1.1.3",
+        "B7.1.1.1.4",
+        "B7.1.1.1.5",
+        "B7.1.2.1.1",
+        "B7.1.2.1.2",
+        "B7.1.2.1.3",
+        "B7.1.3.1.1",
+        "B7.1.3.1.2",
+        "B7.1.4.1.1",
+        "B7.1.4.1.2"
+      ],
+      "strandsByLevel": {
+        "B7": [
+          {
+            "name": "Strand 1: B7.1 CUSTOMS AND INSTITUTIONS",
+            "subStrands": [
+              "Sub-strand 1: B7.1.1 RITES OF PASSAGE - CHILDHOOD RITES",
+              "Sub-strand 2: B7.1.2 NAMING SYSTEMS: DAY NAMES, ORDER OF BIRTH NAMES",
+              "Sub-strand 3: B7.1.3 THE CLAN SYSTEM",
+              "Sub-strand 4: B7.1.4 CHIEFTAINCY — INSTALLMENT AND DESTOOLMENT"
+            ]
+          },
+          {
+            "name": "Strand 2: B7.2 LISTENING AND SPEAKING",
+            "subStrands": [
+              "Sub-strand 1: B7.2.1: CONVERSATION/EVERYDAY DISCOURSE",
+              "Sub-strand 2: B7.2.2 LISTENING COMPREHENSION",
+              "Sub-strand 3: B7.2.3 SPEECH SOUNDS — VOWELS, CONSONANTS AND SYLLABLES",
+              "Sub-strand 4: B7.2.4 TONE",
+              "Sub-strand 5: B7.2.5 VOCABULARY DEVELOPMENT (SIGHT AND CONTENT VOCABULARY)",
+              "Sub-strand 6: B7.2.6 PRESENTATION — EVERYDAY EXPERIENCE"
+            ]
+          },
+          {
+            "name": "Strand 3: B7.3 READING",
+            "subStrands": [
+              "Sub-strand 1: B7.3.1 READING",
+              "Sub-strand 2: B7.3.2 TRANSLATION"
+            ]
+          },
+          {
+            "name": "Strand 4: B7.4 LANGUAGE AND USAGE",
+            "subStrands": [
+              "Sub-strand 1: B7.4.1 SENTENCES — SIMPLE, COMPOUND AND COMPLEX",
+              "Sub-strand 2: B7.4.2 INTEGRATING GRAMMAR IN WRITTEN LANGUAGE (NOUNS, PRONOUNS AND ADJECTIVES)",
+              "Sub-strand 3: B7.4.3 INTEGRATING GRAMMAR IN WRITTEN LANGUAGE (VERBS, ADVERBS, CONJUNCTIONS",
+              "Sub-strand 4: B7.4.4 VOCABULARY, SPELLING AND PUNCTUATION"
+            ]
+          },
+          {
+            "name": "Strand 5: B7.5 COMPOSITION WRITING",
+            "subStrands": [
+              "Sub-strand 1: B7.5.1 STRUCTURE AND ORGANISE IDEAS IN COMPOSITION WRITING"
+            ]
+          },
+          {
+            "name": "Strand 6: B7.6 LITERATURE",
+            "subStrands": [
+              "Sub-strand 1: B7.6.1 FOLKTALES, SONGS, PROSE, DRAMA, POETRY"
+            ]
+          }
+        ],
+        "B8": [
+          {
+            "name": "Strand 1: B8.1 CUSTOMS AND INSTITUTIONS",
+            "subStrands": [
+              "Sub-strand 1: B8.1.1 RITES OF PASSAGE: PUBERTY RITES",
+              "Sub-strand 2: B8.1.2 NAMING SYSTEMS — FAMILY NAMES, KINSHIP TERMS, PROVERBIAL AND INSINUATION NAMES",
+              "Sub-strand 3: B8.1.3 THE CLAN SYSTEM",
+              "Sub-strand 4: B8.1.4 CHIEFTAINCY: DESTOOLMENT"
+            ]
+          },
+          {
+            "name": "Strand 2: B8.2 LISTENING AND SPEAKING",
+            "subStrands": [
+              "Sub-strand 1: B8.2.1— CONVERSATION/EVERYDAY DISCOURSE",
+              "Sub-strand 2: B8.2.2 LISTENING COMPREHENSION",
+              "Sub-strand 4: B8.2.4 TONE",
+              "Sub-strand 6: B8.2.6 PRESENTATION — EVERYDAY EXPERIENCE"
+            ]
+          },
+          {
+            "name": "Strand 3: B8.3 READING",
+            "subStrands": [
+              "Sub-strand 1: B8.3.1 READING",
+              "Sub-strand 2: B8.3.2 TRANSLATION"
+            ]
+          },
+          {
+            "name": "Strand 4: B8.4 LANGUAGE AND USAGE",
+            "subStrands": [
+              "Sub-strand 2: B8.4.2 INTEGRATING GRAMMAR IN WRITTEN LANGUAGE (USE OF NOUNS, PRONOUNS AND ADJECTIVES)",
+              "Sub-strand 3: B8.4.3 INTEGRATING GRAMMAR IN WRITTEN LANGUAGE (VERBS, ADVERBS AND CONJUNCTIONS)"
+            ]
+          },
+          {
+            "name": "Strand 5: B8.5 COMPOSITION WRITING",
+            "subStrands": []
+          },
+          {
+            "name": "Strand 6: B8.6 LITERATURE",
+            "subStrands": [
+              "Sub-strand 1: B8.6.1 PROVERBS, IDIOMS, PROSE, DRAMA, POETRY"
+            ]
+          }
+        ],
+        "B9": [
+          {
+            "name": "Strand 1: B9.1 CUSTOMS AND INSTITUTIONS",
+            "subStrands": [
+              "Sub-strand 1: B9.1.1 RITES OF PASSAGE: MARRIAGE",
+              "Sub-strand 2: B9.1.2 NAMING SYSTEMS — CIRCUMSTANTIAL, REINCARNATION, DEITY NAMES",
+              "Sub-strand 3: B9.1.3 THE CLAN SYSTEM",
+              "Sub-strand 4: B9.1.4 CHIEFTAINCY:TRADITIONAL GOVERNMENT"
+            ]
+          },
+          {
+            "name": "Strand 2: B9.2 LISTENING AND SPEAKING",
+            "subStrands": [
+              "Sub-strand 1: B9.2.1: CONVERSATION/EVERYDAY DISCOURSE",
+              "Sub-strand 2: B9.2.2: LISTENING COMPREHENSION",
+              "Sub-strand 4: B9.2.4 TONES",
+              "Sub-strand 4: B9.2.6 PRESENTATION: EVERYDAY EXPERIENCES"
+            ]
+          },
+          {
+            "name": "Strand 3: B9.3 READING",
+            "subStrands": [
+              "Sub-strand 1: B9.3.1 READING",
+              "Sub-strand 2: B9.3.2 TRANSLATION"
+            ]
+          },
+          {
+            "name": "Strand 4: B9.4 LANGUAGE AND USAGE",
+            "subStrands": [
+              "Sub-strand 2: B9.4.2 INTEGRATING GRAMMAR IN WRITTEN LANGUAGE (NOUNS, ADJECTIVES)",
+              "Sub-strand 3: B9.4.3 INTEGRATING GRAMMAR IN WRITTEN LANGUAGE (VERBS, ADVERBS)"
+            ]
+          },
+          {
+            "name": "Strand 5: B9.5 COMPOSITION WRITING",
+            "subStrands": [
+              "Sub-strand 1: B9.5.1 STRUCTURE AND ORGANISE IDEAS IN COMPOSITION WRITING"
+            ]
+          },
+          {
+            "name": "Strand 6: B9.6 LITERATURE",
+            "subStrands": [
+              "Sub-strand 1: B9.6.1 DRUM/HORN/XYLOPHONE LANGUAGE, PROSE, POETRY AND DRAMA"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "creative-arts-design",
+      "subject": "Creative Arts & Design",
+      "title": "Creative Arts and Design — Common Core Programme (CCP) JHS1 (B7)–JHS3 (B9)",
+      "shortTitle": "Creative Arts & Design (B7–B9)",
+      "filename": "creative-arts-and-design_72fef0cb.pdf",
+      "publicPath": "/assets/aistudio/creative-arts-and-design_72fef0cb.pdf",
+      "periodsPerWeek": "4 × 50 min/week",
+      "defaultDuration": "50 minutes",
+      "totalPages": 136,
+      "extractedChars": 198263,
+      "avgCharsPerPage": 1458,
+      "textPages": 133,
+      "levelPageCounts": {
+        "INTRO": 34,
+        "B7": 43,
+        "B8": 28,
+        "B9": 29,
+        "APP": 2
+      },
+      "lowTextWarning": false,
+      "indicatorCount": 101,
+      "sampleIndicators": [
+        "B7.1.1.1.1",
+        "B7.1.1.1.2",
+        "B7.1.1.1.3",
+        "B7.1.2.1.1",
+        "B7.1.2.1.2",
+        "B7.1.2.1.3",
+        "B7.1.3.1.1",
+        "B7.1.3.1.2",
+        "B7.1.3.1.3",
+        "B7.2.1.1.1",
+        "B7.2.1.1.2",
+        "B7.2.1.1.3"
+      ],
+      "strandsByLevel": {
+        "B7": [
+          {
+            "name": "Strand 1: DESIGN",
+            "subStrands": [
+              "Sub-strand 1: 1.: DESIGN IN NATURE AND MANMADE ENVIRONMENT"
+            ]
+          },
+          {
+            "name": "Strand 2: CREATIVE ARTS",
+            "subStrands": [
+              "Sub-strand 2: 1: MEDIA AND TECHNIQUES"
+            ]
+          }
+        ],
+        "B8": [
+          {
+            "name": "Strand 1: DESIGN",
+            "subStrands": [
+              "Sub-strand 1: 1.: DESIGN IN NATURE AND MANMADE ENVIRONMENT"
+            ]
+          },
+          {
+            "name": "Strand 2: CREATIVE ARTS",
+            "subStrands": []
+          }
+        ],
+        "B9": [
+          {
+            "name": "Strand 1: DESIGN",
+            "subStrands": [
+              "Sub-strand 1: 1.: DESIGN IN NATURE AND MANMADE ENVIRONMENT",
+              "Sub-strand 1: 2.: DRAWING, SHADING, COLOURING AND MODELLING FOR DESIGN"
+            ]
+          },
+          {
+            "name": "Strand 2: CREATIVE ARTS",
+            "subStrands": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "computing",
+      "subject": "Computing",
+      "title": "Computing — Common Core Programme (CCP) JHS1 (B7)–JHS3 (B9)",
+      "shortTitle": "Computing (B7–B9)",
+      "filename": "computing_4d157e4e.pdf",
+      "publicPath": "/assets/aistudio/computing_4d157e4e.pdf",
+      "periodsPerWeek": "3 × 50 min/week",
+      "defaultDuration": "50 minutes",
+      "totalPages": 95,
+      "extractedChars": 152635,
+      "avgCharsPerPage": 1607,
+      "textPages": 92,
+      "levelPageCounts": {
+        "INTRO": 29,
+        "B7": 22,
+        "B8": 17,
+        "B9": 18,
+        "APP": 9
+      },
+      "lowTextWarning": false,
+      "indicatorCount": 126,
+      "sampleIndicators": [
+        "B7.1.1.1.1",
+        "B7.1.1.1.2",
+        "B7.1.1.1.3",
+        "B7.1.1.1.4",
+        "B7.1.1.2.1",
+        "B7.1.1.2.2",
+        "B7.1.2.1.1",
+        "B7.1.2.1.2",
+        "B7.1.2.1.3",
+        "B7.1.2.1.4",
+        "B7.1.2.1.5",
+        "B7.1.2.1.6"
+      ],
+      "strandsByLevel": {
+        "B7": [
+          {
+            "name": "Strand 1: INTRODUCTION TO COMPUTING",
+            "subStrands": [
+              "Sub-strand 1: COMPONENTS OF COMPUTERS AND COMPUTER SYSTEMS",
+              "Sub-strand 2: TECHNOLOGY INTHE COMMUNITY",
+              "Sub-strand 3: HEALTH AND SAFETY INTHE USE OF ICT TOOLS"
+            ]
+          },
+          {
+            "name": "Strand 2: PRODUCTIVITY SOFTWARE",
+            "subStrands": [
+              "Sub-strand 1: INTRODUCTION TO WORD PROCESSING",
+              "Sub-strand 2: INTRODUCTION TO PRESENTATION SOFTWARE",
+              "Sub-strand 3: INTRODUCTION TO ELECTRONIC SPREADSHEET"
+            ]
+          },
+          {
+            "name": "Strand 3: COMMUNICATION NETWORKS",
+            "subStrands": [
+              "Sub-strand 1: COMPUTER NETWORKS",
+              "Sub-strand 2: INTERNET AND SOCIAL MEDIA",
+              "Sub-strand 3: INFORMATION SECURITY",
+              "Sub-strand 4: WEB TECHNOLOGIES"
+            ]
+          },
+          {
+            "name": "Strand 4: COMPUTATIONAL THINKING",
+            "subStrands": [
+              "Sub-strand 1: INTRODUCTION TO PROGRAMMING",
+              "Sub-strand 2: ALGORITHM",
+              "Sub-strand 3: ROBOTICS"
+            ]
+          }
+        ],
+        "B8": [
+          {
+            "name": "Strand 1: INTRODUCTION TO COMPUTING",
+            "subStrands": [
+              "Sub-strand 1: COMPONENTS OF COMPUTERS AND COMPUTER SYSTEMS",
+              "Sub-strand 2: TECHNOLOGY INTHE COMMUNITY",
+              "Sub-strand 3: HEALTH AND SAFETY INTHE USE OF ICT TOOLS"
+            ]
+          },
+          {
+            "name": "Strand 2: PRODUCTIVITY SOFTWARE",
+            "subStrands": [
+              "Sub-strand 1: INTRODUCTION TO WORD PROCESSING",
+              "Sub-strand 2: INTRODUCTION TO PRESENTATION",
+              "Sub-strand 3: INTRODUCTION TO DESKTOP PUBLISHING",
+              "Sub-strand 4: INTRODUCTION TO ELECTRONIC SPREADSHEET"
+            ]
+          },
+          {
+            "name": "Strand 3: COMMUNICATION NETWORKS",
+            "subStrands": [
+              "Sub-strand 1: COMPUTER NETWORKS",
+              "Sub-strand 2: INTERNET AND SOCIAL MEDIA",
+              "Sub-strand 3: INFORMATION SECURITY",
+              "Sub-strand 4: WEB TECHNOLOGIES"
+            ]
+          },
+          {
+            "name": "Strand 4: COMPUTATIONAL THINKING",
+            "subStrands": [
+              "Sub-strand 2: ALGORITHM",
+              "Sub-strand 3: ROBOTICS",
+              "Sub-strand 4: ARTIFICIAL INTELLIGENCE"
+            ]
+          }
+        ],
+        "B9": [
+          {
+            "name": "Strand 1: INTRODUCTION TO COMPUTING",
+            "subStrands": [
+              "Sub-strand 1: COMPONENTS OF COMPUTERS AND COMPUTER SYSTEMS",
+              "Sub-strand 2: TECHNOLOGY INTHE COMMUNITY (COMMUNICATION)",
+              "Sub-strand 3: HEALTH AND SAFETY INTHE USE OF ICT TOOLS"
+            ]
+          },
+          {
+            "name": "Strand 2: PRODUCTIVITY SOFTWARE",
+            "subStrands": [
+              "Sub-strand 1: INTRODUCTION TO WORD PROCESSING",
+              "Sub-strand 2: INTRODUCTION TO PRESENTATION",
+              "Sub-strand 3: INTRODUCTION TO DESKTOP PUBLISHING",
+              "Sub-strand 4: INTRODUCTION TO ELECTRONIC SPREADSHEET"
+            ]
+          },
+          {
+            "name": "Strand 3: COMMUNICATION NETWORKS",
+            "subStrands": [
+              "Sub-strand 1: COMPUTER NETWORKS",
+              "Sub-strand 3: INFORMATION SECURITY",
+              "Sub-strand 4: WEB TECHNOLOGIES"
+            ]
+          },
+          {
+            "name": "Strand 4: COMPUTATIONAL THINKING",
+            "subStrands": [
+              "Sub-strand 1: INTRODUCTION TO PROGRAMMING",
+              "Sub-strand 2: ALGORITHM",
+              "Sub-strand 3: ROBOTICS",
+              "Sub-strand 4: ARTIFICIAL INTELLIGENCE"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "career-technology",
+      "subject": "Career Technology",
+      "title": "Career Technology — Common Core Programme (CCP) JHS1 (B7)–JHS3 (B9)",
+      "shortTitle": "Career Technology (B7–B9)",
+      "filename": "career-technology-k-9-3rd-aug.08.2021_c9a2c685.pdf",
+      "publicPath": "/assets/aistudio/career-technology-k-9-3rd-aug.08.2021_c9a2c685.pdf",
+      "periodsPerWeek": "4 × 50 min/week",
+      "defaultDuration": "50 minutes",
+      "totalPages": 165,
+      "extractedChars": 237470,
+      "avgCharsPerPage": 1439,
+      "textPages": 162,
+      "levelPageCounts": {
+        "INTRO": 35,
+        "B7": 42,
+        "B8": 36,
+        "B9": 43,
+        "APP": 9
+      },
+      "lowTextWarning": false,
+      "indicatorCount": 133,
+      "sampleIndicators": [
+        "B7.1.1.1.1",
+        "B7.1.1.1.2",
+        "B7.1.1.1.3",
+        "B7.1.2.1.1",
+        "B7.1.2.1.2",
+        "B7.1.3.1.1",
+        "B7.1.3.1.2",
+        "B7.2.1.1.1",
+        "B7.2.1.1.2",
+        "B7.2.1.1.3",
+        "B7.2.2.1.1",
+        "B7.2.2.1.2"
+      ],
+      "strandsByLevel": {
+        "B7": [
+          {
+            "name": "Strand 1: PERSONAL HYGIENE AND FOOD HYGIENE",
+            "subStrands": [
+              "Sub-strand 1: PERSONAL HYGIENE AND FOOD HYGIENE",
+              "Sub-strand 2: PERSONAL, WORKSHOP AND FOOD LABORATORY SAFETY",
+              "Sub-strand 3: ENVIRONMENTAL HEALTH"
+            ]
+          },
+          {
+            "name": "Strand 2: MATERIALS FOR PRODUCTION",
+            "subStrands": [
+              "Sub-strand 1: COMPLIANT MATERIALS",
+              "Sub-strand 2: RESISTANT MATERIALS",
+              "Sub-strand 3: SMART AND MODERN MATERIALS",
+              "Sub-strand 4: FOOD COMMODITIES (ANIMAL AND PLANT SOURCES)"
+            ]
+          },
+          {
+            "name": "Strand 3: TOOLS, EQUIPMENT AND PROCESSES",
+            "subStrands": [
+              "Sub-strand 1: MEASURING AND MARKING OUT",
+              "Sub-strand 2: CUTTING/SHAPING",
+              "Sub-strand 3: JOINING AND ASSEMBLING",
+              "Sub-strand 4: KITCHEN ESSENTIALS",
+              "Sub-strand 5: FINISHES AND FINISHING"
+            ]
+          },
+          {
+            "name": "Strand 4: TECHNOLOGY",
+            "subStrands": [
+              "Sub-strand 1: SIMPLE STRUCTURES AND MECHANISMS, ELECTRIC AND ELECTRONIC SYSTEMS"
+            ]
+          },
+          {
+            "name": "Strand 5: DESIGNING AND MAKING OF ARTEFACTS/PRODUCTS",
+            "subStrands": [
+              "Sub-strand 1: COMMUNICATING DESIGNS",
+              "Sub-strand 2: DESIGNING",
+              "Sub-strand 3: PLANNING FOR MAKING ARTEFACTS/PRODUCTS",
+              "Sub-strand 4: MAKING ARTEFACTS FROM COMPLIANT, RESISTANT MATERIALS AND FOOD INGREDIENTS"
+            ]
+          },
+          {
+            "name": "Strand 6: ENTREPRENEURIAL SKILLS",
+            "subStrands": [
+              "Sub-strand 1: CAREER PATHWAYS AND CAREER OPPORTUNITIES",
+              "Sub-strand 2: ESTABLISHING AND MANAGING A SMALL BUSINESS ENTERPRISE"
+            ]
+          }
+        ],
+        "B8": [
+          {
+            "name": "Strand 1: HEALTH AND SAFETY",
+            "subStrands": [
+              "Sub-strand 1: PERSONAL HYGIENE AND FOOD HYGIENE",
+              "Sub-strand 2: PERSONAL, WORKSHOP AND FOOD LABORATORY SAFETY",
+              "Sub-strand 3: ENVIRONMENTAL HEALTH"
+            ]
+          },
+          {
+            "name": "Strand 2: MATERIALS FOR PRODUCTION",
+            "subStrands": [
+              "Sub-strand 1: COMPLIANT MATERIALS",
+              "Sub-strand 2: RESISTANT MATERIALS",
+              "Sub-strand 3: SMART AND MODERN MATERIALS",
+              "Sub-strand 4: FOOD COMMODITIES (ANIMAL AND PLANT SOURCES)"
+            ]
+          },
+          {
+            "name": "Strand 3: TOOLS, EQUIPMENT AND PROCESSES",
+            "subStrands": [
+              "Sub-strand 1: MEASURING AND MARKING OUT",
+              "Sub-strand 2: CUTTING/SHAPING",
+              "Sub-strand 3: JOINING AND ASSEMBLING",
+              "Sub-strand 4: KITCHEN ESSENTIALS",
+              "Sub-strand 5: FINISHES AND FINISHING"
+            ]
+          },
+          {
+            "name": "Strand 4: TECHNOLOGY",
+            "subStrands": [
+              "Sub-strand 1: SIMPLE STRUCTURES AND MECHANISMS, ELECTRIC AND ELECTRONIC SYSTEMS"
+            ]
+          },
+          {
+            "name": "Strand 5: DESIGNING AND MAKING OF ARTEFACTS/PRODUCTS",
+            "subStrands": [
+              "Sub-strand 1: COMMUNICATING DESIGN",
+              "Sub-strand 2: DESIGNING",
+              "Sub-strand 3: PLANNING FOR MAKING ARTEFACTS/PRODUCTS",
+              "Sub-strand 4: MAKING ARTEFACTS FROM COMPLIANT, RESISTANT MATERIALS AND FOOD INGREDIENTS"
+            ]
+          },
+          {
+            "name": "Strand 6: ENTREPRENEURIAL SKILLS",
+            "subStrands": [
+              "Sub-strand 1: CAREER PATHWAYS AND CAREER OPPORTUNITIES",
+              "Sub-strand 2: ESTABLISHING AND MANAGING A SMALL BUSINESS ENTERPRISE"
+            ]
+          }
+        ],
+        "B9": [
+          {
+            "name": "Strand 1: HEALTH AND SAFETY",
+            "subStrands": [
+              "Sub-strand 1: PERSONAL HYGIENE AND FOOD HYGIENE",
+              "Sub-strand 2: PERSONAL, WORKSHOP AND FOOD LABORATORY SAFETY",
+              "Sub-strand 3: ENVIRONMENTAL HEALTH"
+            ]
+          },
+          {
+            "name": "Strand 2: MATERIALS FOR PRODUCTION",
+            "subStrands": [
+              "Sub-strand 1: COMPLIANT MATERIALS",
+              "Sub-strand 2: RESISTANT MATERIALS",
+              "Sub-strand 3: SMART AND MODERN MATERIALS",
+              "Sub-strand 4: FOOD COMMODITIES (ANIMAL AND PLANT SOURCES)"
+            ]
+          },
+          {
+            "name": "Strand 3: TOOLS, EQUIPMENT AND PROCESSES",
+            "subStrands": [
+              "Sub-strand 1: MEASURING AND MARKING OUT",
+              "Sub-strand 2: CUTTING/SHAPING",
+              "Sub-strand 3: JOINING AND ASSEMBLING",
+              "Sub-strand 4: KITCHEN ESSENTIALS",
+              "Sub-strand 5: FINISHES AND FINISHING"
+            ]
+          },
+          {
+            "name": "Strand 4: TECHNOLOGY",
+            "subStrands": [
+              "Sub-strand 1: SIMPLE STRUCTURES AND MECHANISMS, ELECTRIC AND ELECTRONIC SYSTEMS"
+            ]
+          },
+          {
+            "name": "Strand 5: DESIGNING AND MAKING OF ARTEFACTS/PRODUCTS",
+            "subStrands": [
+              "Sub-strand 1: COMMUNICATING DESIGNS",
+              "Sub-strand 2: DESIGNING",
+              "Sub-strand 3: PLANNING FOR MAKING ARTEFACTS/PRODUCTS",
+              "Sub-strand 4: MAKING ARTEFACTS FROM COMPLIANT, RESISTANT MATERIALS AND FOOD INGREDIENTS"
+            ]
+          },
+          {
+            "name": "Strand 6: ENTREPRENEURIAL SKILLS",
+            "subStrands": [
+              "Sub-strand 1: CAREER PATHWAYS AND CAREER OPPORTUNITIES",
+              "Sub-strand 2: ESTABLISHING AND MANAGING A SMALL BUSINESS ENTERPRISE"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "kindergarten-kg",
+      "curriculumType": "kg",
+      "levels": [
+        "KG1",
+        "KG2"
+      ],
+      "subject": "Kindergarten Curriculum (KG1–KG2)",
+      "title": "Kindergarten Curriculum (KG1–KG2)",
+      "shortTitle": "Kindergarten (KG1–KG2)",
+      "filename": "new-kg-curriculum-september-2019-edition-_594312fb.PDF",
+      "publicPath": "/assets/aistudio/new-kg-curriculum-september-2019-edition-_594312fb.PDF",
+      "periodsPerWeek": "Thematic Integrated Centres (KG1–KG2)",
+      "defaultDuration": "30 minutes",
+      "specialNote": "Play-based developmental curriculum organised around integrated learning centres, circle time, songs, storytelling, and hands-on manipulatives (K1/K2 indicators).",
+      "totalPages": 231,
+      "extractedChars": 355092,
+      "avgCharsPerPage": 1537,
+      "textPages": 230,
+      "levelPageCounts": {
+        "INTRO": 39,
+        "KG1": 98,
+        "KG2": 92,
+        "APP": 2
+      },
+      "lowTextWarning": false,
+      "indicatorCount": 397,
+      "sampleIndicators": [
+        "K1.1.1.1",
+        "K1.1.1.1.1",
+        "K1.1.1.1.2",
+        "K1.1.1.1.3",
+        "K1.1.1.1.4",
+        "K1.3.1.5",
+        "K1.1.1.1.7",
+        "K1.1.2.1",
+        "K1.1.2.1.1",
+        "K1.1.2.1.2",
+        "K1.2.1.3",
+        "K1.1.2.1.4",
+        "K1.2.1.5",
+        "K1.2.1.6",
+        "K1.1.2.1.7",
+        "K1.1.3.1",
+        "K1.1.3.1.1",
+        "K1.1.3.1.2"
+      ],
+      "strandsByLevel": {
+        "KG1": [
+          {
+            "name": "Strand 1: ALL ABOUT ME",
+            "subStrands": [
+              "Sub-strand 1: I am a wonderful and Unique creation",
+              "Sub-strand 2: THE PARTS OF THE HUMAN BODY AND THEIR FUNCTIONS",
+              "Sub-strand 3: CARING FOR THE PARTS OF MY BODY",
+              "Sub-strand 5: MY ENVIRONMENT AND MY HEALTH",
+              "Sub-strand 6: Protecting ourselves from home and road accidents"
+            ]
+          },
+          {
+            "name": "Strand 2: MY FAMILY",
+            "subStrands": [
+              "Sub-strand 3: FAMILY CELEBRATIONS AND FESTIVALS",
+              "Sub-strand 4: MY SCHOOL RULES AND REGULATIONS"
+            ]
+          },
+          {
+            "name": "Strand 3: VALUES AND BELIEFS",
+            "subStrands": [
+              "Sub-strand 1: OUR FAMILY VALUES",
+              "Sub-strand 3: MY CULTURALVALUES",
+              "Sub-strand 3: OUR RELIGIOUS VALUES",
+              "Sub-strand 4: OUR BELIEFS"
+            ]
+          },
+          {
+            "name": "Strand 4: MY LOCAL COMMUNITY",
+            "subStrands": [
+              "Sub-strand 1: KNOWING THE SPECIAL PLACES IN MY LOCAL COMMUNITY",
+              "Sub-strand 2: KNOWING (WHO) THE IMPORTANT PEOPLE / OCCUPATION IN MY COMMUNITY",
+              "Sub-strand 3: KNOWING THE SPECIAL LEADERS IN MY COMMUNITY"
+            ]
+          },
+          {
+            "name": "Strand 5: MY NATION GHANA",
+            "subStrands": []
+          },
+          {
+            "name": "Strand 6: ALL AROUND US",
+            "subStrands": [
+              "Sub-strand 3: WATER",
+              "Sub-strand 4: AIR",
+              "Sub-strand 5: PLANTS-1",
+              "Sub-strand 7: GARDENING",
+              "Sub-strand 8: LIGHT – DAY AND NIGHT",
+              "Sub-strand 9: CHANGING WEATHER CONDITIONS",
+              "Sub-strand 7: MY GLOBAL COMMUNITY"
+            ]
+          }
+        ],
+        "KG2": [
+          {
+            "name": "Strand 1: ALL ABOUT ME",
+            "subStrands": [
+              "Sub-strand 3: PERSONAL HYGIENE AND CARING FOR THE PARTS OF THE BODY",
+              "Sub-strand 4: EATING GOOD FOOD AND TAKING MY VACCINATIONS TO KEEP MY BODY HEALTHY",
+              "Sub-strand 5: MY ENVIRONMENT AND MY HEALTH THAT HELP ME",
+              "Sub-strand 6: PROTECTING OURSELVES FROM ROAD ACCIDENTS AND HARMFUL STRANGERS"
+            ]
+          },
+          {
+            "name": "Strand 2: MY FAMILY",
+            "subStrands": [
+              "Sub-strand 2: TYPES AND MEMBERS OF MY FAMILY",
+              "Sub-strand 2: ORIGIN AND FAMILY HISTORY",
+              "Sub-strand 3: FAMILY CELEBRATIONS AND FESTIVALS",
+              "Sub-strand 4: MY SCHOOL FAMILY"
+            ]
+          },
+          {
+            "name": "Strand 3: VALUES AND BELIEFS",
+            "subStrands": [
+              "Sub-strand 1: MY PERSONAL VALUE S",
+              "Sub-strand 2: MY CULTURAL VALUES",
+              "Sub-strand 3: MY NATIONAL AND CIVIC VALUES",
+              "Sub-strand 4: OUR BELIEFS"
+            ]
+          },
+          {
+            "name": "Strand 4: MY LOCAL COMMUNITY",
+            "subStrands": [
+              "Sub-strand 1: KNOWING THE SPECIAL PLACES IN MY COMMUNITY",
+              "Sub-strand 2: KNOWING (WHO) THE IMPORTANT PEOPLE / OCCUPATION IN MY COMMUNITY",
+              "Sub-strand 3: KNOWING THE SPECIAL LEADERS IN OUR COMMUNITY AND COUNTRY"
+            ]
+          },
+          {
+            "name": "Strand 5: MY NATION GHANA",
+            "subStrands": [
+              "Sub-strand 1: HISTORY AND CELEBRATIONS OF GHANA"
+            ]
+          },
+          {
+            "name": "Strand 6: ALL AROUND US",
+            "subStrands": [
+              "Sub-strand 1: LIVING AND NON-LIVING THINGS",
+              "Sub-strand 6: LIVING AND NON-LIVING THINGS",
+              "Sub-strand 2: LIVING THINGS – DOMESTIC AND WILD ANIMALS",
+              "Sub-strand 3: WATER",
+              "Sub-strand 4: AIR",
+              "Sub-strand 5: PLANTS-1",
+              "Sub-strand 6: PLANTS-2",
+              "Sub-strand 7: TYPES OF SOIL AND GARDENING",
+              "Sub-strand 8: NATURAL AND MAN-MADE (ARTIFICIAL) SOURCES OF LIGHT",
+              "Sub-strand 9: CHANGING WEATHER CONDITIONS"
+            ]
+          },
+          {
+            "name": "Strand 7: MY GLOBAL COMMUNITY",
+            "subStrands": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "primary-resource-pack-p1-p6",
+      "curriculumType": "primary",
+      "levels": [
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6"
+      ],
+      "subjectOptions": [
+        "English Language",
+        "Mathematics",
+        "Science",
+        "Creative Arts",
+        "Our World Our People (OWOP)",
+        "History",
+        "Ghanaian Language",
+        "Religious and Moral Education (RME)",
+        "Physical Education",
+        "French",
+        "Computing"
+      ],
+      "subject": "Primary School Resource Pack (B1–B6)",
+      "title": "Primary School Teacher Resource Pack (B1–B6)",
+      "shortTitle": "Primary Pack (B1–B6, All Subjects)",
+      "filename": "teacher-resource-pack-p1-p6_b38ec6cf.PDF",
+      "publicPath": "/assets/aistudio/teacher-resource-pack-p1-p6_b38ec6cf.PDF",
+      "periodsPerWeek": "Daily Subject Lessons (B1–B6)",
+      "defaultDuration": "45 minutes",
+      "specialNote": "Comprehensive Primary (B1–B6) Teacher Resource Pack covering 11 subjects with sample schemes of learning, lesson plans, learner-centred pedagogies, and B1–B6 indicator references.",
+      "totalPages": 378,
+      "extractedChars": 498562,
+      "avgCharsPerPage": 1319,
+      "textPages": 375,
+      "levelPageCounts": {
+        "INTRO": 49,
+        "ALL": 185,
+        "B3": 23,
+        "B2": 18,
+        "B1": 29,
+        "B4": 33,
+        "B5": 20,
+        "B6": 21
+      },
+      "lowTextWarning": false,
+      "indicatorCount": 302,
+      "sampleIndicators": [
+        "B3.1.10.1",
+        "B2.2.7.2",
+        "B2.2.7.2.5",
+        "B3.1.1.1",
+        "B3.1.1.1.1",
+        "B3.2.2.1",
+        "B3.2.2.1.1",
+        "B3.4.2.1",
+        "B3.4.2.1.1",
+        "B3.5.1.1",
+        "B3.6.1.1.1",
+        "B3.6.1.1",
+        "B3.1.2.1",
+        "B3.1.2.1.1",
+        "B3.2.7.1.1",
+        "B3.2.7.1",
+        "B3.5.1.1.1",
+        "B3.2.2.1.2"
+      ],
+      "strandsByLevel": {
+        "B1": [
+          {
+            "name": "Computing — General Pedagogies & Sample Lessons",
+            "subStrands": []
+          },
+          {
+            "name": "Creative Arts — General Pedagogies & Sample Lessons",
+            "subStrands": []
+          },
+          {
+            "name": "English Language — General Pedagogies & Sample Lessons",
+            "subStrands": []
+          },
+          {
+            "name": "French — General Pedagogies & Sample Lessons",
+            "subStrands": []
+          },
+          {
+            "name": "Ghanaian Language — General Pedagogies & Sample Lessons",
+            "subStrands": []
+          },
+          {
+            "name": "History — General Pedagogies & Sample Lessons",
+            "subStrands": []
+          },
+          {
+            "name": "Mathematics — General Pedagogies & Sample Lessons",
+            "subStrands": []
+          },
+          {
+            "name": "Our World Our People (OWOP) — ALL AROUND US",
+            "subStrands": [
+              "Plants and Animals"
+            ]
+          },
+          {
+            "name": "Our World Our People (OWOP) — General Pedagogies & Sample Lessons",
+            "subStrands": []
+          },
+          {
+            "name": "Physical Education — General Pedagogies & Sample Lessons",
+            "subStrands": []
+          },
+          {
+            "name": "Religious and Moral Education (RME) — General Pedagogies & Sample Lessons",
+            "subStrands": []
+          },
+          {
+            "name": "Science — General Pedagogies & Sample Lessons",
+            "subStrands": []
+          }
+        ],
+        "B2": [
+          {
+            "name": "Computing — General Pedagogies & Sample Lessons",
+            "subStrands": []
+          },
+          {
+            "name": "Computing — INTRODUCTION",
+            "subStrands": []
+          },
+          {
+            "name": "Creative Arts — General Pedagogies & Sample Lessons",
+            "subStrands": []
+          },
+          {
+            "name": "English Language — General Pedagogies & Sample Lessons",
+            "subStrands": []
+          },
+          {
+            "name": "French — General Pedagogies & Sample Lessons",
+            "subStrands": []
+          },
+          {
+            "name": "Ghanaian Language — General Pedagogies & Sample Lessons",
+            "subStrands": []
+          },
+          {
+            "name": "History — General Pedagogies & Sample Lessons",
+            "subStrands": []
+          },
+          {
+            "name": "Mathematics — General Pedagogies & Sample Lessons",
+            "subStrands": []
+          },
+          {
+            "name": "Our World Our People (OWOP) — ALL AROUND US",
+            "subStrands": []
+          },
+          {
+            "name": "Our World Our People (OWOP) — General Pedagogies & Sample Lessons",
+            "subStrands": []
+          },
+          {
+            "name": "Physical Education — General Pedagogies & Sample Lessons",
+            "subStrands": []
+          },
+          {
+            "name": "Religious and Moral Education (RME) — General Pedagogies & Sample Lessons",
+            "subStrands": []
+          },
+          {
+            "name": "Science — General Pedagogies & Sample Lessons",
+            "subStrands": []
+          }
+        ],
+        "B3": [
+          {
+            "name": "Computing — General Pedagogies & Sample Lessons",
+            "subStrands": []
+          },
+          {
+            "name": "Computing — INTRODUCTION",
+            "subStrands": [
+              "TECHNOLOGY IN THE"
+            ]
+          },
+          {
+            "name": "Creative Arts — General Pedagogies & Sample Lessons",
+            "subStrands": []
+          },
+          {
+            "name": "English Language — General Pedagogies & Sample Lessons",
+            "subStrands": [
+              "Rhyme"
+            ]
+          },
+          {
+            "name": "French — General Pedagogies & Sample Lessons",
+            "subStrands": []
+          },
+          {
+            "name": "Ghanaian Language — General Pedagogies & Sample Lessons",
+            "subStrands": []
+          },
+          {
+            "name": "History — General Pedagogies & Sample Lessons",
+            "subStrands": []
+          },
+          {
+            "name": "Mathematics — General Pedagogies & Sample Lessons",
+            "subStrands": []
+          },
+          {
+            "name": "Our World Our People (OWOP) — ALL AROUND US",
+            "subStrands": []
+          },
+          {
+            "name": "Our World Our People (OWOP) — General Pedagogies & Sample Lessons",
+            "subStrands": []
+          },
+          {
+            "name": "Physical Education — General Pedagogies & Sample Lessons",
+            "subStrands": []
+          },
+          {
+            "name": "Religious and Moral Education (RME) — General Pedagogies & Sample Lessons",
+            "subStrands": []
+          },
+          {
+            "name": "Science — General Pedagogies & Sample Lessons",
+            "subStrands": []
+          }
+        ],
+        "B4": [
+          {
+            "name": "Computing — General Pedagogies & Sample Lessons",
+            "subStrands": []
+          },
+          {
+            "name": "Computing — INTRODUCTION",
+            "subStrands": []
+          },
+          {
+            "name": "Creative Arts — General Pedagogies & Sample Lessons",
+            "subStrands": []
+          },
+          {
+            "name": "English Language — General Pedagogies & Sample Lessons",
+            "subStrands": []
+          },
+          {
+            "name": "French — General Pedagogies & Sample Lessons",
+            "subStrands": []
+          },
+          {
+            "name": "Ghanaian Language — General Pedagogies & Sample Lessons",
+            "subStrands": []
+          },
+          {
+            "name": "History — General Pedagogies & Sample Lessons",
+            "subStrands": [
+              "ESTABLISHING BRITISH RULE IN"
+            ]
+          },
+          {
+            "name": "Mathematics — General Pedagogies & Sample Lessons",
+            "subStrands": []
+          },
+          {
+            "name": "Our World Our People (OWOP) — ALL ABOUT US",
+            "subStrands": [
+              "Myself"
+            ]
+          },
+          {
+            "name": "Our World Our People (OWOP) — ALL AROUND US",
+            "subStrands": []
+          },
+          {
+            "name": "Our World Our People (OWOP) — General Pedagogies & Sample Lessons",
+            "subStrands": []
+          },
+          {
+            "name": "Physical Education — General Pedagogies & Sample Lessons",
+            "subStrands": []
+          },
+          {
+            "name": "Religious and Moral Education (RME) — General Pedagogies & Sample Lessons",
+            "subStrands": []
+          },
+          {
+            "name": "Science — General Pedagogies & Sample Lessons",
+            "subStrands": []
+          }
+        ],
+        "B5": [
+          {
+            "name": "Computing — General Pedagogies & Sample Lessons",
+            "subStrands": []
+          },
+          {
+            "name": "Computing — PRESENTATION",
+            "subStrands": []
+          },
+          {
+            "name": "Creative Arts — General Pedagogies & Sample Lessons",
+            "subStrands": []
+          },
+          {
+            "name": "English Language — General Pedagogies & Sample Lessons",
+            "subStrands": []
+          },
+          {
+            "name": "French — General Pedagogies & Sample Lessons",
+            "subStrands": []
+          },
+          {
+            "name": "Ghanaian Language — General Pedagogies & Sample Lessons",
+            "subStrands": []
+          },
+          {
+            "name": "History — General Pedagogies & Sample Lessons",
+            "subStrands": []
+          },
+          {
+            "name": "Mathematics — General Pedagogies & Sample Lessons",
+            "subStrands": []
+          },
+          {
+            "name": "Our World Our People (OWOP) — ALL AROUND US",
+            "subStrands": [
+              "The Environment and the Weather"
+            ]
+          },
+          {
+            "name": "Our World Our People (OWOP) — General Pedagogies & Sample Lessons",
+            "subStrands": []
+          },
+          {
+            "name": "Physical Education — General Pedagogies & Sample Lessons",
+            "subStrands": []
+          },
+          {
+            "name": "Religious and Moral Education (RME) — General Pedagogies & Sample Lessons",
+            "subStrands": []
+          },
+          {
+            "name": "Science — General Pedagogies & Sample Lessons",
+            "subStrands": []
+          }
+        ],
+        "B6": [
+          {
+            "name": "Computing — General Pedagogies & Sample Lessons",
+            "subStrands": []
+          },
+          {
+            "name": "Computing — INTERNET AND SOCIAL",
+            "subStrands": []
+          },
+          {
+            "name": "Creative Arts — General Pedagogies & Sample Lessons",
+            "subStrands": []
+          },
+          {
+            "name": "English Language — General Pedagogies & Sample Lessons",
+            "subStrands": []
+          },
+          {
+            "name": "French — General Pedagogies & Sample Lessons",
+            "subStrands": []
+          },
+          {
+            "name": "Ghanaian Language — General Pedagogies & Sample Lessons",
+            "subStrands": []
+          },
+          {
+            "name": "History — General Pedagogies & Sample Lessons",
+            "subStrands": []
+          },
+          {
+            "name": "Mathematics — General Pedagogies & Sample Lessons",
+            "subStrands": []
+          },
+          {
+            "name": "Our World Our People (OWOP) — ALL AROUND US",
+            "subStrands": []
+          },
+          {
+            "name": "Our World Our People (OWOP) — General Pedagogies & Sample Lessons",
+            "subStrands": []
+          },
+          {
+            "name": "Physical Education — General Pedagogies & Sample Lessons",
+            "subStrands": []
+          },
+          {
+            "name": "Religious and Moral Education (RME) — General Pedagogies & Sample Lessons",
+            "subStrands": []
+          },
+          {
+            "name": "Science — General Pedagogies & Sample Lessons",
+            "subStrands": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "creative-arts-b1-b3",
+      "curriculumType": "primary",
+      "levels": [
+        "B1",
+        "B2",
+        "B3"
+      ],
+      "subject": "Creative Arts",
+      "title": "Creative Arts Curriculum for Primary Schools (B1–B3)",
+      "shortTitle": "Creative Arts (B1–B3)",
+      "filename": "CREATIVE-ARTS-B1-B3_60352f9f.pdf",
+      "publicPath": "/assets/aistudio/CREATIVE-ARTS-B1-B3_60352f9f.pdf",
+      "periodsPerWeek": "4 × 30 min/week",
+      "defaultDuration": "30 minutes",
+      "totalPages": 131,
+      "extractedChars": 223257,
+      "avgCharsPerPage": 1704,
+      "textPages": 131,
+      "levelPageCounts": {
+        "INTRO": 20,
+        "B1": 36,
+        "B2": 33,
+        "B3": 42
+      },
+      "lowTextWarning": false,
+      "indicatorCount": 166,
+      "sampleIndicators": [
+        "B1.1.1.1",
+        "B1.1.1.1.1",
+        "B1.1.1.1.2",
+        "B1.1.1.1.3",
+        "B2.1.1.1",
+        "B2.1.1.1.1",
+        "B2.1.1.1.2",
+        "B2.1.1.1.3",
+        "B3.1.1.1",
+        "B3.1.1.1.1",
+        "B3.1.1.1.2",
+        "B3.1.1.1.3"
+      ],
+      "strandsByLevel": {
+        "B1": [
+          {
+            "name": "Strand 1: Visual Arts",
+            "subStrands": [
+              "Sub-strand 1: Thinking and Exploring Ideas",
+              "Sub-strand 2: Planning, Making and Composing",
+              "Sub-strand 3: Displaying and Sharing",
+              "Sub-strand 4: Appreciation and Appraisal",
+              "Sub-strand 4: Appreciating and Appraising"
+            ]
+          },
+          {
+            "name": "Strand 2: PERFORMING ARTS",
+            "subStrands": [
+              "Sub-strand 1: Thinking and Explorin g Ideas",
+              "Sub-strand 2: Planning, Making and Composing",
+              "Sub-strand 3: Displaying and Sharing",
+              "Sub-strand 4: Appreciating and Appraising"
+            ]
+          }
+        ],
+        "B2": [
+          {
+            "name": "Strand 1: VISUAL ARTS",
+            "subStrands": [
+              "Sub-strand 1: Thinking and Exploring Ideas",
+              "Sub-strand 2: Planning, Making and Composing",
+              "Sub-strand 3: Displaying and Shar ing",
+              "Sub-strand 4: Appreciating and Appraising",
+              "Sub-strand 4: Appreciation and Apprais ing"
+            ]
+          },
+          {
+            "name": "Strand 2: PERFORMING ARTS",
+            "subStrands": [
+              "Sub-strand 1: Thinking and Exploring Ideas",
+              "Sub-strand 2: Planning, Making and Composing",
+              "Sub-strand 3: Displaying and Shar ing",
+              "Sub-strand 4: Appreciating and Appraising"
+            ]
+          }
+        ],
+        "B3": [
+          {
+            "name": "Strand 1: VISUAL ARTS",
+            "subStrands": [
+              "Sub-strand 1: Thinking and Exploring Ideas",
+              "Sub-strand 2: Planning, Making and Composing",
+              "Sub-strand 3: Displaying and Sharing"
+            ]
+          },
+          {
+            "name": "Strand 2: PERFORMING ARTS",
+            "subStrands": [
+              "Sub-strand 1: Thinking and Exploring Ideas",
+              "Sub-strand 2: Planning, Making and Composing",
+              "Sub-strand 3: Displaying and Sharing",
+              "Sub-strand 4: Appreciat ing and Apprais ing",
+              "Sub-strand 4: Appreciating and Appraising"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "creative-arts-b4-b6",
+      "curriculumType": "primary",
+      "levels": [
+        "B4",
+        "B5",
+        "B6"
+      ],
+      "subject": "Creative Arts",
+      "title": "Creative Arts Curriculum for Primary Schools (B4–B6)",
+      "shortTitle": "Creative Arts (B4–B6)",
+      "filename": "CREATIVE-ARTS-B4-B6-_848d2d6e.pdf",
+      "publicPath": "/assets/aistudio/CREATIVE-ARTS-B4-B6-_848d2d6e.pdf",
+      "periodsPerWeek": "4 × 30 min/week",
+      "defaultDuration": "30 minutes",
+      "totalPages": 142,
+      "extractedChars": 271283,
+      "avgCharsPerPage": 1910,
+      "textPages": 142,
+      "levelPageCounts": {
+        "INTRO": 26,
+        "B4": 35,
+        "B5": 34,
+        "B6": 35,
+        "APP": 12
+      },
+      "lowTextWarning": false,
+      "indicatorCount": 185,
+      "sampleIndicators": [
+        "B4.1.1.1",
+        "B4.1.1.1.1",
+        "B4.1.1.1.2",
+        "B4.1.1.1.3",
+        "B5.1.1.1",
+        "B5.1.1.1.1",
+        "B5.1.1.1.2",
+        "B5.1.1.1.3",
+        "B6.1.1.1",
+        "B6.1.1.1.1",
+        "B6.1.1.1.2",
+        "B6.1.1.1.3"
+      ],
+      "strandsByLevel": {
+        "B4": [
+          {
+            "name": "Strand 1: Performing Arts",
+            "subStrands": [
+              "Sub-strand 3: Displaying and Sharing"
+            ]
+          },
+          {
+            "name": "Strand 1: Visual Arts",
+            "subStrands": [
+              "Sub-strand 1: Thinking and Exploring Ideas",
+              "Sub-strand 2: Planning, Making a nd Composing",
+              "Sub-strand 3: Displaying and Sharing",
+              "Sub-strand 4: Appreciating and Appraising"
+            ]
+          },
+          {
+            "name": "Strand 2: Performing Arts",
+            "subStrands": [
+              "Sub-strand 1: Thinking and Exploring Ideas",
+              "Sub-strand 2: Planning, Making a nd Composing",
+              "Sub-strand 3: Displaying and Sharing",
+              "Sub-strand 4: Appreciating and Appraising"
+            ]
+          }
+        ],
+        "B5": [
+          {
+            "name": "Strand 1: Visual Arts",
+            "subStrands": [
+              "Sub-strand 1: Thinking and Exploring Ideas",
+              "Sub-strand 2: Planning, Making And Composing",
+              "Sub-strand 3: Displaying and Sharing",
+              "Sub-strand 4: Appreciating and Appraising"
+            ]
+          },
+          {
+            "name": "Strand 2: Performing Arts",
+            "subStrands": [
+              "Sub-strand 1: Thinking and Exploring Ideas",
+              "Sub-strand 2: Planning, Making and Composing",
+              "Sub-strand 3: Displaying and Sharing",
+              "Sub-strand 4: Appreciating and Appraising"
+            ]
+          }
+        ],
+        "B6": [
+          {
+            "name": "Strand 1: Visual Arts",
+            "subStrands": [
+              "Sub-strand 1: Thinking and Exploring Ideas",
+              "Sub-strand 2: Planning, Making and Composing",
+              "Sub-strand 3: Displaying and Sharing",
+              "Sub-strand 4: Appreciating and Appraising"
+            ]
+          },
+          {
+            "name": "Strand 2: Performing Arts",
+            "subStrands": [
+              "Sub-strand 1: Thinking and Exploring Ideas",
+              "Sub-strand 2: Planning, Making and Composing",
+              "Sub-strand 3: Displaying and Sharing",
+              "Sub-strand 4: Appreciating and Appraising"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "computing-b4-b6",
+      "curriculumType": "primary",
+      "levels": [
+        "B4",
+        "B5",
+        "B6"
+      ],
+      "subject": "Computing",
+      "title": "Computing Curriculum for Primary Schools (B4–B6)",
+      "shortTitle": "Computing (B4–B6)",
+      "filename": "COMPUTING-B4-B6_d622739d.pdf",
+      "publicPath": "/assets/aistudio/COMPUTING-B4-B6_d622739d.pdf",
+      "periodsPerWeek": "2 × 30 min/week",
+      "defaultDuration": "30 minutes",
+      "totalPages": 76,
+      "extractedChars": 101870,
+      "avgCharsPerPage": 1340,
+      "textPages": 76,
+      "levelPageCounts": {
+        "INTRO": 21,
+        "B4": 9,
+        "B5": 19,
+        "B6": 27
+      },
+      "lowTextWarning": false,
+      "indicatorCount": 250,
+      "sampleIndicators": [
+        "B4.1.1.1",
+        "B4.1.1.1.1",
+        "B4.1.1.1.2",
+        "B4.1.1.1.3",
+        "B5.1.1.1",
+        "B5.1.1.1.1",
+        "B5.1.1.1.2",
+        "B5.1.1.1.3",
+        "B6.1.1.1",
+        "B6.1.1.1.1",
+        "B6.1.1.1.2",
+        "B6.1.1.1.3"
+      ],
+      "strandsByLevel": {
+        "B4": [
+          {
+            "name": "Strand 1: WORD PROCESSING",
+            "subStrands": [
+              "Sub-strand 1: GENERATION OF COMPUTERS AND PARTS OF A COMPUTER AND OTHER GADGETS",
+              "Sub-strand 2: INTRODUCTION TO MS-WINDOWS INTERFACE",
+              "Sub-strand 2: CONTI’D",
+              "Sub-strand 3: DATA, SOURCES AND USAGE",
+              "Sub-strand 4: TECHNOLOGY IN THE COMMUNITY (COMMUNICATION)"
+            ]
+          },
+          {
+            "name": "Strand 2: PRESENTATION",
+            "subStrands": []
+          },
+          {
+            "name": "Strand 3: WORD PROCESSING",
+            "subStrands": [
+              "Sub-strand 1: INTRODUCTION TO WORD PROCESSING (TABS AND RIBBONS OF WORD PROCESSING)"
+            ]
+          }
+        ],
+        "B5": [
+          {
+            "name": "Strand 1: INTRODUCTION TO COMPUTING",
+            "subStrands": [
+              "Sub-strand 1: GENERATION OF COMPUTERS AND PARTS OF A COMPUTER AND OTHER GADGETS",
+              "Sub-strand 2: INTRODUCTION TO MS-WINDOWS INTERFACE (DESKTOP BACKGROUND AND LOCATIONS OF THE COMPUTER)",
+              "Sub-strand 3: DATA, SOURCES AND USAGE",
+              "Sub-strand 4: TECHNOLOGY IN THE COMMUNITY (COMMUNICATION)"
+            ]
+          },
+          {
+            "name": "Strand 2: PRESENTATION",
+            "subStrands": [
+              "Sub-strand 1: INTRODUCTION TO MS-POWERPOINT (TABS AND RIBBONS OF MS-POWERPOINT)"
+            ]
+          },
+          {
+            "name": "Strand 3: WORD PROCESSING",
+            "subStrands": [
+              "Sub-strand 1: INTRODUCTION TO WORD PROCESSING (TABS AND RIBBONS OF WORD PROCESSING)"
+            ]
+          },
+          {
+            "name": "Strand 5: PROGRAMMING AND DATABASES",
+            "subStrands": [
+              "Sub-strand 1: INTRO DUCTION TO DATABASES, ALGORITHM AND PROGRAMMING",
+              "Sub-strand 2: INTRODUCTION TO ELECTRONIC SPREADSHEET(TABS AND RIBBONS MANIPULATION)"
+            ]
+          },
+          {
+            "name": "Strand 6: INTERNET AND SOCIAL MEDIA",
+            "subStrands": [
+              "Sub-strand 1: NETWORK OVERVIEW",
+              "Sub-strand 2: WEB BROWSERS AND WEB PAGES",
+              "Sub-strand 4: FAVOURITE PLACES AND SEARCH ENGINE",
+              "Sub-strand 6: CUSTOMIZING YOUR BROWSER",
+              "Sub-strand 7: ELECTRONIC EMAIL",
+              "Sub-strand 9: DIGITAL LITERACY",
+              "Sub-strand 10: DIGITAL LITERACY"
+            ]
+          }
+        ],
+        "B6": [
+          {
+            "name": "Strand 1: INTRODUCTION TO COMPUTING",
+            "subStrands": [
+              "Sub-strand 1: GENE RATION OF COMPUTERS AND PARTS OF A COMPUTER AND OTHER GADGETS",
+              "Sub-strand 2: INTRODUCTION TO MS-WINDOWS INTERFACE",
+              "Sub-strand 3: DATA, SOURCES AND USAGE",
+              "Sub-strand 4: TECHNOLOGY IN THE COMMUNITY"
+            ]
+          },
+          {
+            "name": "Strand 2: PRESENTATION",
+            "subStrands": [
+              "Sub-strand 1: INTRODUCTION TO MS-POWERPOINT"
+            ]
+          },
+          {
+            "name": "Strand 3: WORD PROCESSING",
+            "subStrands": [
+              "Sub-strand 1: INTRODUCTION TO MS-POWERPOINT"
+            ]
+          },
+          {
+            "name": "Strand 5: PROGRAMMING AND DATABASES",
+            "subStrands": [
+              "Sub-strand 1: INTRODUCTION TO DATABASES, ALGORITHM AND PROGRAMMING. LANGUAGES",
+              "Sub-strand 2: INTRODUCTION TO ELECTRONIC SPREADSHEET"
+            ]
+          },
+          {
+            "name": "Strand 6: INTERNET AND SOCIAL MEDIA",
+            "subStrands": [
+              "Sub-strand 1: NETWORK OVERVIEW",
+              "Sub-strand 2: WEB BROWSERS AND WEB PAGES",
+              "Sub-strand 3: SURFING THE WORLD WIDE WEB",
+              "Sub-strand 4: FAVOURITE PLACES AND SEARCH ENGINE",
+              "Sub-strand 5: USING ONLINE FORMS",
+              "Sub-strand 6: CUSTOMIZING YOUR BROWSER",
+              "Sub-strand 7: ELECTRONIC EMAIL",
+              "Sub-strand 8: INTERNET OF THINGS (IOT)",
+              "Sub-strand 9: DIGITAL LITERACY",
+              "Sub-strand 10: INTERNET ETIQUETTE"
+            ]
+          },
+          {
+            "name": "Strand 7: HEALTH AND SAFETY IN USING ICT TOOLS",
+            "subStrands": [
+              "Sub-strand 1: HEALTH AND SAFETY IN USING ICT TOOLS"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "french-b4-b6",
+      "curriculumType": "primary",
+      "levels": [
+        "B4",
+        "B5",
+        "B6"
+      ],
+      "subject": "French",
+      "title": "French Curriculum for Primary Schools (B4–B6)",
+      "shortTitle": "French (B4–B6)",
+      "filename": "FRENCH-B4-B6_b4ebb7ea.pdf",
+      "publicPath": "/assets/aistudio/FRENCH-B4-B6_b4ebb7ea.pdf",
+      "periodsPerWeek": "2 × 30 min/week",
+      "defaultDuration": "30 minutes",
+      "specialNote": "Bilingual French/English curriculum: preserve accented French vocabulary, expressions, and communicative prompts accurately alongside English teacher instructions.",
+      "totalPages": 123,
+      "extractedChars": 130230,
+      "avgCharsPerPage": 1059,
+      "textPages": 123,
+      "levelPageCounts": {
+        "INTRO": 20,
+        "B4": 34,
+        "B5": 36,
+        "B6": 33
+      },
+      "lowTextWarning": false,
+      "indicatorCount": 276,
+      "sampleIndicators": [
+        "B4.1.1.1.1",
+        "B4.1.1.2.1",
+        "B4.1.1.3.1",
+        "B4.1.1.4.1",
+        "B5.1.1.1.1",
+        "B5.1.1.2.1",
+        "B5.1.1.3.1",
+        "B5.1.1.4.1",
+        "B6.1.1.1.1",
+        "B6.1.1.2.1",
+        "B6.1.1.3.1",
+        "B6.1.1.4.1"
+      ],
+      "strandsByLevel": {
+        "B4": [
+          {
+            "name": "Strand 1: L’IDENTITÉ",
+            "subStrands": [
+              "Sub-strand 3: Présenter quelqu’un",
+              "Sub-strand 4: Décrire quelqu’un"
+            ]
+          },
+          {
+            "name": "Strand 2: PARLER DE SON ENVIRONNEMENT",
+            "subStrands": [
+              "Sub-strand 1: Parler de sa maison",
+              "Sub-strand 2: Parler de son école"
+            ]
+          },
+          {
+            "name": "Strand 3: Exprimer ses goûts et ses préférences",
+            "subStrands": [
+              "Sub-strand 1: Dire ce que l’on aime",
+              "Sub-strand 2: Dire ce que l’on n’aime pas"
+            ]
+          },
+          {
+            "name": "Strand 4: Les activités",
+            "subStrands": [
+              "Sub-strand 1: Compter et faire des calculs simples",
+              "Sub-strand 2: Demander et donner l’heure",
+              "Sub-strand 3: Parler des jours de la semaine",
+              "Sub-strand 4: Situer les mois et les saisons dans le temps",
+              "Sub-strand 5: Entrer en contact par téléphone",
+              "Sub-strand 6: Inviter quelqu’un et accepter une invitation",
+              "Sub-strand 7: Identifier les professions et les métiers",
+              "Sub-strand 8: Demander et expliquer la position de personnes ou d’objets les uns par rapport",
+              "Sub-strand 9: Donner et réagir à un ordre"
+            ]
+          }
+        ],
+        "B5": [
+          {
+            "name": "Strand 1: Définir les aspects de l’identité",
+            "subStrands": [
+              "Sub-strand 1: Saluer et prendre congé",
+              "Sub-strand 2: Se présenter",
+              "Sub-strand 3: Présenter quelqu’un",
+              "Sub-strand 2: Présenter quelqu’un",
+              "Sub-strand 4: Décrirequelqu’un",
+              "Sub-strand 5: Décrire la famille et les liens familiaux"
+            ]
+          },
+          {
+            "name": "Strand 2: Parler de son environnement",
+            "subStrands": [
+              "Sub-strand 1: Parler de samaison",
+              "Sub-strand 2: Parler de son école"
+            ]
+          },
+          {
+            "name": "Strand 3: Exprimer ses goûts et ses préférences",
+            "subStrands": [
+              "Sub-strand 1: Dire ce que l’on aime",
+              "Sub-strand 2: Dire ce que l’onn’aime pas"
+            ]
+          },
+          {
+            "name": "Strand 4: Les activités",
+            "subStrands": [
+              "Sub-strand 1: Compter et faire des calculs simples",
+              "Sub-strand 2: Demander et donner l’heure",
+              "Sub-strand 3: Parler des jours de la semaine",
+              "Sub-strand 4: Situer les mois et les saisons dans le temps",
+              "Sub-strand 5: Entrer en contact par téléphone",
+              "Sub-strand 6: Inviter quelqu’un et accepter une invitation",
+              "Sub-strand 7: Identifier les professions et les métiers",
+              "Sub-strand 8: Demander et expliquer la position des personnes ou des objets les uns par rapport aux autres",
+              "Sub-strand 9: Donner et réagir à un ordre"
+            ]
+          }
+        ],
+        "B6": [
+          {
+            "name": "Strand 1: Définir les aspects de l’identité",
+            "subStrands": [
+              "Sub-strand 1: Saluer et prendre conge",
+              "Sub-strand 2: Se présenter",
+              "Sub-strand 3: présenter quelqu’un",
+              "Sub-strand 3: Décrirequelqu’un",
+              "Sub-strand 4: Décrire la famille et les liens familiaux"
+            ]
+          },
+          {
+            "name": "Strand 2: Parler de son environnement",
+            "subStrands": [
+              "Sub-strand 1: Parler de samaison"
+            ]
+          },
+          {
+            "name": "Strand 3: Exprimer ses goûts et ses préférences",
+            "subStrands": [
+              "Sub-strand 1: Dire ce que l’onaime"
+            ]
+          },
+          {
+            "name": "Strand 4: Les activités",
+            "subStrands": [
+              "Sub-strand 1: Compter et faire des calculs simples",
+              "Sub-strand 2: Demander et donner l’heure",
+              "Sub-strand 3: Parler des jours de la semaine",
+              "Sub-strand 4: Situer les mois et les saisons dans le temps",
+              "Sub-strand 5: Entreren contact par telephone",
+              "Sub-strand 6: Inviter quelqu’un et accepter une invitation",
+              "Sub-strand 7: Identifier les professions et les métiers",
+              "Sub-strand 8: Demander et expliquer la position des personnes ou des objets les uns par rapport aux autres",
+              "Sub-strand 9: Donner et réagir à un ordre"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ghanaian-language-b1-b3",
+      "curriculumType": "primary",
+      "levels": [
+        "B1",
+        "B2",
+        "B3"
+      ],
+      "subject": "Ghanaian Language",
+      "title": "Ghanaian Language Curriculum for Primary Schools (B1–B3)",
+      "shortTitle": "Ghanaian Language (B1–B3)",
+      "filename": "GHANAIAN-LANGUAGE-B1-B3_fa39716c.pdf",
+      "publicPath": "/assets/aistudio/GHANAIAN-LANGUAGE-B1-B3_fa39716c.pdf",
+      "periodsPerWeek": "6 × 30 min/week",
+      "defaultDuration": "30 minutes",
+      "totalPages": 139,
+      "extractedChars": 164976,
+      "avgCharsPerPage": 1187,
+      "textPages": 139,
+      "levelPageCounts": {
+        "INTRO": 51,
+        "B1": 29,
+        "B2": 29,
+        "B3": 29,
+        "APP": 1
+      },
+      "lowTextWarning": false,
+      "indicatorCount": 313,
+      "sampleIndicators": [
+        "B1.1.1.1",
+        "B1.1.1.1.1",
+        "B1.1.1.1.2",
+        "B1.1.1.1.3",
+        "B2.1.1.1",
+        "B2.1.1.1.1",
+        "B2.1.1.1.2",
+        "B2.1.1.1.3",
+        "B3.1.1.1",
+        "B3.1.1.1.1",
+        "B3.1.1.3",
+        "B3.1.10.1"
+      ],
+      "strandsByLevel": {
+        "B1": [
+          {
+            "name": "Strand 1: Oral Language (Listening and Speaking)",
+            "subStrands": [
+              "Sub-strand 1: Songs",
+              "Sub-strand 4: Listening and Story Telling",
+              "Sub-strand 6: Conversation",
+              "Sub-strand 7: Talking about Oneself, Family, People and Places",
+              "Sub-strand 8: Listening Comprehension",
+              "Sub-strand 9: Asking and Answering Questions",
+              "Sub-strand 10: Giving and Following Commands/Instructions",
+              "Sub-strand 11: Presentation"
+            ]
+          },
+          {
+            "name": "Strand 2: Reading",
+            "subStrands": [
+              "Sub-strand 1: Pre-Reading Activities",
+              "Sub-strand 2: Print Concept",
+              "Sub-strand 3: Phonological and Phonemic Awareness",
+              "Sub-strand 4: Phonics: Letter and Sound Knowledge",
+              "Sub-strand 5: Vocabulary (Sight and Content Vocabulary)",
+              "Sub-strand 6: Comprehension",
+              "Sub-strand 7: Silent Reading",
+              "Sub-strand 8: Fluency"
+            ]
+          },
+          {
+            "name": "Strand 3: WRITING",
+            "subStrands": [
+              "Sub-strand 1: Penmanship/Handwriting",
+              "Sub-strand 2: Writing Letters-Small and Capital",
+              "Sub-strand 3: Writing Simple Words/Names of People and Places (Proper Nouns) Labelling Items in the Environment/Classroom",
+              "Sub-strand 4: Copying/Writing Simple Sentences with Correct Spacing"
+            ]
+          },
+          {
+            "name": "Strand 5: Writing Conventions/Usage",
+            "subStrands": [
+              "Sub-strand 1: Integrating Grammar in Written Language (Capitalization)",
+              "Sub-strand 3: Integrating Grammar in Written Language (Use of Action Words)",
+              "Sub-strand 4: Integrating Grammar in Written Language (Use of Qualifying Words)",
+              "Sub-strand 5: Integrating Grammar in Written Language (Use of Postpositions )",
+              "Sub-strand 7: Integrating Grammar in Written Language (Spelling)"
+            ]
+          },
+          {
+            "name": "Strand 6: Extensive Reading",
+            "subStrands": [
+              "Sub-strand 1: Building the Love and Culture of Reading"
+            ]
+          }
+        ],
+        "B2": [
+          {
+            "name": "Strand 1: Oral Language (Listening and Speaking)",
+            "subStrands": [
+              "Sub-strand 1: Songs",
+              "Sub-strand 2: Rhymes",
+              "Sub-strand 4: Listening and Story Telling",
+              "Sub-strand 5: Dramatisation and Role Play",
+              "Sub-strand 7: Talking about Oneself, Family, People and Places",
+              "Sub-strand 8: Listening Comprehension",
+              "Sub-strand 9: Asking and Answering Questions",
+              "Sub-strand 10: Giving and Following Commands/Instructions",
+              "Sub-strand 11: Presentation"
+            ]
+          },
+          {
+            "name": "Strand 2: Reading",
+            "subStrands": [
+              "Sub-strand 3: Phonological and Phonemic Awareness",
+              "Sub-strand 4: Phonics (Blend and Connect Sounds)",
+              "Sub-strand 5: Vocabulary",
+              "Sub-strand 6: Comprehension",
+              "Sub-strand 7: Silent Reading"
+            ]
+          },
+          {
+            "name": "Strand 3: Writing",
+            "subStrands": [
+              "Sub-strand 1: Penmanship/Handwriting",
+              "Sub-strand 3: Writing Simple Words/Names of People and Places (Proper Nouns) Labelling Items in the",
+              "Sub-strand 4: Copying/Writing Simple Sentences with Correct Spacing"
+            ]
+          },
+          {
+            "name": "Strand 5: Writing Conventions/Usage",
+            "subStrands": [
+              "Sub-strand 1: Integrating Grammar in Written Language (Capitalization)",
+              "Sub-strand 5: Integrating Grammar in Written Language (Punctuation)",
+              "Sub-strand 3: Integrating Grammar in Written Language (Use of Action Words)",
+              "Sub-strand 4: Integrating Grammar in Written Language (Use of Qualifying Words)",
+              "Sub-strand 5: Integrating Grammar in Written Language (Use of Postpositions)",
+              "Sub-strand 6: Integrating Grammar in Written Language (Use of Simple and Compound Sentences)",
+              "Sub-strand 7: Integrating Grammar in Written Language (Spelling)"
+            ]
+          },
+          {
+            "name": "Strand 6: Extensive Reading/Children’s Literature/Library",
+            "subStrands": [
+              "Sub-strand 1: Building the Love and Culture of Reading"
+            ]
+          }
+        ],
+        "B3": [
+          {
+            "name": "Strand 1: Oral Language (Listening and Speaking)",
+            "subStrands": [
+              "Sub-strand 1: Songs",
+              "Sub-strand 3: Poems",
+              "Sub-strand 4: Listening and Story Telling",
+              "Sub-strand 5: Dramatisation and Role Play",
+              "Sub-strand 7: Talking about Oneself, Family, People and Places",
+              "Sub-strand 8: Listening Comprehension",
+              "Sub-strand 9: Asking and Answering Questions",
+              "Sub-strand 10: Giving and Following Commands/Instructions",
+              "Sub-strand 11: Presentation"
+            ]
+          },
+          {
+            "name": "Strand 2: Reading",
+            "subStrands": [
+              "Sub-strand 3: Phonological and Phonemic Awareness",
+              "Sub-strand 4: Phonics: Letter and Sound Knowledge",
+              "Sub-strand 5: Vocabulary (Sight and Content Vocabulary)",
+              "Sub-strand 7: Silent Reading",
+              "Sub-strand 8: Fluency",
+              "Sub-strand 3: Writing Simple Words/Names of People and Places (Proper Nouns) Labelling Items",
+              "Sub-strand 4: Copying/Writing Simple Sentences with Correct Spacing"
+            ]
+          },
+          {
+            "name": "Strand 5: Writing Conventions/Usage",
+            "subStrands": [
+              "Sub-strand 1: Integrating Grammar in Written Language (Capitalization)",
+              "Sub-strand 2: Integrating Grammar in Written Language (Punctuation)",
+              "Sub-strand 3: Integrating Grammar in Written Language (Use of Action Words)",
+              "Sub-strand 4: Integrating Grammar in Written Language (Use of Qualifying Words)",
+              "Sub-strand 5: Integrating Grammar in Written Language (Use of Postpositions)",
+              "Sub-strand 6: Integrating Grammar in Written Language (Use of Simple and Compound Sentences)",
+              "Sub-strand 7: Integrating Grammar in Written Language (Spelling)"
+            ]
+          },
+          {
+            "name": "Strand 6: Extensive Reading/Children’s Literature/ Library",
+            "subStrands": [
+              "Sub-strand 1: Building the Love and Culture of Reading",
+              "Sub-strand 3: Reading Short Texts/Poems/Narratives/Short Stories and Respond to Them"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ghanaian-language-b4-b6",
+      "curriculumType": "primary",
+      "levels": [
+        "B4",
+        "B5",
+        "B6"
+      ],
+      "subject": "Ghanaian Language",
+      "title": "Ghanaian Language Curriculum for Primary Schools (B4–B6)",
+      "shortTitle": "Ghanaian Language (B4–B6)",
+      "filename": "GHANAIAN-LANGUAGE-B4-B6_3dad5f47.pdf",
+      "publicPath": "/assets/aistudio/GHANAIAN-LANGUAGE-B4-B6_3dad5f47.pdf",
+      "periodsPerWeek": "6 × 30 min/week",
+      "defaultDuration": "30 minutes",
+      "totalPages": 119,
+      "extractedChars": 177906,
+      "avgCharsPerPage": 1495,
+      "textPages": 119,
+      "levelPageCounts": {
+        "INTRO": 23,
+        "B6": 33,
+        "B4": 29,
+        "B5": 33,
+        "APP": 1
+      },
+      "lowTextWarning": false,
+      "indicatorCount": 372,
+      "sampleIndicators": [
+        "B4.1.1.1",
+        "B4.1.1.1.1",
+        "B4.1.10.1",
+        "B4.1.10.1.1",
+        "B5.1.1.1",
+        "B5.1.1.1.1",
+        "B5.1.10.1",
+        "B5.1.10.1.1",
+        "B6.1.1.1",
+        "B6.1.1.1.1",
+        "B6.1.1.1.2",
+        "B6.1.10.1"
+      ],
+      "strandsByLevel": {
+        "B4": [
+          {
+            "name": "Strand 1: Oral Language (Listening and Speaking)",
+            "subStrands": [
+              "Sub-strand 1: SONGS",
+              "Sub-strand 4: Listening and Story Telling",
+              "Sub-strand 5: Dramatisation and Role Play",
+              "Sub-strand 7: Talking about Oneself, Family, People and Places",
+              "Sub-strand 10: Giving and Following Commands/Instructions",
+              "Sub-strand 11: Presentation"
+            ]
+          },
+          {
+            "name": "Strand 2: Reading",
+            "subStrands": [
+              "Sub-strand 4: Phonics: Letter Sound Knowledge",
+              "Sub-strand 5: Vocabulary (Sight and content vocabulary)",
+              "Sub-strand 6: Comprehension",
+              "Sub-strand 7: Silent Reading",
+              "Sub-strand 9: Summarising"
+            ]
+          },
+          {
+            "name": "Strand 3: Writing",
+            "subStrands": [
+              "Sub-strand 1: Penmanship/Handwriting"
+            ]
+          },
+          {
+            "name": "Strand 4: Composition Writing",
+            "subStrands": [
+              "Sub-strand 1: Narrative Writing",
+              "Sub-strand 2: Creative/ Free Writing",
+              "Sub-strand 3: Descriptive Writing",
+              "Sub-strand 4: Persuasive Writing",
+              "Sub-strand 5: Argumentative Writing",
+              "Sub-strand 7: Literary Writing",
+              "Sub-strand 8: Letter Writing",
+              "Sub-strand 2: Integrating Grammar in Written Language (Punctuation)",
+              "Sub-strand 3: Integrating Grammar in Written Language (Use of action words)",
+              "Sub-strand 4: Integrating Grammar in Written Language (Use of qualifying words)",
+              "Sub-strand 5: Integrating Grammar in Written Language (Use of postpositions)",
+              "Sub-strand 6: Integrating Grammar in Written Language (Use of simple and compound sentences)",
+              "Sub-strand 7: Integrating Grammar in Written Language (spelling)",
+              "Sub-strand 8: Integrating Grammar in Written Language(Conjunctions)",
+              "Sub-strand 2: Read Aloud with Children"
+            ]
+          }
+        ],
+        "B5": [
+          {
+            "name": "Strand 1: Oral Language (Listening and Speaking)",
+            "subStrands": [
+              "Sub-strand 1: SONGS",
+              "Sub-strand 3: Poems",
+              "Sub-strand 5: Dramatisation and Role Play",
+              "Sub-strand 6: Conversation",
+              "Sub-strand 7: Talking about Oneself, Family, People and Places",
+              "Sub-strand 9: Asking and Answering Questions",
+              "Sub-strand 10: Giving and Following Commands/Instructions"
+            ]
+          },
+          {
+            "name": "Strand 2: Reading",
+            "subStrands": [
+              "Sub-strand 4: Phonics: Letter and sound knowledge",
+              "Sub-strand 5: Vocabulary (Sight and content vocabulary)",
+              "Sub-strand 7: Silent Reading",
+              "Sub-strand 9: Summarising"
+            ]
+          },
+          {
+            "name": "Strand 3: Writing",
+            "subStrands": [
+              "Sub-strand 1: Penmanship/Handwriting"
+            ]
+          },
+          {
+            "name": "Strand 4: Composition Writing",
+            "subStrands": [
+              "Sub-strand 1: Narrative Writing",
+              "Sub-strand 2: Creative/ Free Writing",
+              "Sub-strand 3: Descriptive Writing",
+              "Sub-strand 5: Argumentative Writing",
+              "Sub-strand 6: Informative/ Academic Writing",
+              "Sub-strand 7: Literary Writing",
+              "Sub-strand 8: Letter Writing"
+            ]
+          },
+          {
+            "name": "Strand 5: Writing Conventions/ Usage",
+            "subStrands": [
+              "Sub-strand 1: Integrating Grammar in Written Language (capitalization)",
+              "Sub-strand 2: Integrating Grammar in Written Language (Punctuation)",
+              "Sub-strand 3: Integrating Grammar in Written Language (Use of action words)",
+              "Sub-strand 4: Integrating Grammar in Written Language (Use of qualifying words)",
+              "Sub-strand 5: Integrating Grammar in Written Language (Use of postpositions)",
+              "Sub-strand 6: Integrating Grammar in Written Language (Use of simple and compound sentences)",
+              "Sub-strand 7: Integrating Grammar in Written Language (Spelling)",
+              "Sub-strand 8: Integrating Grammar in Written Language(Conjunctions)"
+            ]
+          },
+          {
+            "name": "Strand 6: Extensive Reading/Children Literature/Library",
+            "subStrands": [
+              "Sub-strand 1: Building the Love and Culture of Reading in Learners",
+              "Sub-strand 3: Reading Texts, Poems, Narrative, and Short Stories and Respond to them"
+            ]
+          }
+        ],
+        "B6": [
+          {
+            "name": "Strand 1: Oral Language (Listening and Speaking)",
+            "subStrands": [
+              "Sub-strand 1: SONGS",
+              "Sub-strand 3: Poems",
+              "Sub-strand 5: Dramatisation and Role Play",
+              "Sub-strand 6: Conversation",
+              "Sub-strand 7: Talking about Oneself, Family, People and Places",
+              "Sub-strand 10: Giving and Following Commands/Instructions",
+              "Sub-strand 11: Presentation"
+            ]
+          },
+          {
+            "name": "Strand 2: Reading",
+            "subStrands": [
+              "Sub-strand 4: Phonics: Letter and sound knowledge",
+              "Sub-strand 5: Vocabulary (Sight and content vocabulary)",
+              "Sub-strand 7: Silent Reading",
+              "Sub-strand 9: Summarising"
+            ]
+          },
+          {
+            "name": "Strand 3: Writing",
+            "subStrands": [
+              "Sub-strand 1: Penmanship/Handwriting"
+            ]
+          },
+          {
+            "name": "Strand 4: Composition Writing",
+            "subStrands": [
+              "Sub-strand 1: Narrative Writing",
+              "Sub-strand 2: Creative/ Free Writing",
+              "Sub-strand 3: Descriptive Writing",
+              "Sub-strand 5: Argumentative Writing",
+              "Sub-strand 6: Informative/ Academic Writing",
+              "Sub-strand 7: Literary Writing"
+            ]
+          },
+          {
+            "name": "Strand 5: Writing Conventions/ Usage",
+            "subStrands": [
+              "Sub-strand 1: Integrating Grammar in Written Language (Capitalisation)",
+              "Sub-strand 2: Integrating Grammar in Written Language (Punctuation)",
+              "Sub-strand 3: Integrating Grammar in Written Language (Use of action words)",
+              "Sub-strand 4: Integrating Grammar in Written Language (Use of qualifying words)",
+              "Sub-strand 5: Integrating Grammar in Written Language (Use of postpositions)",
+              "Sub-strand 7: Integrating Grammar in Written Language (spelling)",
+              "Sub-strand 8: Integrating Grammar in Written Language(Conjunctions)"
+            ]
+          },
+          {
+            "name": "Strand 6: Extensive Reading/Children Literature/Library",
+            "subStrands": [
+              "Sub-strand 1: Building the Love and Culture of Reading in Learners",
+              "Sub-strand 3: Reading Texts, Poems Narratives and Short Stories and Responding to them"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "mathematics-b1-b3",
+      "curriculumType": "primary",
+      "levels": [
+        "B1",
+        "B2",
+        "B3"
+      ],
+      "subject": "Mathematics",
+      "title": "Mathematics Curriculum for Primary Schools (B1–B3)",
+      "shortTitle": "Mathematics (B1–B3)",
+      "filename": "MATHS-LOWER-PRIMARY-B1-B3_9d178a3a.pdf",
+      "publicPath": "/assets/aistudio/MATHS-LOWER-PRIMARY-B1-B3_9d178a3a.pdf",
+      "periodsPerWeek": "10 × 30 min/week",
+      "defaultDuration": "30 minutes",
+      "totalPages": 95,
+      "extractedChars": 122915,
+      "avgCharsPerPage": 1294,
+      "textPages": 95,
+      "levelPageCounts": {
+        "INTRO": 17,
+        "B1": 22,
+        "B2": 22,
+        "B3": 34
+      },
+      "lowTextWarning": false,
+      "indicatorCount": 138,
+      "sampleIndicators": [
+        "B1.1.1.1",
+        "B1.1.1.1.1",
+        "B1.1.1.1.2",
+        "B1.1.1.1.3",
+        "B2.1.1.1",
+        "B2.1.1.1.1",
+        "B2.1.1.1.2",
+        "B2.1.1.1.3",
+        "B3.1.1.1",
+        "B3.1.1.1.1",
+        "B3.1.1.1.2",
+        "B3.1.1.1.3"
+      ],
+      "strandsByLevel": {
+        "B1": [
+          {
+            "name": "Strand 1: NUMBER",
+            "subStrands": [
+              "Sub-strand 1: Number: Counting, Representation, Cardinality & Ordinality",
+              "Sub-strand 2: Number Operations (Addition, Subtraction, Multiplication and Division)",
+              "Sub-strand 3: Fractions",
+              "Sub-strand 4: Money"
+            ]
+          },
+          {
+            "name": "Strand 2: Algebra",
+            "subStrands": [
+              "Sub-strand 1: Patterns and Relationship"
+            ]
+          },
+          {
+            "name": "Strand 3: GEOMETRY AND MEASUREMENT",
+            "subStrands": [
+              "Sub-strand 1: 2D and 3D Shapes",
+              "Sub-strand 2: Position /Transformation"
+            ]
+          },
+          {
+            "name": "Strand 4: Data",
+            "subStrands": [
+              "Sub-strand 1: Data Collection, Organisation, Interpretation, Presentation and Analysis"
+            ]
+          }
+        ],
+        "B2": [
+          {
+            "name": "Strand 1: NUMBER",
+            "subStrands": [
+              "Sub-strand 1: Counting, Representation, Cardinality & Ordinality",
+              "Sub-strand 3: Fractions",
+              "Sub-strand 4: Money"
+            ]
+          },
+          {
+            "name": "Strand 2: ALGEBRA",
+            "subStrands": [
+              "Sub-strand 1: Patterns and Relationships"
+            ]
+          },
+          {
+            "name": "Strand 3: GEOMETRY AND MEASUREMENT",
+            "subStrands": [
+              "Sub-strand 1: 2D and 3D Shapes",
+              "Sub-strand 2: Position/Transformation",
+              "Sub-strand 3: Measurement- Length, Capacity, Mass and Time"
+            ]
+          },
+          {
+            "name": "Strand 4: DATA",
+            "subStrands": [
+              "Sub-strand 1: Data Collection, Organi s ation, Presentation, Interpretation and Analysis"
+            ]
+          }
+        ],
+        "B3": [
+          {
+            "name": "Strand 1: NUMBER",
+            "subStrands": [
+              "Sub-strand 1: Counting, Representation, Cardinality & Ordinality",
+              "Sub-strand 2: Number Operations (Addition, Subtraction, Multiplication and Division)",
+              "Sub-strand 3: Fractions",
+              "Sub-strand 4: Money"
+            ]
+          },
+          {
+            "name": "Strand 2: ALGEBRA",
+            "subStrands": [
+              "Sub-strand 1: Patterns and Relationship"
+            ]
+          },
+          {
+            "name": "Strand 3: Geometry and Measurement",
+            "subStrands": [
+              "Sub-strand 1: 2D & 3D Shapes",
+              "Sub-strand 2: Position/ Transformation",
+              "Sub-strand 3: Measurement – Length, Mass, Time"
+            ]
+          },
+          {
+            "name": "Strand 4: Data",
+            "subStrands": [
+              "Sub-strand 1: Data Collection, Organisation, Presentation, Interpretation and Analysis"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "mathematics-b4-b6",
+      "curriculumType": "primary",
+      "levels": [
+        "B4",
+        "B5",
+        "B6"
+      ],
+      "subject": "Mathematics",
+      "title": "Mathematics Curriculum for Primary Schools (B4–B6)",
+      "shortTitle": "Mathematics (B4–B6)",
+      "filename": "MATHS-UPPER-PRIMARY-B4-B6_4b443930.pdf",
+      "publicPath": "/assets/aistudio/MATHS-UPPER-PRIMARY-B4-B6_4b443930.pdf",
+      "periodsPerWeek": "10 × 30 min/week",
+      "defaultDuration": "30 minutes",
+      "totalPages": 183,
+      "extractedChars": 201807,
+      "avgCharsPerPage": 1103,
+      "textPages": 183,
+      "levelPageCounts": {
+        "INTRO": 21,
+        "B4": 53,
+        "B5": 59,
+        "B6": 50
+      },
+      "lowTextWarning": false,
+      "indicatorCount": 247,
+      "sampleIndicators": [
+        "B4.1.1.1",
+        "B4.1.1.1.1",
+        "B4.1.1.1.2",
+        "B4.1.1.1.3",
+        "B5.1.1.1",
+        "B5.1.1.1.1",
+        "B5.1.1.1.2",
+        "B5.1.1.1.3",
+        "B6.1.1.1",
+        "B6.1.1.1.1",
+        "B6.1.1.1.2",
+        "B6.1.1.1.3"
+      ],
+      "strandsByLevel": {
+        "B4": [
+          {
+            "name": "Strand 1: NUMBER",
+            "subStrands": [
+              "Sub-strand 1: Counting, Representation & Cardinality",
+              "Sub-strand 2: Number Operations",
+              "Sub-strand 3: Fractions"
+            ]
+          },
+          {
+            "name": "Strand 2: Algebra",
+            "subStrands": [
+              "Sub-strand 1: Patterns and Relationships",
+              "Sub-strand 2: Unknowns, Expressions and Equations"
+            ]
+          },
+          {
+            "name": "Strand 3: GEOMETRY AND MEASUREMENT",
+            "subStrands": [
+              "Sub-strand 1: 2D and 3D Shapes",
+              "Sub-strand 2: Position / Transformation",
+              "Sub-strand 3: Measurement- (Perimeter and Area)",
+              "Sub-strand 3: Measurement -Time",
+              "Sub-strand 3: Position/Transformation"
+            ]
+          },
+          {
+            "name": "Strand 4: Data",
+            "subStrands": [
+              "Sub-strand 1: Data Collection, Organization, Presentation, Interpretation and Analysis"
+            ]
+          }
+        ],
+        "B5": [
+          {
+            "name": "Strand 1: Number",
+            "subStrands": [
+              "Sub-strand 1: Counting, Representation & Cardinality",
+              "Sub-strand 3: Number: Fractions"
+            ]
+          },
+          {
+            "name": "Strand 2: ALGEBRA",
+            "subStrands": [
+              "Sub-strand 1: Patterns and Relationships",
+              "Sub-strand 2: Algebraic Expressions",
+              "Sub-strand 3: Variables and Equations"
+            ]
+          },
+          {
+            "name": "Strand 3: GEOMETRY AND MEASUREMENT",
+            "subStrands": [
+              "Sub-strand 1: Lines and Shapes",
+              "Sub-strand 3: Measurement – Perimeter, Area, Capacity/Volume and Angle",
+              "Sub-strand 2: Measurement",
+              "Sub-strand 3: Measurement - Angles",
+              "Sub-strand 3: Geometric Reasoning"
+            ]
+          },
+          {
+            "name": "Strand 4: Data",
+            "subStrands": [
+              "Sub-strand 1: Data Collection, Organisation, Presentation, Interpretation and Analysis",
+              "Sub-strand 2: Chance (Probability)"
+            ]
+          }
+        ],
+        "B6": [
+          {
+            "name": "Strand 1: Number",
+            "subStrands": [
+              "Sub-strand 1: Counting, Representation, Cardinality & Ordinality",
+              "Sub-strand 2: Number Operations",
+              "Sub-strand 3: Fractions",
+              "Sub-strand 4: Ratios and Proportion"
+            ]
+          },
+          {
+            "name": "Strand 2: Algebra",
+            "subStrands": [
+              "Sub-strand 1: Pattern and Relationships",
+              "Sub-strand 2: Algebraic Expressions",
+              "Sub-strand 3: Variables and Equations"
+            ]
+          },
+          {
+            "name": "Strand 3: Geometry and Measurement",
+            "subStrands": [
+              "Sub-strand 3: Geometric Reasoning"
+            ]
+          },
+          {
+            "name": "Strand 4: Data",
+            "subStrands": [
+              "Sub-strand 1: Data Collection, Organization, Presentation, Interpretation and Analysis",
+              "Sub-strand 2: Chance or Probability"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "history-b1-b6",
+      "curriculumType": "primary",
+      "levels": [
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6"
+      ],
+      "subject": "History",
+      "title": "History Curriculum for Primary Schools (B1–B6)",
+      "shortTitle": "History (B1–B6)",
+      "filename": "HISTORY-B1-B6_85600aa3.pdf",
+      "publicPath": "/assets/aistudio/HISTORY-B1-B6_85600aa3.pdf",
+      "periodsPerWeek": "4 × 30 min/week",
+      "defaultDuration": "30 minutes",
+      "totalPages": 70,
+      "extractedChars": 93377,
+      "avgCharsPerPage": 1334,
+      "textPages": 70,
+      "levelPageCounts": {
+        "INTRO": 20,
+        "B1": 10,
+        "B2": 5,
+        "B3": 6,
+        "B4": 9,
+        "B5": 10,
+        "B6": 8,
+        "APP": 2
+      },
+      "lowTextWarning": false,
+      "indicatorCount": 86,
+      "sampleIndicators": [
+        "B1.1.1.1",
+        "B1.1.1.1.1",
+        "B1.1.1.1.2",
+        "B1.1.4.2",
+        "B2.2.1.1",
+        "B2.2.1.1.1",
+        "B2.2.4.1",
+        "B2.2.4.1.1",
+        "B3.2.1.1",
+        "B3.2.1.1.1",
+        "B3.2.2.1",
+        "B3.2.2.1.1"
+      ],
+      "strandsByLevel": {
+        "B1": [
+          {
+            "name": "Strand 1: History as a subject",
+            "subStrands": [
+              "Sub-strand 1: Why and How We Study History",
+              "Sub-strand 4: Community History"
+            ]
+          },
+          {
+            "name": "Strand 2: My Country Ghana",
+            "subStrands": [
+              "Sub-strand 3: How Ghana Got Its Name",
+              "Sub-strand 5: Some Selected Individuals"
+            ]
+          },
+          {
+            "name": "Strand 3: Europeans in Ghana",
+            "subStrands": [
+              "Sub-strand 1: Arrival of Europeans"
+            ]
+          },
+          {
+            "name": "Strand 6: Independent Ghana",
+            "subStrands": [
+              "Sub-strand 1: The Republics"
+            ]
+          }
+        ],
+        "B2": [
+          {
+            "name": "Strand 2: My Country Ghana",
+            "subStrands": [
+              "Sub-strand 1: The People Of Ghana",
+              "Sub-strand 4: Major Historical Locations",
+              "Sub-strand 5: Some Selected Individuals"
+            ]
+          },
+          {
+            "name": "Strand 3: Europeans in Ghana",
+            "subStrands": [
+              "Sub-strand 2: International Trade Including Slave Trade"
+            ]
+          }
+        ],
+        "B3": [
+          {
+            "name": "Strand 2: My Country Ghana",
+            "subStrands": [
+              "Sub-strand 1: The People of Ghana",
+              "Sub-strand 2: Inter-Group Relations",
+              "Sub-strand 4: Major Historical Locations",
+              "Sub-strand 5: Some Selected Individuals"
+            ]
+          },
+          {
+            "name": "Strand 3: Europeans in Ghana",
+            "subStrands": [
+              "Sub-strand 1: Arrival of Europeans"
+            ]
+          }
+        ],
+        "B4": [
+          {
+            "name": "Strand 1: History as a Subject",
+            "subStrands": [
+              "Sub-strand 1: Why a nd How We Study HISTORY"
+            ]
+          },
+          {
+            "name": "Strand 2: My Country Ghana",
+            "subStrands": [
+              "Sub-strand 1: The People Of Ghana",
+              "Sub-strand 4: Major Historical Locations",
+              "Sub-strand 5: SOME SELECTED INDIVIDUALS"
+            ]
+          },
+          {
+            "name": "Strand 3: Europeans in Ghana",
+            "subStrands": [
+              "Sub-strand 3: Missionary Activities"
+            ]
+          },
+          {
+            "name": "Strand 4: Colonisation and Developments under Colonial Rule in Ghana",
+            "subStrands": [
+              "Sub-strand 1: Establishing British Rule in Ghana"
+            ]
+          },
+          {
+            "name": "Strand 6: Independent Ghana",
+            "subStrands": [
+              "Sub-strand 1: The Republics"
+            ]
+          }
+        ],
+        "B5": [
+          {
+            "name": "Strand 2: My Country Ghana",
+            "subStrands": [
+              "Sub-strand 1: The People Of Ghana",
+              "Sub-strand 5: Some Selected Individuals"
+            ]
+          },
+          {
+            "name": "Strand 3: Europeans in Ghana",
+            "subStrands": []
+          },
+          {
+            "name": "Strand 4: Colonisation and Developments under Colonial Rule in Ghana",
+            "subStrands": [
+              "Sub-strand 2: Social Developments Under Colonial Rule",
+              "Sub-strand 3: Economic Developments Under Colonial Rule"
+            ]
+          },
+          {
+            "name": "Strand 5: Journey to Independence",
+            "subStrands": [
+              "Sub-strand 1: Early Protest Movements"
+            ]
+          }
+        ],
+        "B6": [
+          {
+            "name": "Strand 3: Europeans in Ghana",
+            "subStrands": [
+              "Sub-strand 4: Impact Of European Presence"
+            ]
+          },
+          {
+            "name": "Strand 4: Colonisation and Developments under Colonial Rule in Ghana",
+            "subStrands": [
+              "Sub-strand 4: Political Developments Under Colonial Rule"
+            ]
+          },
+          {
+            "name": "Strand 5: Journey to Independence",
+            "subStrands": [
+              "Sub-strand 2: Formation of Political Parties",
+              "Sub-strand 4: Ghana Gains Independence"
+            ]
+          },
+          {
+            "name": "Strand 6: Independent Ghana",
+            "subStrands": [
+              "Sub-strand 1: The Republics",
+              "Sub-strand 2: MILITARY RULE"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "science-b1-b3",
+      "curriculumType": "primary",
+      "levels": [
+        "B1",
+        "B2",
+        "B3"
+      ],
+      "subject": "Science",
+      "title": "Science Curriculum for Primary Schools (B1–B3)",
+      "shortTitle": "Science (B1–B3)",
+      "filename": "SCIENCE-LOWER-PRIMARY-B1-B3_7fb385f2.pdf",
+      "publicPath": "/assets/aistudio/SCIENCE-LOWER-PRIMARY-B1-B3_7fb385f2.pdf",
+      "periodsPerWeek": "6 × 30 min/week",
+      "defaultDuration": "30 minutes",
+      "totalPages": 65,
+      "extractedChars": 112862,
+      "avgCharsPerPage": 1736,
+      "textPages": 65,
+      "levelPageCounts": {
+        "INTRO": 16,
+        "B3": 16,
+        "B1": 19,
+        "B2": 14
+      },
+      "lowTextWarning": false,
+      "indicatorCount": 146,
+      "sampleIndicators": [
+        "B1.1.1.1",
+        "B1.1.1.1.1",
+        "B1.1.1.2",
+        "B1.1.1.2.1",
+        "B2.1.1.1",
+        "B2.1.1.1.1",
+        "B2.1.1.2",
+        "B2.1.1.2.1",
+        "B3.1.1.1",
+        "B3.1.1.1.1",
+        "B3.1.2.1",
+        "B3.1.2.1.1"
+      ],
+      "strandsByLevel": {
+        "B1": [
+          {
+            "name": "Strand 1: DIVERSITY OF MATTER",
+            "subStrands": [
+              "Sub-strand 1: Living and Non-Living Things",
+              "Sub-strand 2: MATERIALS"
+            ]
+          },
+          {
+            "name": "Strand 2: CYCLES",
+            "subStrands": [
+              "Sub-strand 1: EARTH SCIENCE"
+            ]
+          },
+          {
+            "name": "Strand 3: SYSTEMS",
+            "subStrands": [
+              "Sub-strand 1: THE HUMAN BODY SYSTEMS"
+            ]
+          },
+          {
+            "name": "Strand 4: FORCES AND ENERGY",
+            "subStrands": [
+              "Sub-strand 1: SOURCES AND FORMS OF ENERGY",
+              "Sub-strand 2: ELECTRICITY AND ELECTRONICS"
+            ]
+          },
+          {
+            "name": "Strand 5: HUMANS AND THE ENVIRONMENT",
+            "subStrands": [
+              "Sub-strand 1: PERSONAL HYGIENE AND SANITATION",
+              "Sub-strand 2: DISEASES"
+            ]
+          }
+        ],
+        "B2": [
+          {
+            "name": "Strand 1: DIVERSITY OF MATTER",
+            "subStrands": [
+              "Sub-strand 1: LIVING AND NON-LIVING THINGS",
+              "Sub-strand 2: MATERIALS"
+            ]
+          },
+          {
+            "name": "Strand 2: CYCLES",
+            "subStrands": [
+              "Sub-strand 1: EARTH SCIENCE"
+            ]
+          },
+          {
+            "name": "Strand 3: SYSTEMS",
+            "subStrands": [
+              "Sub-strand 1: THE HUMAN BODY SYSTEMS"
+            ]
+          },
+          {
+            "name": "Strand 4: FORCES AND ENERGY",
+            "subStrands": [
+              "Sub-strand 1: SOURCES AND FORMS OF ENERGY",
+              "Sub-strand 2: ELECTRICITY AND ELECTRONICS",
+              "Sub-strand 3: FORCES AND MOVEMENT"
+            ]
+          },
+          {
+            "name": "Strand 5: HUMANS AND THE ENVIRONMENT",
+            "subStrands": [
+              "Sub-strand 1: PERSONAL HYGIENE AND SANITATION",
+              "Sub-strand 2: DISEASES",
+              "Sub-strand 3: SCIENCE AND INDUSTRY",
+              "Sub-strand 4: CLIMATE CHANGE"
+            ]
+          }
+        ],
+        "B3": [
+          {
+            "name": "Strand 1: DIVERSITY OF MATTER",
+            "subStrands": [
+              "Sub-strand 1: LIVING AND NON-LIVING THINGS"
+            ]
+          },
+          {
+            "name": "Strand 2: CYCLES",
+            "subStrands": [
+              "Sub-strand 1: EARTH SCIENCE",
+              "Sub-strand 2: LIFE CYCLES OF ORGANISMS"
+            ]
+          },
+          {
+            "name": "Strand 3: SYSTEMS",
+            "subStrands": [
+              "Sub-strand 1: THE HUMAN BODY SYSTEMS",
+              "Sub-strand 3: ECOSYSTEM"
+            ]
+          },
+          {
+            "name": "Strand 4: FORCES AND ENERGY",
+            "subStrands": [
+              "Sub-strand 1: SOURCES AND FORMS OF ENERGY",
+              "Sub-strand 1:  Review previous lesson on heat energy and ask learners to cite everyday uses of heat",
+              "Sub-strand 3: FORCES AND MOVEMENT"
+            ]
+          },
+          {
+            "name": "Strand 5: HUMANS AND THE ENVIRONMENT",
+            "subStrands": [
+              "Sub-strand 1: PERSONAL HYGIENE AND SANITATION",
+              "Sub-strand 4: Climate Change"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "science-b4-b6",
+      "curriculumType": "primary",
+      "levels": [
+        "B4",
+        "B5",
+        "B6"
+      ],
+      "subject": "Science",
+      "title": "Science Curriculum for Primary Schools (B4–B6)",
+      "shortTitle": "Science (B4–B6)",
+      "filename": "SCIENCE-UPPER-PRIMARY-B4-B6_9fd09042.pdf",
+      "publicPath": "/assets/aistudio/SCIENCE-UPPER-PRIMARY-B4-B6_9fd09042.pdf",
+      "periodsPerWeek": "6 × 30 min/week",
+      "defaultDuration": "30 minutes",
+      "totalPages": 69,
+      "extractedChars": 117168,
+      "avgCharsPerPage": 1698,
+      "textPages": 69,
+      "levelPageCounts": {
+        "INTRO": 18,
+        "B4": 19,
+        "B5": 17,
+        "B6": 15
+      },
+      "lowTextWarning": false,
+      "indicatorCount": 142,
+      "sampleIndicators": [
+        "B4.1.1.1",
+        "B4.1.1.1.1",
+        "B4.1.1.1.2",
+        "B4.1.1.2",
+        "B5.1.1.1",
+        "B5.1.1.1.1",
+        "B5.1.1.2",
+        "B5.1.1.2.1",
+        "B6.1.1.1",
+        "B6.1.1.1.1",
+        "B6.1.2.1",
+        "B6.1.2.1.1"
+      ],
+      "strandsByLevel": {
+        "B4": [
+          {
+            "name": "Strand 1: DIVERSITY OF MATTER",
+            "subStrands": [
+              "Sub-strand 1: Living and Non-Living Things",
+              "Sub-strand 2: MATERIALS"
+            ]
+          },
+          {
+            "name": "Strand 2: CYCLES",
+            "subStrands": [
+              "Sub-strand 1: EARTH SCIENCE",
+              "Sub-strand 2: LIFE CYCLES OF ORGANISMS"
+            ]
+          },
+          {
+            "name": "Strand 3: SYSTEMS",
+            "subStrands": [
+              "Sub-strand 1: THE HUMAN BODY SYSTEMS",
+              "Sub-strand 3: ECOSYSTEM"
+            ]
+          },
+          {
+            "name": "Strand 4: FORCES AND ENERGY",
+            "subStrands": [
+              "Sub-strand 1: SOURCES AND FORMS OF ENERGY",
+              "Sub-strand 3: FORCES AND MOVEMENT"
+            ]
+          },
+          {
+            "name": "Strand 5: HUMANS AND THE ENVIRONMENT",
+            "subStrands": [
+              "Sub-strand 1: PERSONAL HYGIENE AND SANITATION",
+              "Sub-strand 2: DISEASES",
+              "Sub-strand 4: CLIMATE CHANGE"
+            ]
+          }
+        ],
+        "B5": [
+          {
+            "name": "Strand 1: DIVERSTY OF MATTER",
+            "subStrands": [
+              "Sub-strand 1: LIVING AND NON-LIVING THINGS",
+              "Sub-strand 2: MATERIALS"
+            ]
+          },
+          {
+            "name": "Strand 2: CYCLES",
+            "subStrands": [
+              "Sub-strand 1: EARTH SCIENCE"
+            ]
+          },
+          {
+            "name": "Strand 3: SYSTEMS",
+            "subStrands": [
+              "Sub-strand 1: THE HUMAN BODY SYSTEMS"
+            ]
+          },
+          {
+            "name": "Strand 4: FORCES AND ENERGY",
+            "subStrands": [
+              "Sub-strand 1: SOURCES AND FORMS OF ENERGY",
+              "Sub-strand 2: ELECTRICITY AND ELECTRONICS",
+              "Sub-strand 3: FORCES AND MOVEMENT"
+            ]
+          },
+          {
+            "name": "Strand 5: HUMANS AND THE ENVIRONMENT",
+            "subStrands": [
+              "Sub-strand 1: PERSONAL HYGIENE AND SANITATION",
+              "Sub-strand 2: DISEASES",
+              "Sub-strand 4: CLIMATE CHANGE"
+            ]
+          }
+        ],
+        "B6": [
+          {
+            "name": "Strand 1: DIVERSITY OF MATTER",
+            "subStrands": [
+              "Sub-strand 1: LIVING AND NON-LIVING THINGS"
+            ]
+          },
+          {
+            "name": "Strand 2: CYCLES",
+            "subStrands": [
+              "Sub-strand 1: EARTH SCIENCE"
+            ]
+          },
+          {
+            "name": "Strand 3: SYSTEMS",
+            "subStrands": [
+              "Sub-strand 1: THE HUMAN BODY SYSTEMS",
+              "Sub-strand 3: ECOSYSTEM"
+            ]
+          },
+          {
+            "name": "Strand 4: FORCES AND ENERGY",
+            "subStrands": [
+              "Sub-strand 1: SOURCES AND FORMS OF ENERGY",
+              "Sub-strand 2: ELECTRICITY AND ELECTRONICS"
+            ]
+          },
+          {
+            "name": "Strand 5: HUMANS AND THE ENVIRONMENT",
+            "subStrands": [
+              "Sub-strand 1: PERSONAL HYGIENE AND SANITATION",
+              "Sub-strand 2: DISEASES",
+              "Sub-strand 4: CLIMATE CHANGE"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "rme-b1-b6",
+      "curriculumType": "primary",
+      "levels": [
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6"
+      ],
+      "subject": "Religious & Moral Education",
+      "title": "Religious and Moral Education Curriculum for Primary Schools (B1–B6)",
+      "shortTitle": "RME (B1–B6)",
+      "filename": "RELIGIOUS-AND-MORAL-EDUCATION-B1-B6_d3c811c2.pdf",
+      "publicPath": "/assets/aistudio/RELIGIOUS-AND-MORAL-EDUCATION-B1-B6_d3c811c2.pdf",
+      "periodsPerWeek": "4 × 30 min/week",
+      "defaultDuration": "30 minutes",
+      "specialNote": "Cultural sensitivity: Never visually depict Allah or Prophet Muhammad (SAW); always use (SAW)/(PUBH) reverently when referring to Prophet Muhammad (SAW).",
+      "totalPages": 77,
+      "extractedChars": 99148,
+      "avgCharsPerPage": 1288,
+      "textPages": 77,
+      "levelPageCounts": {
+        "INTRO": 18,
+        "B1": 7,
+        "B2": 8,
+        "B3": 9,
+        "B4": 10,
+        "B5": 12,
+        "B6": 13
+      },
+      "lowTextWarning": false,
+      "indicatorCount": 118,
+      "sampleIndicators": [
+        "B1.1.1.1",
+        "B1.1.1.1.1",
+        "B1.1.1.1.2",
+        "B1.1.1.1.3",
+        "B2.1.1.1",
+        "B2.1.1.1.1",
+        "B2.1.2.1",
+        "B2.1.2.1.1",
+        "B3.1.2.1",
+        "B3.1.2.1.1",
+        "B3.1.3.1",
+        "B3.1.3.1.1"
+      ],
+      "strandsByLevel": {
+        "B1": [
+          {
+            "name": "Strand 1: God, His Creation and Attributes",
+            "subStrands": [
+              "Sub-strand 1: God the Creator",
+              "Sub-strand 2: Religious Worship in the Three Major Religions in Ghana"
+            ]
+          },
+          {
+            "name": "Strand 3: Religious Leaders",
+            "subStrands": [
+              "Sub-strand 2: Religious Festivals in the Three Major Religions in Ghana"
+            ]
+          },
+          {
+            "name": "Strand 4: The Family and the Community",
+            "subStrands": [
+              "Sub-strand 1: Roles and Relationships"
+            ]
+          }
+        ],
+        "B2": [
+          {
+            "name": "Strand 1: God, His Creation and Attributes",
+            "subStrands": [
+              "Sub-strand 1: God the Creator",
+              "Sub-strand 1: Religious Worship in the Three Major Religions in Ghana",
+              "Sub-strand 2: Festivals in the Three Major Religions"
+            ]
+          },
+          {
+            "name": "Strand 3: Religious Leaders",
+            "subStrands": [
+              "Sub-strand 2: Early Life of the Leaders of the three Major Religions"
+            ]
+          },
+          {
+            "name": "Strand 4: The Family and the Community",
+            "subStrands": [
+              "Sub-strand 1: Roles and Relationships",
+              "Sub-strand 2: Personal Safety in the Community"
+            ]
+          }
+        ],
+        "B3": [
+          {
+            "name": "Strand 1: God, His Creation and Attributes",
+            "subStrands": [
+              "Sub-strand 3: The Purpose of God’s Creation"
+            ]
+          },
+          {
+            "name": "Strand 2: Religious Practices and their Moral Implications",
+            "subStrands": [
+              "Sub-strand 1: Religious Worship in the Three Major Religions in Ghana",
+              "Sub-strand 2: Festivals in the Three Major Religions"
+            ]
+          },
+          {
+            "name": "Strand 3: Religious Leaders",
+            "subStrands": [
+              "Sub-strand 2: Early Life of the Leaders of the three Major Religions"
+            ]
+          },
+          {
+            "name": "Strand 4: The Family and the Community",
+            "subStrands": [
+              "Sub-strand 1: Roles and Relationships"
+            ]
+          }
+        ],
+        "B4": [
+          {
+            "name": "Strand 1: God, His Creation and Attributes",
+            "subStrands": [
+              "Sub-strand 1: God the Creator",
+              "Sub-strand 2: The Environment"
+            ]
+          },
+          {
+            "name": "Strand 2: Religious Practices and their Moral Implications",
+            "subStrands": [
+              "Sub-strand 2: Festivals in the Three Major Religions"
+            ]
+          },
+          {
+            "name": "Strand 3: Religious Leaders",
+            "subStrands": [
+              "Sub-strand 3: The Call of the Leaders of the Three Major Religions"
+            ]
+          },
+          {
+            "name": "Strand 4: The Family and Community",
+            "subStrands": [
+              "Sub-strand 1: Roles and Relationships"
+            ]
+          },
+          {
+            "name": "Strand 5: The Family, Authority and Obedience",
+            "subStrands": [
+              "Sub-strand 2: Roles, Relationships in the Family and Character Formation"
+            ]
+          }
+        ],
+        "B5": [
+          {
+            "name": "Strand 1: God, His Creation and Attributes",
+            "subStrands": [
+              "Sub-strand 1: God the Creator",
+              "Sub-strand 2: The Environment"
+            ]
+          },
+          {
+            "name": "Strand 2: Religious Practices and their Moral Implications",
+            "subStrands": [
+              "Sub-strand 1: Religious Worship in the Three Major Religions in Ghana",
+              "Sub-strand 2: Festivals in the Three Major Religions"
+            ]
+          },
+          {
+            "name": "Strand 3: Religious Leaders",
+            "subStrands": [
+              "Sub-strand 4: Ministry of the Leaders of the Three Major Religions in Ghana"
+            ]
+          },
+          {
+            "name": "Strand 4: The Family and Commitment",
+            "subStrands": [
+              "Sub-strand 1: The Family and the Community"
+            ]
+          },
+          {
+            "name": "Strand 5: The Family, Authority and Obedience",
+            "subStrands": [
+              "Sub-strand 1: Authority and Obedience",
+              "Sub-strand 2: Roles, Relationships in the Family and Character Formation"
+            ]
+          }
+        ],
+        "B6": [
+          {
+            "name": "Strand 1: God, His Creation and Attributes",
+            "subStrands": [
+              "Sub-strand 1: God the Creator",
+              "Sub-strand 2: The Environment"
+            ]
+          },
+          {
+            "name": "Strand 2: Religious Practices and their Moral Implications",
+            "subStrands": [
+              "Sub-strand 1: Religious Worship in the Three Major Religions in Ghana"
+            ]
+          },
+          {
+            "name": "Strand 3: Religious Leaders",
+            "subStrands": [
+              "Sub-strand 4: Ministry and Latter Lives of Leaders of the Three Major Religions in Ghana"
+            ]
+          },
+          {
+            "name": "Strand 4: The Family and community",
+            "subStrands": [
+              "Sub-strand 1: Commitment to the God",
+              "Sub-strand 2: Roles, Relationships in the Family and Character Formation"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "peh-b1-b6",
+      "curriculumType": "primary",
+      "levels": [
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6"
+      ],
+      "subject": "Physical Education",
+      "title": "Physical Education Curriculum for Primary Schools (B1–B6)",
+      "shortTitle": "Physical Education (B1–B6)",
+      "filename": "PHYSICAL-EDUCATION-B1-B6_1d9d3435.pdf",
+      "publicPath": "/assets/aistudio/PHYSICAL-EDUCATION-B1-B6_1d9d3435.pdf",
+      "periodsPerWeek": "4 × 30 min/week",
+      "defaultDuration": "30 minutes",
+      "totalPages": 112,
+      "extractedChars": 198523,
+      "avgCharsPerPage": 1773,
+      "textPages": 112,
+      "levelPageCounts": {
+        "INTRO": 17,
+        "B1": 19,
+        "B2": 13,
+        "B3": 14,
+        "B4": 13,
+        "B5": 12,
+        "B6": 14,
+        "APP": 10
+      },
+      "lowTextWarning": false,
+      "indicatorCount": 246,
+      "sampleIndicators": [
+        "B1.1.1.1",
+        "B1.1.1.1.1",
+        "B1.1.10.1.12",
+        "B1.1.10.1.13",
+        "B2.1.1.1",
+        "B2.1.1.1.1",
+        "B2.1.10.1.12",
+        "B2.1.10.1.13",
+        "B3.1.1.1",
+        "B3.1.1.1.1",
+        "B3.1.10.1.13",
+        "B3.1.11.1.14"
+      ],
+      "strandsByLevel": {
+        "B1": [
+          {
+            "name": "Strand 1: MOTOR SKILL AND MOVEMENT PATTERNS",
+            "subStrands": []
+          },
+          {
+            "name": "Strand 1: Motor Skills and Movement Pattern",
+            "subStrands": [
+              "Sub-strand 2: Manipulative Skills"
+            ]
+          },
+          {
+            "name": "Strand 2: MOVEMENT CONCEPTS, PRINCIPLES AND STRATEGIES",
+            "subStrands": []
+          },
+          {
+            "name": "Strand 3: PHYSICAL FITNESS",
+            "subStrands": []
+          },
+          {
+            "name": "Strand 4: Physical Fitness Concepts, Principles and Strategies",
+            "subStrands": []
+          },
+          {
+            "name": "Strand 5: Values and Psycho-social Concepts, Principles and Strategies",
+            "subStrands": []
+          }
+        ],
+        "B2": [
+          {
+            "name": "Strand 1: MOTOR SKILL AND MOVEMENT PATTERNS",
+            "subStrands": []
+          },
+          {
+            "name": "Strand 2: MOVEMENT CONCEPTS, PRINCIPLES AND STRATEGIES",
+            "subStrands": []
+          },
+          {
+            "name": "Strand 3: PHYSICAL FITNESS",
+            "subStrands": []
+          },
+          {
+            "name": "Strand 4: PHYSICAL FITNESS CONCEPTS, PRINCIPLES AND STRATEGIES",
+            "subStrands": []
+          },
+          {
+            "name": "Strand 5: VALUES AND PSYCHO-SOCIAL CONCEPTS, PRINCIPLES AND STRATEGIES",
+            "subStrands": []
+          }
+        ],
+        "B3": [
+          {
+            "name": "Strand 1: MOTOR SKILL AND MOVEMENT PATTERNS",
+            "subStrands": []
+          },
+          {
+            "name": "Strand 2: MOVEMENT CONCEPTS, PRINCIPLES AND STRATEGIES",
+            "subStrands": []
+          },
+          {
+            "name": "Strand 3: PHYSICAL FITNESS",
+            "subStrands": []
+          },
+          {
+            "name": "Strand 4: PHYSICAL FITNESS CONCEPTS, PRINCIPLES AND STRATEGIES",
+            "subStrands": []
+          },
+          {
+            "name": "Strand 5: Values and Psycho-social Concepts, Principles and Strategies",
+            "subStrands": []
+          }
+        ],
+        "B4": [
+          {
+            "name": "Strand 1: MOTOR SKILL AND MOVEMENT PATTERNS",
+            "subStrands": []
+          },
+          {
+            "name": "Strand 2: MOVEMENT CONCEPTS, PRINCIPLES AND STRATEGIES",
+            "subStrands": []
+          },
+          {
+            "name": "Strand 3: PHYSICAL FITNESS",
+            "subStrands": []
+          },
+          {
+            "name": "Strand 4: PHYSICAL FITNESS CONCEPTS, PRINCIPLES AND STRATEGIES",
+            "subStrands": []
+          },
+          {
+            "name": "Strand 5: VALUES AND PSYCHO-SOCIAL CONCEPTS, PRINCIPLES AND STRATEGIES",
+            "subStrands": []
+          }
+        ],
+        "B5": [
+          {
+            "name": "Strand 1: MOTOR SKILL AND MOVEMENT PATTERNS",
+            "subStrands": []
+          },
+          {
+            "name": "Strand 2: Movement Concepts, Principles and Strategies",
+            "subStrands": []
+          },
+          {
+            "name": "Strand 3: PHYSICAL FITNESS",
+            "subStrands": []
+          },
+          {
+            "name": "Strand 4: PHYSICAL FITNESS CONCEPTS, PRINCIPLES AND STRATEGIES",
+            "subStrands": []
+          },
+          {
+            "name": "Strand 5: VALUES AND PSYCHO-SOCIAL CONCEPTS, PRINCIPLES AND STRATEGIES",
+            "subStrands": []
+          }
+        ],
+        "B6": [
+          {
+            "name": "Strand 1: MOTOR SKILL AND MOVEMENT PATTERNS",
+            "subStrands": []
+          },
+          {
+            "name": "Strand 2: Movement Concepts, Principles and Strategies",
+            "subStrands": []
+          },
+          {
+            "name": "Strand 3: PHYSICAL FITNESS",
+            "subStrands": []
+          },
+          {
+            "name": "Strand 4: PHYSICAL FITNESS CONCEPTS, PRINCIPLES AND STRATEGIES",
+            "subStrands": []
+          },
+          {
+            "name": "Strand 5: VALUES AND PSYCHO-SOCIAL CONCEPTS, PRINCIPLES AND STRATEGIES",
+            "subStrands": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "owop-b1-b3",
+      "curriculumType": "primary",
+      "levels": [
+        "B1",
+        "B2",
+        "B3"
+      ],
+      "subject": "Our World Our People",
+      "title": "Our World and Our People Curriculum for Primary Schools (B1–B3)",
+      "shortTitle": "OWOP (B1–B3)",
+      "filename": "OUR-WORLD-AND-OUR-PEOPLE-B1-B3-1_3cd06c42.pdf",
+      "publicPath": "/assets/aistudio/OUR-WORLD-AND-OUR-PEOPLE-B1-B3-1_3cd06c42.pdf",
+      "periodsPerWeek": "6 × 30 min/week",
+      "defaultDuration": "30 minutes",
+      "totalPages": 77,
+      "extractedChars": 92932,
+      "avgCharsPerPage": 1207,
+      "textPages": 77,
+      "levelPageCounts": {
+        "INTRO": 15,
+        "B1": 19,
+        "B2": 20,
+        "B3": 23
+      },
+      "lowTextWarning": false,
+      "indicatorCount": 144,
+      "sampleIndicators": [
+        "B1.1.1.1",
+        "B1.1.1.1.1",
+        "B1.1.2.1",
+        "B1.1.3.1",
+        "B2.1.1.1",
+        "B2.1.1.1.1",
+        "B2.1.2.1",
+        "B2.1.2.1.1",
+        "B3.1.1.1",
+        "B3.1.1.1.1",
+        "B3.1.1.2",
+        "B3.1.1.2.1"
+      ],
+      "strandsByLevel": {
+        "B1": [
+          {
+            "name": "Strand 1: ALL ABOUT US",
+            "subStrands": [
+              "Sub-strand 1: Nature of God",
+              "Sub-strand 2: Myself",
+              "Sub-strand 4: Home and School"
+            ]
+          },
+          {
+            "name": "Strand 2: ALL AROUND US",
+            "subStrands": [
+              "Sub-strand 1: The Environment and the Weather",
+              "Sub-strand 2: Plants and Animals",
+              "Sub-strand 3: Map Making and Land Marks",
+              "Sub-strand 4: Population and Settlement"
+            ]
+          },
+          {
+            "name": "Strand 3: OUR BELIEFS AND VALUES",
+            "subStrands": [
+              "Sub-strand 1: Worship",
+              "Sub-strand 2: Festivals",
+              "Sub-strand 4: Being a Leader"
+            ]
+          },
+          {
+            "name": "Strand 4: OUR NATION GHANA",
+            "subStrands": [
+              "Sub-strand 1: Being a Citizen",
+              "Sub-strand 3: Responsible Use of Resources",
+              "Sub-strand 4: Farming in Ghana"
+            ]
+          },
+          {
+            "name": "Strand 5: MY GLOBAL COMMUNITY",
+            "subStrands": [
+              "Sub-strand 1: Our Neighbouring Countries",
+              "Sub-strand 3: Sources of Information"
+            ]
+          }
+        ],
+        "B2": [
+          {
+            "name": "Strand 1: ALL ABOUT US",
+            "subStrands": [
+              "Sub-strand 1: Nature of God",
+              "Sub-strand 2: Myself",
+              "Sub-strand 3: My Family and the Community"
+            ]
+          },
+          {
+            "name": "Strand 2: ALL AROUND US",
+            "subStrands": [
+              "Sub-strand 1: The Environment and the Weather",
+              "Sub-strand 2: Plants and Animals",
+              "Sub-strand 3: Map Making and Land Marks",
+              "Sub-strand 4: Population and Settlement"
+            ]
+          },
+          {
+            "name": "Strand 3: OUR BELIEFS AND VALUES",
+            "subStrands": [
+              "Sub-strand 1: Worship",
+              "Sub-strand 2: Festivals",
+              "Sub-strand 3: Basic Human Rights",
+              "Sub-strand 4: Being a Leader"
+            ]
+          },
+          {
+            "name": "Strand 4: OUR NATION GHANA",
+            "subStrands": [
+              "Sub-strand 1: Being a Citizen",
+              "Sub-strand 2: Power and Authority",
+              "Sub-strand 3: Responsible use of Resources",
+              "Sub-strand 4: Farming in Ghana"
+            ]
+          },
+          {
+            "name": "Strand 5: MY GLOBAL COMMUNITY",
+            "subStrands": [
+              "Sub-strand 1: Our Neighbouring Countries",
+              "Sub-strand 3: Sources of Information"
+            ]
+          }
+        ],
+        "B3": [
+          {
+            "name": "Strand 1: ALL ABOUT US",
+            "subStrands": [
+              "Sub-strand 1: Nature of God",
+              "Sub-strand 2: Myself",
+              "Sub-strand 4: Home and School"
+            ]
+          },
+          {
+            "name": "Strand 2: ALL AROUND US",
+            "subStrands": [
+              "Sub-strand 1: The Environment and the Weather",
+              "Sub-strand 2: Plants and Animals",
+              "Sub-strand 3: Map Making and Land Marks",
+              "Sub-strand 4: Population and Settlement"
+            ]
+          },
+          {
+            "name": "Strand 3: OUR BELIEFS AND VALUES",
+            "subStrands": [
+              "Sub-strand 1: Worship",
+              "Sub-strand 2: Festivals",
+              "Sub-strand 3: Basic Human Rights",
+              "Sub-strand 4: Being a Leader"
+            ]
+          },
+          {
+            "name": "Strand 4: OUR NATION GHANA",
+            "subStrands": [
+              "Sub-strand 1: Being a Citizen",
+              "Sub-strand 2: Power and Authority",
+              "Sub-strand 3: Responsible use of Resources",
+              "Sub-strand 4: Farming in Ghana"
+            ]
+          },
+          {
+            "name": "Strand 5: MY GLOBAL COMMUNITY",
+            "subStrands": [
+              "Sub-strand 1: Our Neighbouring Countries",
+              "Sub-strand 2: Introduction to Computing",
+              "Sub-strand 4: Technology in Communication"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "owop-b4-b6",
+      "curriculumType": "primary",
+      "levels": [
+        "B4",
+        "B5",
+        "B6"
+      ],
+      "subject": "Our World Our People",
+      "title": "Our World and Our People Curriculum for Primary Schools (B4–B6)",
+      "shortTitle": "OWOP (B4–B6)",
+      "filename": "OUR-WORLD-AND-OUR-PEOPLE-B4-B6-1_4706f533.pdf",
+      "publicPath": "/assets/aistudio/OUR-WORLD-AND-OUR-PEOPLE-B4-B6-1_4706f533.pdf",
+      "periodsPerWeek": "6 × 30 min/week",
+      "defaultDuration": "30 minutes",
+      "totalPages": 82,
+      "extractedChars": 97326,
+      "avgCharsPerPage": 1187,
+      "textPages": 82,
+      "levelPageCounts": {
+        "INTRO": 17,
+        "B4": 21,
+        "B5": 21,
+        "B6": 23
+      },
+      "lowTextWarning": false,
+      "indicatorCount": 144,
+      "sampleIndicators": [
+        "B4.1.1.1",
+        "B4.1.1.1.1",
+        "B4.1.2.1",
+        "B4.1.2.1.1",
+        "B5.1.1.1",
+        "B5.1.1.1.1",
+        "B5.1.2.1",
+        "B5.1.2.1.1",
+        "B6.1.1.1",
+        "B6.1.1.1.1",
+        "B6.1.2.1",
+        "B6.1.2.1.1"
+      ],
+      "strandsByLevel": {
+        "B4": [
+          {
+            "name": "Strand 1: ALL ABOUT US",
+            "subStrands": [
+              "Sub-strand 1: Nature of God",
+              "Sub-strand 2: Myself",
+              "Sub-strand 3: My Family and the Community",
+              "Sub-strand 4: Home and School"
+            ]
+          },
+          {
+            "name": "Strand 2: ALL AROUND US",
+            "subStrands": [
+              "Sub-strand 1: The Environment and the Weather",
+              "Sub-strand 2: Plants and Animals",
+              "Sub-strand 3: Map Making and Land Marks"
+            ]
+          },
+          {
+            "name": "Strand 3: OUR BELIEFS AND VALUES",
+            "subStrands": [
+              "Sub-strand 1: Worship",
+              "Sub-strand 2: Festivals",
+              "Sub-strand 3: Basic Human Rights",
+              "Sub-strand 4: Being a Leader"
+            ]
+          },
+          {
+            "name": "Strand 4: OUR NATION GHANA",
+            "subStrands": [
+              "Sub-strand 1: Being a Citizen",
+              "Sub-strand 2: Authority and Power",
+              "Sub-strand 3: Responsible use of Resources",
+              "Sub-strand 4: Farming in Ghana"
+            ]
+          },
+          {
+            "name": "Strand 5: MY GLOBAL COMMUNITY",
+            "subStrands": [
+              "Sub-strand 1: Our Neighbouring Countries"
+            ]
+          }
+        ],
+        "B5": [
+          {
+            "name": "Strand 1: ALL ABOUT US",
+            "subStrands": [
+              "Sub-strand 2: Myself",
+              "Sub-strand 3: My Family and the Community",
+              "Sub-strand 4: Home and School"
+            ]
+          },
+          {
+            "name": "Strand 2: ALL AROUND US",
+            "subStrands": [
+              "Sub-strand 1: The Environment and the Weather",
+              "Sub-strand 2: Plants and Animals",
+              "Sub-strand 3: Map Making and Land Marks"
+            ]
+          },
+          {
+            "name": "Strand 3: OUR BELIEFS AND VALUES",
+            "subStrands": [
+              "Sub-strand 1: Worship",
+              "Sub-strand 2: Festivals",
+              "Sub-strand 4: Being a Leader"
+            ]
+          },
+          {
+            "name": "Strand 4: OUR NATION GHANA",
+            "subStrands": [
+              "Sub-strand 1: Being a Citizen",
+              "Sub-strand 2: Authority and Power",
+              "Sub-strand 4: Farming in Ghana"
+            ]
+          },
+          {
+            "name": "Strand 5: MY GLOBAL COMMUNITY",
+            "subStrands": [
+              "Sub-strand 1: Our Neighbouring Countries"
+            ]
+          }
+        ],
+        "B6": [
+          {
+            "name": "Strand 1: ALL ABOUT US",
+            "subStrands": [
+              "Sub-strand 1: Nature of God",
+              "Sub-strand 2: Myself",
+              "Sub-strand 3: My Family and the Community",
+              "Sub-strand 4: Home and School"
+            ]
+          },
+          {
+            "name": "Strand 2: ALL AROUND US",
+            "subStrands": [
+              "Sub-strand 1: The Environment and the Weather",
+              "Sub-strand 3: Map Making and Land Marks",
+              "Sub-strand 4: Population and Settlement"
+            ]
+          },
+          {
+            "name": "Strand 3: OUR BELIEFS AND VALUES",
+            "subStrands": [
+              "Sub-strand 1: Worship",
+              "Sub-strand 2: Festivals",
+              "Sub-strand 4: Being a Leader"
+            ]
+          },
+          {
+            "name": "Strand 4: OUR NATION GHANA",
+            "subStrands": [
+              "Sub-strand 1: Being a Citizen",
+              "Sub-strand 2: Authority and Power",
+              "Sub-strand 3: Responsible use of Resources"
+            ]
+          },
+          {
+            "name": "Strand 5: MY GLOBAL COMMUNITY",
+            "subStrands": [
+              "Sub-strand 1: Our Neighbouring Countries"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "english-language-b1-b3",
+      "curriculumType": "primary",
+      "levels": [
+        "B1",
+        "B2",
+        "B3"
+      ],
+      "subject": "English Language",
+      "title": "English Language Curriculum for Primary Schools (B1–B3)",
+      "shortTitle": "English Language (B1–B3)",
+      "filename": "ENGLISH-LOWER-PRIMARY-B1-B3_e49a7926.pdf",
+      "publicPath": "/assets/aistudio/ENGLISH-LOWER-PRIMARY-B1-B3_e49a7926.pdf",
+      "periodsPerWeek": "10 × 30 min/week",
+      "defaultDuration": "30 minutes",
+      "totalPages": 125,
+      "extractedChars": 148994,
+      "avgCharsPerPage": 1192,
+      "textPages": 125,
+      "levelPageCounts": {
+        "INTRO": 18,
+        "B1": 41,
+        "B2": 31,
+        "B3": 35
+      },
+      "lowTextWarning": false,
+      "indicatorCount": 311,
+      "sampleIndicators": [
+        "B1.1.1.1",
+        "B1.1.1.1.1",
+        "B1.1.10.1",
+        "B1.1.10.1.1",
+        "B2.1.1.1",
+        "B2.1.1.1.1",
+        "B2.1.10.1",
+        "B2.1.10.1.1",
+        "B3.1.1.1",
+        "B3.1.1.1.1",
+        "B3.1.10.1",
+        "B3.1.10.1.1"
+      ],
+      "strandsByLevel": {
+        "B1": [
+          {
+            "name": "Strand 1: Oral Language",
+            "subStrands": [
+              "Sub-strand 1: Songs",
+              "Sub-strand 3: Story Telling",
+              "Sub-strand 4: Dramatisation and Role-Play",
+              "Sub-strand 7: Listening Comprehension",
+              "Sub-strand 8: Asking and Answering Questions",
+              "Sub-strand 9: Giving and Responding to Commands/Instructions and Making Requests",
+              "Sub-strand 10: Presentation"
+            ]
+          },
+          {
+            "name": "Strand 2: Reading",
+            "subStrands": [
+              "Sub-strand 3: Word Families, Rhyming Endings and Common Digraphs",
+              "Sub-strand 1: Pre-Reading Activities",
+              "Sub-strand 2: Phonics",
+              "Sub-strand 6: Vocabulary",
+              "Sub-strand 7: Comprehension",
+              "Sub-strand 9: Fluency"
+            ]
+          },
+          {
+            "name": "Strand 4: WRITING",
+            "subStrands": [
+              "Sub-strand 1: Pre-Writing",
+              "Sub-strand 2: Penmanship",
+              "Sub-strand 3: Writing Letters – Small and Capital",
+              "Sub-strand 4: Labelling Items",
+              "Sub-strand 5: Writing Simple Words and Sentences",
+              "Sub-strand 7: Controlled Writing",
+              "Sub-strand 4: Using Action Words",
+              "Sub-strand 5: Using Qualifying Words – Adjectives"
+            ]
+          },
+          {
+            "name": "Strand 6: EXTENSIVE READING",
+            "subStrands": [
+              "Sub-strand 10: Spelling"
+            ]
+          }
+        ],
+        "B2": [
+          {
+            "name": "Strand 1: Oral Language",
+            "subStrands": [
+              "Sub-strand 1: Songs",
+              "Sub-strand 4: Story Telling",
+              "Sub-strand 5: Dramatisation and Role Play",
+              "Sub-strand 7: Listening Comprehension",
+              "Sub-strand 8: Asking and Answering Questions",
+              "Sub-strand 9: Giving and Responding to Commands, Instructions, Directions and Making Request s"
+            ]
+          },
+          {
+            "name": "Strand 2: Reading",
+            "subStrands": [
+              "Sub-strand 2: Phonics",
+              "Sub-strand 3: Word Families-Rhyming Endings and Common Digraphs",
+              "Sub-strand 6: Vocabulary",
+              "Sub-strand 7: Comprehension",
+              "Sub-strand 9: Fluency"
+            ]
+          },
+          {
+            "name": "Strand 4: WRITING",
+            "subStrands": [
+              "Sub-strand 2: Penmanship/Handwriting",
+              "Sub-strand 4: Labelling Items",
+              "Sub-strand 5: Writing Simple Words and Sentences",
+              "Sub-strand 7: Controlled Writing",
+              "Sub-strand 8: Guided Composition"
+            ]
+          },
+          {
+            "name": "Strand 5: Using Writing Conventions/Grammar Usage",
+            "subStrands": [
+              "Sub-strand 12: Descriptive Writing",
+              "Sub-strand 2: Using Punctuation",
+              "Sub-strand 5: Using Adjectives",
+              "Sub-strand 9: Using Simple and Compound Sentences"
+            ]
+          },
+          {
+            "name": "Strand 6: Extensive Reading",
+            "subStrands": [
+              "Sub-strand 1: Building The Love And Culture Of Reading"
+            ]
+          }
+        ],
+        "B3": [
+          {
+            "name": "Strand 1: Oral Language",
+            "subStrands": [
+              "Sub-strand 1: Songs",
+              "Sub-strand 4: Story Telling",
+              "Sub-strand 5: Dramatisation and Role Play",
+              "Sub-strand 7: Listening Comprehension",
+              "Sub-strand 8: Asking and Answering Questions",
+              "Sub-strand 9: Giving and Responding to Commands/Instructions/Directions and Making Requests",
+              "Sub-strand 10: Presentation"
+            ]
+          },
+          {
+            "name": "Strand 2: Reading",
+            "subStrands": [
+              "Sub-strand 2: Phonics",
+              "Sub-strand 3: Word Families-Rhyming Endings and Common Digraphs",
+              "Sub-strand 4: Diphthongs",
+              "Sub-strand 6: Vocabulary",
+              "Sub-strand 7: Comprehension",
+              "Sub-strand 9: Fluency"
+            ]
+          },
+          {
+            "name": "Strand 4: Writing",
+            "subStrands": [
+              "Sub-strand 2: Penmanship/Handwriting",
+              "Sub-strand 4: Labelling items",
+              "Sub-strand 8: Guided Composition",
+              "Sub-strand 10: Narrative Writing",
+              "Sub-strand 12: Descriptive Writing",
+              "Sub-strand 13: Persuasive/Argumentative Writing"
+            ]
+          },
+          {
+            "name": "Strand 5: Using Writing Conventions/Grammar Usage",
+            "subStrands": [
+              "Sub-strand 1: Using Capitalisation",
+              "Sub-strand 2: Using Punctuation",
+              "Sub-strand 4: Using Action Words",
+              "Sub-strand 5: Using Qualifying Words – Adjectives",
+              "Sub-strand 7: Using Simple Prepositions"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "english-language-b4-b6",
+      "curriculumType": "primary",
+      "levels": [
+        "B4",
+        "B5",
+        "B6"
+      ],
+      "subject": "English Language",
+      "title": "English Language Curriculum for Primary Schools (B4–B6)",
+      "shortTitle": "English Language (B4–B6)",
+      "filename": "ENGLISH-B4-B6_31727bc6.pdf",
+      "publicPath": "/assets/aistudio/ENGLISH-B4-B6_31727bc6.pdf",
+      "periodsPerWeek": "10 × 30 min/week",
+      "defaultDuration": "30 minutes",
+      "totalPages": 246,
+      "extractedChars": 283721,
+      "avgCharsPerPage": 1153,
+      "textPages": 246,
+      "levelPageCounts": {
+        "INTRO": 24,
+        "B4": 69,
+        "B5": 81,
+        "B6": 72
+      },
+      "lowTextWarning": false,
+      "indicatorCount": 583,
+      "sampleIndicators": [
+        "B4.1.1.1",
+        "B4.1.1.1.1",
+        "B4.1.1.1.2",
+        "B4.1.10.1",
+        "B5.1.1.1",
+        "B5.1.1.1.1",
+        "B5.1.1.1.2",
+        "B5.1.10.1",
+        "B6.1.1.1.1",
+        "B6.1.1.1.2",
+        "B6.1.10.1",
+        "B6.1.10.1.1"
+      ],
+      "strandsByLevel": {
+        "B4": [
+          {
+            "name": "Strand 1: ORAL LANGUAGE",
+            "subStrands": [
+              "Sub-strand 1: Songs",
+              "Sub-strand 3: Poems",
+              "Sub-strand 5: Dramatisation and Role Play",
+              "Sub-strand 6: Conversation - Talking about Oneself, Family, People, Customs",
+              "Sub-strand 7: Listening Comprehension",
+              "Sub-strand 8: Asking and Answering Questions",
+              "Sub-strand 9: Giving and Following Commands/ Instructions/Directions and",
+              "Sub-strand 10: Presentation",
+              "Sub-strand 3: Word Families, Rhyming Endings and Common Digraphs",
+              "Sub-strand 4: Diphthongs",
+              "Sub-strand 5: Blends and Consonant Clusters",
+              "Sub-strand 6: Vocabulary",
+              "Sub-strand 7: Comprehension",
+              "Sub-strand 8: Silent Reading",
+              "Sub-strand 10: Summarising"
+            ]
+          },
+          {
+            "name": "Strand 3: GRAMMAR USAGE AT WORD AND PHRASE LEVELS",
+            "subStrands": [
+              "Sub-strand 1: Nouns",
+              "Sub-strand 2: Determiners",
+              "Sub-strand 3: Pronouns",
+              "Sub-strand 4: Adjectives",
+              "Sub-strand 5: Verbs",
+              "Sub-strand 6: Adverbs",
+              "Sub-strand 7: Idiomatic Expressions",
+              "Sub-strand 9: Modals",
+              "Sub-strand 10: Prepositions"
+            ]
+          },
+          {
+            "name": "Strand 4: WRITING",
+            "subStrands": [
+              "Sub-strand 2: Penmanship and Handwriting",
+              "Sub-strand 6: Paragraph Development",
+              "Sub-strand 9: Writing as a Process",
+              "Sub-strand 10: Narrative Writing",
+              "Sub-strand 11: Creative/Free Writing",
+              "Sub-strand 12: Descriptive Writing",
+              "Sub-strand 14: Expository/Informative Writing"
+            ]
+          },
+          {
+            "name": "Strand 5: USING WRITING CONVENTIONS/ GRAMMAR USAGE",
+            "subStrands": [
+              "Sub-strand 15: Letter Writing",
+              "Sub-strand 3: Naming words/ Nouns",
+              "Sub-strand 4: Using Action Words",
+              "Sub-strand 5: Using Qualifying Words – Adjectives",
+              "Sub-strand 6: Using Adverbs",
+              "Sub-strand 8: Conjunctions",
+              "Sub-strand 9: Using Simple, Compound and Complex Sentences",
+              "Sub-strand 10: Spelling"
+            ]
+          },
+          {
+            "name": "Strand 6: EXTENSIVE READING",
+            "subStrands": [
+              "Sub-strand 1: Building the Love and Culture of Reading"
+            ]
+          }
+        ],
+        "B5": [
+          {
+            "name": "Strand 1: ORAL LANGUAGE",
+            "subStrands": [
+              "Sub-strand 1: Songs",
+              "Sub-strand 3: Poems",
+              "Sub-strand 5: Dramatization and Role Play",
+              "Sub-strand 6: Conversation - Talking about Oneself, Family, People, Customs",
+              "Sub-strand 7: Listening Comprehension",
+              "Sub-strand 8: Asking and Answering Questions/ Question Tags",
+              "Sub-strand 9: Giving and Following Commands/ Instructions/Directions",
+              "Sub-strand 10: Presentation"
+            ]
+          },
+          {
+            "name": "Strand 2: READING",
+            "subStrands": [
+              "Sub-strand 2: Phonics",
+              "Sub-strand 3: Word Families: Minimal Pairs and Common Digraphs",
+              "Sub-strand 4: Diphthongs",
+              "Sub-strand 5: Blends and Consonant Clusters",
+              "Sub-strand 6: Vocabulary",
+              "Sub-strand 7: Comprehension",
+              "Sub-strand 8: Silent Reading",
+              "Sub-strand 9: Fluency",
+              "Sub-strand 10: Summarising"
+            ]
+          },
+          {
+            "name": "Strand 3: Grammar and Usage at Word and Phrase Levels",
+            "subStrands": [
+              "Sub-strand 1: Nouns",
+              "Sub-strand 2: Determiners",
+              "Sub-strand 3: Pronouns",
+              "Sub-strand 5: Verbs",
+              "Sub-strand 6: Adverbs",
+              "Sub-strand 8: Conjunctions",
+              "Sub-strand 9: Modals",
+              "Sub-strand 10: Prepositions"
+            ]
+          },
+          {
+            "name": "Strand 4: Writing",
+            "subStrands": [
+              "Sub-strand 2: Penmanship and Handwriting",
+              "Sub-strand 3: Paragraph Development",
+              "Sub-strand 9: Writing as a Process",
+              "Sub-strand 10: Narrative Writing",
+              "Sub-strand 11: Creative/ Free Writing",
+              "Sub-strand 12: Descriptive Writing",
+              "Sub-strand 13: Persuasive/Argumentative Writing",
+              "Sub-strand 14: Informative/Expository Writing",
+              "Sub-strand 15: Letter Writing"
+            ]
+          },
+          {
+            "name": "Strand 5: USING WRITING CONVENTIONS/GRAMMAR USAGE",
+            "subStrands": [
+              "Sub-strand 1: Using Capitalisation",
+              "Sub-strand 2: Using Punctuation",
+              "Sub-strand 3: Naming Words/Nouns",
+              "Sub-strand 4: Using action Words",
+              "Sub-strand 5: Using Qualifying Words-Adjectives",
+              "Sub-strand 6: Using Adverbs",
+              "Sub-strand 7: Using Simple Prepositions",
+              "Sub-strand 8: Using Conjunctions",
+              "Sub-strand 9: Using Simple, Compound and Complex Sentences",
+              "Sub-strand 10: Spelling"
+            ]
+          }
+        ],
+        "B6": [
+          {
+            "name": "Strand 1: ORAL LANGUAGE",
+            "subStrands": [
+              "Sub-strand 1: Songs",
+              "Sub-strand 3: Poems",
+              "Sub-strand 4: Story Telling",
+              "Sub-strand 5: Dramatisation and Role Play",
+              "Sub-strand 6: Conversation - Talking about Oneself, Family, People, Customs",
+              "Sub-strand 7: Listening Comprehension",
+              "Sub-strand 8: Asking and Answering Questions",
+              "Sub-strand 9: Giving and Following Commands/ Instructions/Directions",
+              "Sub-strand 10: Presentation"
+            ]
+          },
+          {
+            "name": "Strand 2: Reading",
+            "subStrands": [
+              "Sub-strand 2: Phonics",
+              "Sub-strand 3: Word Families, minimal pairs and Common Digraphs",
+              "Sub-strand 4: Diphthongs",
+              "Sub-strand 5: Blends and Consonant Clusters",
+              "Sub-strand 6: Vocabulary",
+              "Sub-strand 7: Comprehension",
+              "Sub-strand 8: Silent Reading",
+              "Sub-strand 10: Summarizing"
+            ]
+          },
+          {
+            "name": "Strand 3: Grammar Usage at Word and Phrase Levels",
+            "subStrands": [
+              "Sub-strand 1: Nouns",
+              "Sub-strand 2: Determiners",
+              "Sub-strand 3: Pronouns",
+              "Sub-strand 4: Adjectives",
+              "Sub-strand 5: Verbs",
+              "Sub-strand 6: Adverbs",
+              "Sub-strand 7: Idiomatic Expressions",
+              "Sub-strand 8: Conjunctions",
+              "Sub-strand 9: Modals",
+              "Sub-strand 10: Prepositions",
+              "Sub-strand 11: Adjective Phrases",
+              "Sub-strand 13: Direct and Reported Speech"
+            ]
+          },
+          {
+            "name": "Strand 4: Writing",
+            "subStrands": [
+              "Sub-strand 2: Penmanship and Handwriting",
+              "Sub-strand 6: Paragraph Development",
+              "Sub-strand 9: Writing as a Process",
+              "Sub-strand 10: Narrative Writing",
+              "Sub-strand 11: Creative/Free Writing",
+              "Sub-strand 12: Descriptive Writing",
+              "Sub-strand 13: Argumentative/Persuasive Writing",
+              "Sub-strand 14: Expository /Informative Writing",
+              "Sub-strand 15: Letter Writing",
+              "Sub-strand 2: Using Punctuation",
+              "Sub-strand 3: Using Naming Words/Nouns",
+              "Sub-strand 5: Using Qualifying Words-Adjectives",
+              "Sub-strand 6: Using Qualifying Words- Adverbs",
+              "Sub-strand 7: Using Simple Prepositions",
+              "Sub-strand 8: Using Conjunctions",
+              "Sub-strand 9: Using Simple, Compound and Compound Sentences",
+              "Sub-strand 10: Spelling"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

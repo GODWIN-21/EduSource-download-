@@ -32,6 +32,7 @@ import { JournalArticleModal } from "./components/JournalArticleModal";
 import { OfflineIndicator } from "./components/OfflineIndicator";
 import type { JournalDraftInput } from "./components/AdminJournalPanel";
 import { isAdminPublishedResource, triggerResourceDownload } from "./utils/resourceFile";
+import { SUBJECTS } from "./data/subjects";
 import { Lock, ShieldAlert, User } from "lucide-react";
 
 const OFFLINE_CATALOG_KEY = "edusource_offline_catalog_v1";
@@ -88,6 +89,11 @@ function MainAppContent() {
     return "home";
   });
   const [authModalMode, setAuthModalMode] = useState<"login" | "register">("login");
+  const [selectedServiceCategory, setSelectedServiceCategory] = useState<ResourceCategory | "All">("All");
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, [currentPage]);
 
   // Resources, Classes & Journal Articles hydrated from Supabase/PostgreSQL backend (with offline cache fallback)
   const [resources, setResources] = useState<ResourceItem[]>(() => readOfflineCatalog().resources);
@@ -282,6 +288,12 @@ function MainAppContent() {
 
   // Only Admin-published resources count toward public & teacher library totals
   const publishedResources = resources.filter(isAdminPublishedResource);
+  const totalDownloads = publishedResources.reduce((sum, r) => sum + (r.downloadCount || 0), 0);
+  const totalSubjectsCount = new Set([
+    ...SUBJECTS.map((s) => s.name.toLowerCase()),
+    ...classes.flatMap((c) => c.subjects.map((s) => s.trim().toLowerCase())).filter(Boolean),
+    ...publishedResources.map((r) => r.subject?.trim().toLowerCase()).filter(Boolean),
+  ]).size;
 
   const handleUploadResource = async (
     newResource: ResourceItem
@@ -455,6 +467,7 @@ function MainAppContent() {
   });
 
   const handleCategorySelect = (category: ResourceCategory) => {
+    setSelectedServiceCategory(category);
     setFilters((prev) => ({ ...prev, category }));
     setCurrentPage("services");
   };
@@ -528,6 +541,8 @@ function MainAppContent() {
           <div className="pt-[68px]">
             <ServicesPage
               resources={resources}
+              classes={classes}
+              initialCategory={selectedServiceCategory}
               isLoading={isLoadingData}
               onUploadResource={handleUploadResource}
               onDeleteResource={handleDeleteResource}
@@ -560,12 +575,26 @@ function MainAppContent() {
 
         {currentPage === "subjects" && (
           <div className="pt-[68px]">
-            <SubjectsSection onSelectSubject={handleSubjectSelect} resources={publishedResources} />
+            <SubjectsSection
+              onSelectSubject={handleSubjectSelect}
+              resources={publishedResources}
+              classes={classes}
+            />
           </div>
         )}
 
         {currentPage === "pricing" && <PricingSection />}
-        {currentPage === "about" && <div className="pt-[68px]"><AboutSection /></div>}
+        {currentPage === "about" && (
+          <div className="pt-[68px]">
+            <AboutSection
+              setCurrentPage={setCurrentPage}
+              publishedResourcesCount={publishedResources.length}
+              classesCount={classes.length}
+              subjectsCount={totalSubjectsCount}
+              totalDownloads={totalDownloads}
+            />
+          </div>
+        )}
         {currentPage === "blog" && (
           <div className="pt-[68px]">
             <BlogSection
@@ -575,7 +604,11 @@ function MainAppContent() {
             />
           </div>
         )}
-        {currentPage === "contact" && <div className="pt-[68px]"><ContactSection /></div>}
+        {currentPage === "contact" && (
+          <div className="pt-[68px]">
+            <ContactSection setCurrentPage={setCurrentPage} />
+          </div>
+        )}
 
         {/* Teacher Platform — Strictly Teacher Role Only */}
         {currentPage === "teacher-dashboard" && (
@@ -689,7 +722,14 @@ function MainAppContent() {
       </main>
 
       {/* Global Footer */}
-      <Footer setCurrentPage={setCurrentPage} />
+      <Footer
+        currentPage={currentPage}
+        setCurrentPage={setCurrentPage}
+        onOpenAuth={(mode) => {
+          setAuthModalMode(mode);
+          openAuthModal();
+        }}
+      />
 
       {/* Auth Modal */}
       <AuthModal
