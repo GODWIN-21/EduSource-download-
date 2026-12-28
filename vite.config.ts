@@ -6,7 +6,7 @@ import { VitePWA } from 'vite-plugin-pwa';
 
 export default defineConfig(() => {
   return {
-    base:''/eduSource/,
+    base:'/eduSource/',
     plugins: [
       react(),
       tailwindcss(),
